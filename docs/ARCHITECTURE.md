@@ -25,7 +25,10 @@ Trois principes guident le projet :
 | Module | Responsabilité |
 |---|---|
 | `config.py` | toutes les valeurs réglables et les trois niveaux |
-| `experiments.py` | parties automatiques, statistiques, export CSV et JSON |
+| **`experiments/`** | |
+| `episodes.py` | parties automatiques simples, export CSV et JSON (`python main.py --headless`) |
+| `metrics.py`, `benchmark.py` | mesures détaillées, résumés, exécution en parallèle |
+| `comparison.py`, `plots.py` | expériences prêtes à lancer et graphiques |
 | **`core/`** | |
 | `enums.py`, `position.py`, `actions.py`, `errors.py`, `events.py` | vocabulaire commun |
 | `maze.py` | terrain immuable |
@@ -42,11 +45,13 @@ Trois principes guident le projet :
 | `maze_generator.py` | labyrinthes procéduraux |
 | `maze_validator.py` | contrôle et recherche du trajet le moins coûteux |
 | `scenario.py` | petits mondes dessinés en texte, pour les tests |
-| **`agents/`** | contrat `BaseAgent`, agent aléatoire, `DecisionReport`, registre `AGENTS` |
+| **`agents/`** | contrat `BaseAgent`, agents aléatoire, heuristique et MCTS, `DecisionReport`, registre `AGENTS` |
+| **`ai/`** | croyances, déterminisations et MCTS : voir [AI_ALGORITHM.md](AI_ALGORITHM.md) |
 | **`ui/`** | |
 | `app.py` | fenêtre, boucle principale, navigation |
 | `menu.py`, `screens.py` | menu, aide, partie, pause et fin |
-| `renderer.py`, `hud.py`, `ai_overlay.py` | labyrinthe, panneau latéral, couche MCTS |
+| `renderer.py`, `hud.py`, `ai_overlay.py` | labyrinthe, panneau latéral, raisonnement de l'IA |
+| `duel.py` | comparaison humain contre IA |
 | `sprites.py`, `theme.py`, `widgets.py`, `controls.py`, `messages.py` | dessins, couleurs, boutons, touches, textes |
 
 ## Déroulement d'un tour
@@ -80,7 +85,16 @@ n'offre pas les mêmes possibilités avec ou sans clé.
 
 **Interface au tour par tour.** `GameScreen._play` est le seul endroit où l'interface fait avancer la
 partie. Les animations ne modifient que l'affichage. Un agent réfléchit dans un fil séparé pour ne pas
-figer la fenêtre.
+figer la fenêtre. Chaque calcul est lié à l'observation dont il est parti : si le joueur a agi ou quitté la
+partie entre-temps, le résultat est ignoré.
+
+**L'IA ne connaît que le contrat public.** `ai/` et `agents/` n'importent ni `Environment` ni `generate_state`, et
+la graine qu'ils reçoivent est dérivée de celle du labyrinthe sans permettre de la retrouver. Des tests
+le vérifient.
+
+**Duel.** L'humain joue, puis l'IA repart de zéro sur la même graine. Le labyrinthe et la suite de nombres
+aléatoires de la partie sont identiques, mais deux joueurs qui agissent différemment ne consomment pas ces
+nombres aux mêmes moments : les tirages de pièges et d'ennemis peuvent donc différer.
 
 ## Étendre le jeu
 

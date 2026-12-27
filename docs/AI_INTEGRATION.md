@@ -1,7 +1,9 @@
-# Intégrer l'intelligence artificielle (partie 2)
+# Intégrer l'intelligence artificielle
 
-Ce guide s'adresse à Ikram Saidane. Il décrit tout ce qui est nécessaire pour développer
-les déterminisations et MCTS **sans modifier le moteur**.
+Ce guide décrit le contrat entre le moteur et un agent. L'agent MCTS du projet le respecte ;
+son fonctionnement est expliqué dans [AI_ALGORITHM.md](AI_ALGORITHM.md) et
+[DETERMINIZATION.md](DETERMINIZATION.md). Les exemples ci-dessous restent utiles pour écrire
+un autre agent **sans modifier le moteur**.
 
 Les exemples s'enchaînent de haut en bas et sont exécutés par `tests/test_docs.py` : s'ils
 cessent de correspondre au code, les tests échouent.
@@ -257,7 +259,9 @@ simulate_transition(state, Action.WAIT, rng, win_only)
 custom_env = Environment(Difficulty.EASY, reward_fn=win_only)
 ```
 
-## 8. Créer l'agent MCTS
+## 8. Créer un agent
+
+Squelette minimal (l'agent complet est dans `src/escape_mind/agents/mcts_agent.py`) :
 
 ```python
 from escape_mind.agents.base_agent import BaseAgent
@@ -283,16 +287,12 @@ class MCTSAgent(BaseAgent):
         return self._report
 ```
 
-Place la classe dans `src/escape_mind/agents/mcts_agent.py`, puis inscris-la dans le
-dictionnaire `AGENTS` de `src/escape_mind/agents/__init__.py` :
+Place la classe dans `src/escape_mind/agents/`, puis inscris une fabrique `graine -> agent` dans
+le dictionnaire `AGENTS` de `src/escape_mind/agents/__init__.py`. Elle devient utilisable avec
+`python main.py --agent <nom>`, avec ou sans `--headless`.
 
-```text
-AGENTS = {"random": RandomAgent, "mcts": MCTSAgent}
-```
-
-Cette seule ligne active le bouton « Mode IA » du menu, `python main.py --agent mcts` et
-`python main.py --headless --agent mcts`. Le test `test_no_agent_claims_to_be_mcts_yet` et celui
-du bouton désactivé dans `tests/test_ui.py` devront alors être mis à jour.
+Deux méthodes facultatives de `BaseAgent` servent à l'interface : `observe` signale un tour joué
+par quelqu'un d'autre (mode assisté), et `cancel` demande d'abréger une réflexion devenue inutile.
 
 L'interface appelle `choose_action` dans un fil séparé : la fenêtre reste fluide pendant le
 calcul. L'agent ne doit donc pas utiliser Pygame.
@@ -356,7 +356,7 @@ Quelques pistes à discuter avec l'encadrant :
 | Pièges et obstacles révélés | Pièges et obstacles non révélés |
 | Rythme d'une zone dangereuse déjà vue | Zones dangereuses jamais vues |
 
-À respecter dans la partie 2 :
+À respecter par tout agent :
 
 - ne jamais passer l'objet `Environment` à l'agent, seulement l'observation ;
 - ne jamais lire les attributs privés `_state`, `_rng` ou `_seed`. Python ne peut pas

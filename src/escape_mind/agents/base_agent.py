@@ -17,6 +17,12 @@ class BaseAgent(ABC):
     def start_episode(self) -> None:
         """Appelée avant chaque partie, pour oublier la précédente. Facultative."""
 
+    def observe(self, observation: Observation) -> None:
+        """Signale un tour joué par quelqu'un d'autre (mode assisté). Facultative."""
+
+    def cancel(self) -> None:
+        """Demande d'abréger la réflexion en cours, depuis un autre fil. Facultative."""
+
     @property
     def last_report(self) -> DecisionReport | None:
         """Explication de la dernière décision, affichée par l'interface. Facultative."""

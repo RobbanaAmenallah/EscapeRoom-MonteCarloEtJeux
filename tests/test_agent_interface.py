@@ -40,6 +40,10 @@ def test_agents_only_receive_observations():
     assert all(type(item) is Observation for item in received)
 
 
-def test_no_agent_claims_to_be_mcts_yet():
-    assert set(AGENTS) == {"random"}
-    assert RandomAgent().last_report is None
+def test_only_the_mcts_agent_publishes_a_report():
+    assert set(AGENTS) == {"random", "heuristic", "mcts"}
+    observation = Environment().reset(0)
+    for name in ("random", "heuristic"):
+        agent = AGENTS[name](0)
+        agent.choose_action(observation)
+        assert agent.last_report is None

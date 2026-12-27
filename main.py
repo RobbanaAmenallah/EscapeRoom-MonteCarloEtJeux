@@ -2,8 +2,10 @@
 
     python main.py                                       jeu avec interface graphique
     python main.py --difficulty hard --seed 42           partie directe et reproductible
-    python main.py --agent random                        regarder l'agent de test
-    python main.py --headless --episodes 100 --export results/random.csv
+    python main.py --agent mcts --profile standard       regarder l'IA jouer
+    python main.py --assisted                            jouer avec les conseils de l'IA
+    python main.py --duel                                humain contre IA, même labyrinthe
+    python main.py --headless --agent mcts --episodes 10 --export results/mcts.csv
 """
 
 import argparse
@@ -12,7 +14,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
-from escape_mind.agents import AGENTS  # noqa: E402
+from escape_mind.agents import AGENTS, agent_seed, make_mcts_agent  # noqa: E402
+from escape_mind.ai.config import PROFILES  # noqa: E402
 from escape_mind.config import CONFIGS  # noqa: E402
 from escape_mind.core.enums import Difficulty  # noqa: E402
 
@@ -25,11 +28,20 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument("--difficulty", choices=levels, default=levels[0])
     parser.add_argument("--seed", type=int, help="graine du labyrinthe (sinon aléatoire)")
     parser.add_argument("--agent", choices=sorted(AGENTS), help="fait jouer un agent")
+    parser.add_argument("--assisted", action="store_true", help="jouer avec les conseils de l'IA")
+    parser.add_argument("--duel", action="store_true", help="humain puis IA, même labyrinthe")
+    parser.add_argument(
+        "--profile", choices=list(PROFILES), default=next(iter(PROFILES)), help="budget de l'IA"
+    )
     parser.add_argument("--no-dynamics", action="store_true", help="sans ennemis ni zones")
     parser.add_argument("--headless", action="store_true", help="parties sans interface")
     parser.add_argument("--episodes", type=int, default=10, help="nombre de parties sans interface")
     parser.add_argument("--export", type=Path, help="fichier de résultats .csv ou .json")
     arguments = parser.parse_args()
+    if sum((arguments.assisted, arguments.duel, bool(arguments.agent), arguments.headless)) > 1 and (
+        arguments.assisted or arguments.duel
+    ):
+        parser.error("--assisted et --duel ne se combinent pas avec un autre mode.")
     if arguments.export and not arguments.headless:
         parser.error("--export s'utilise avec --headless.")
     if arguments.export and arguments.export.suffix not in (".csv", ".json"):
@@ -48,7 +60,10 @@ def run_headless(arguments: argparse.Namespace) -> None:
         config = config.without_dynamics()
     first_seed = arguments.seed or 0
     agent_name = arguments.agent or "random"
-    agent = AGENTS[agent_name](first_seed)
+    if agent_name == "mcts":
+        agent = make_mcts_agent(agent_seed(first_seed), arguments.profile)
+    else:
+        agent = AGENTS[agent_name](agent_seed(first_seed))
     environment = Environment(config)
     seeds = range(first_seed, first_seed + arguments.episodes)
     stats = [run_episode(environment, agent, seed) for seed in seeds]
@@ -69,7 +84,12 @@ def run_graphical(arguments: argparse.Namespace) -> None:
             raise
         sys.exit("Pygame est absent : lancez « pip install -r requirements.txt ».")
     app = App(Difficulty(arguments.difficulty), dynamics=not arguments.no_dynamics)
-    if arguments.seed is not None or arguments.agent:
+    app.ai_profile = arguments.profile
+    if arguments.assisted:
+        app.start_assisted_game(arguments.seed)
+    elif arguments.duel:
+        app.start_duel(arguments.seed)
+    elif arguments.seed is not None or arguments.agent:
         app.start_game(arguments.agent, arguments.seed)
     app.run()
 

@@ -1,18 +1,27 @@
 """Fenêtre, boucle principale et navigation entre les écrans."""
 
+import secrets
+from collections.abc import Callable
 from typing import Protocol
 
 import pygame
 
-from escape_mind.agents import AGENTS
+from escape_mind.agents import AGENTS, BaseAgent, agent_seed, make_mcts_agent
+from escape_mind.ai.config import PROFILES
 from escape_mind.config import CONFIGS, GameConfig
 from escape_mind.core.enums import Difficulty
+from escape_mind.core.observation import Observation
+from escape_mind.ui.duel import ComparisonScreen, DuelResult
 from escape_mind.ui.menu import MenuScreen
 from escape_mind.ui.screens import GameScreen
 
 WINDOW_SIZE = (1180, 760)
 FRAMES_PER_SECOND = 60
-AGENT_LABELS = {"random": "Agent aléatoire (test)", "mcts": "IA MCTS"}
+AGENT_LABELS = {
+    "random": "Agent aléatoire", "heuristic": "Agent heuristique", "mcts": "IA MCTS",
+}
+#: Temps de réflexion maximal par tour dans l'interface, quel que soit le profil.
+THINKING_TIME_MS = {"rapide": 700, "standard": 2000, "avance": 6000}
 
 
 class Screen(Protocol):
@@ -30,7 +39,8 @@ class App:
         self._window = pygame.display.set_mode(WINDOW_SIZE, pygame.RESIZABLE)
         self.difficulty = difficulty
         self._dynamics = dynamics
-        self._agent_name: str | None = None
+        self.ai_profile = next(iter(PROFILES))
+        self._restart: Callable[[], None] = self.start_game
         self._game: GameScreen | None = None
         self._running = True
         self.screen: Screen = MenuScreen(self)
@@ -60,19 +70,58 @@ class App:
         self.show(MenuScreen(self))
 
     def start_game(self, agent_name: str | None = None, seed: int | None = None) -> None:
-        self._close_game()
-        self._agent_name = agent_name
-        agent = AGENTS[agent_name](seed) if agent_name else None
+        """Partie jouée par un humain, ou par un agent si ``agent_name`` est donné."""
+        agent = self._make_agent(agent_name, seed) if agent_name else None
         label = AGENT_LABELS.get(agent_name, agent_name) if agent_name else ""
-        self._game = GameScreen(self, self._config(), seed, agent, label)
-        self.show(self._game)
+        self._open_game(GameScreen(self, self._config(), seed, agent, label))
+        self._restart = lambda: self.start_game(agent_name)
+
+    def start_assisted_game(self, seed: int | None = None) -> None:
+        """L'humain joue et peut demander conseil à l'IA."""
+        advisor = self._make_agent("mcts", seed)
+        self._open_game(
+            GameScreen(self, self._config(), seed, label="Assisté par l'IA", advisor=advisor)
+        )
+        self._restart = self.start_assisted_game
+
+    def start_duel(self, seed: int | None = None) -> None:
+        """L'humain joue d'abord, puis l'IA découvre à son tour le même labyrinthe."""
+        seed = secrets.randbits(32) if seed is None else seed
+        config = self._config()
+
+        def ai_turn(human: Observation) -> None:
+            def compare(ai: Observation) -> None:
+                self._close_game()
+                self.show(ComparisonScreen(self, DuelResult(human, ai)))
+
+            agent = self._make_agent("mcts", seed)
+            self._open_game(
+                GameScreen(self, config, seed, agent, "Duel : IA MCTS", next_step=("Comparer", compare))
+            )
+
+        self._open_game(
+            GameScreen(self, config, seed, label="Duel : à vous", next_step=("Au tour de l'IA", ai_turn))
+        )
+        self._restart = self.start_duel
 
     def restart_game(self) -> None:
-        """Nouveau labyrinthe, avec la même difficulté et le même type de joueur."""
-        self.start_game(self._agent_name)
+        """Nouveau labyrinthe, avec la même difficulté et le même mode de jeu."""
+        self._restart()
 
     def quit(self) -> None:
         self._running = False
+
+    def _open_game(self, game: GameScreen) -> None:
+        self._close_game()
+        self._game = game
+        self.show(game)
+
+    def _make_agent(self, name: str, seed: int | None) -> BaseAgent:
+        """L'agent reçoit une graine dérivée : celle du labyrinthe lui reste inconnue."""
+        if name == "mcts":
+            budget = THINKING_TIME_MS[self.ai_profile]
+            return make_mcts_agent(agent_seed(seed), self.ai_profile, budget)
+        return AGENTS[name](agent_seed(seed))
 
     def _config(self) -> GameConfig:
         config = CONFIGS[self.difficulty]

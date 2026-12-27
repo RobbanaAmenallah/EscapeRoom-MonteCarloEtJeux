@@ -5,13 +5,14 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "escape-mind"
 version = "1.0.0"
-description = "Jeu de labyrinthe partiellement observable, prêt pour une IA MCTS avec déterminisations."
+description = "Jeu de labyrinthe partiellement observable, avec une IA MCTS à déterminisations."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["pygame>=2.5"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
+experiments = ["matplotlib>=3.8"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

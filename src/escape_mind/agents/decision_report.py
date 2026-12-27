@@ -1,7 +1,7 @@
-"""Données qu'un agent MCTS pourra publier pour expliquer sa décision.
+"""Données publiées par un agent pour expliquer sa décision.
 
-Aucune valeur n'est produite dans la partie 1 : l'affichage reste vide tant qu'un agent
-ne fournit pas de vrai rapport.
+Toutes les valeurs doivent provenir de simulations réellement effectuées. Sans rapport,
+l'interface n'affiche rien.
 """
 
 from dataclasses import dataclass
@@ -12,12 +12,22 @@ from escape_mind.core.position import Position
 
 @dataclass(frozen=True, slots=True)
 class ActionStats:
-    """Bilan des simulations ayant commencé par ``action``."""
+    """Bilan des simulations ayant commencé par ``action``.
+
+    Les taux dépendent des mondes supposés et de la politique de simulation : ce sont des
+    estimations, pas des garanties.
+    """
 
     action: Action
     simulations: int
     success_rate: float
     mean_value: float
+    #: Part des simulations terminées par une défaite (les autres ont été interrompues).
+    defeat_rate: float = 0.0
+    #: Écart-type de la valeur moyenne entre les mondes : plus il est grand, plus c'est incertain.
+    deviation: float = 0.0
+    #: Nombre de mondes dans lesquels l'action a été essayée.
+    worlds: int = 0
 
 
 @dataclass(frozen=True, slots=True)
@@ -27,6 +37,9 @@ class DecisionReport:
     determinizations: int
     #: Quelques trajectoires simulées représentatives, chacune étant une suite de cases.
     simulated_paths: tuple[tuple[Position, ...], ...] = ()
+    computation_time_ms: float = 0.0
+    #: Avertissements : mondes manquants, budget épuisé, décision de repli...
+    messages: tuple[str, ...] = ()
 
     @property
     def total_simulations(self) -> int:

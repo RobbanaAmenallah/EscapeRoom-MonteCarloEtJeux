@@ -1,0 +1,121 @@
+experiment,agent,difficulty,seed,determinizations,iterations_per_world,settings,victory,defeat_cause,turns,moves,remaining_energy,traps_triggered,keys_collected,total_time_s,mean_decision_ms,median_decision_ms,simulations
+decision,"Actualisation 0,99",medium,0,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,134,122,0,2,1,162.823,1215.099,1045.002,24120
+decision,Mondes retirés à chaque tour,medium,0,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,False,exhaustion,124,120,0,2,1,180.895,1458.833,1298.002,22320
+decision,Réglage retenu,medium,0,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,112,108,0,3,1,133.448,1191.501,909.058,20160
+decision,Sans seuil (PIMC pur),medium,0,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,trap,90,57,0,8,0,125.049,1389.434,1370.602,16200
+decision,"Actualisation 0,99",medium,1,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,114,112,9,2,2,149.257,1309.269,1263.232,20520
+decision,Mondes retirés à chaque tour,medium,1,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,False,exhaustion,111,110,0,3,2,201.973,1819.579,1856.816,19980
+decision,Réglage retenu,medium,1,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,111,110,0,3,1,126.45,1139.186,909.934,19980
+decision,Sans seuil (PIMC pur),medium,1,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,exhaustion,144,74,0,0,0,166.209,1154.226,1049.013,25920
+decision,"Actualisation 0,99",medium,2,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,74,70,68,1,2,105.293,1422.878,1270.291,13320
+decision,Mondes retirés à chaque tour,medium,2,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,False,hazard,103,99,0,2,2,187.197,1817.451,1836.963,18540
+decision,Réglage retenu,medium,2,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,74,70,68,1,2,102.298,1382.402,1416.291,13320
+decision,Sans seuil (PIMC pur),medium,2,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,hazard,137,93,0,1,2,161.526,1179.022,1063.861,24660
+decision,"Actualisation 0,99",medium,3,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,111,106,24,3,2,142.291,1281.897,1242.151,19980
+decision,Mondes retirés à chaque tour,medium,3,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,True,,118,110,17,3,2,242.913,2058.584,2196.446,21240
+decision,Réglage retenu,medium,3,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,114,106,21,3,2,150.163,1317.217,952.866,20520
+decision,Sans seuil (PIMC pur),medium,3,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,exhaustion,129,72,0,1,1,152.326,1180.822,1165.751,23220
+decision,"Actualisation 0,99",medium,4,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,105,102,43,3,2,144.953,1380.502,1417.893,18900
+decision,Mondes retirés à chaque tour,medium,4,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,True,,89,88,59,3,2,151.901,1706.755,1657.715,16020
+decision,Réglage retenu,medium,4,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,88,86,72,2,2,122.457,1391.558,1304.702,15840
+decision,Sans seuil (PIMC pur),medium,4,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,trap,141,78,0,2,0,177.208,1256.793,1252.583,25380
+decision,"Actualisation 0,99",medium,5,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,135,123,0,3,2,163.009,1207.472,1146.678,24300
+decision,Mondes retirés à chaque tour,medium,5,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,True,,100,92,36,3,2,139.896,1398.958,1282.559,18000
+decision,Réglage retenu,medium,5,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,137,128,0,4,2,182.636,1333.107,1148.172,24660
+decision,Sans seuil (PIMC pur),medium,5,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,trap,121,65,0,3,1,160.504,1326.478,1290.24,21780
+decision,"Actualisation 0,99",medium,6,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,150,139,0,0,1,159.355,1062.368,805.849,27000
+decision,Mondes retirés à chaque tour,medium,6,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,False,exhaustion,140,136,0,0,2,290.836,2077.4,2053.636,25200
+decision,Réglage retenu,medium,6,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,140,135,0,0,2,190.511,1360.791,1133.456,25200
+decision,Sans seuil (PIMC pur),medium,6,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,exhaustion,150,81,0,0,1,150.298,1001.989,988.228,27000
+decision,"Actualisation 0,99",medium,7,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,80,78,43,2,2,95.45,1193.124,1079.899,14400
+decision,Mondes retirés à chaque tour,medium,7,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,True,,86,84,25,3,2,111.867,1300.774,1300.812,15480
+decision,Réglage retenu,medium,7,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,80,78,43,2,2,135.671,1695.881,1281.704,14400
+decision,Sans seuil (PIMC pur),medium,7,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,trap,121,76,0,3,0,138.79,1147.024,1116.381,21780
+decision,"Actualisation 0,99",medium,8,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,130,128,13,2,2,141.564,1088.956,1086.157,23400
+decision,Mondes retirés à chaque tour,medium,8,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,True,,127,126,26,2,2,199.722,1572.611,1647.141,22860
+decision,Réglage retenu,medium,8,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,130,128,13,2,2,174.565,1342.809,1157.663,23400
+decision,Sans seuil (PIMC pur),medium,8,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,trap,143,72,0,1,0,138.44,968.112,997.266,25740
+decision,"Actualisation 0,99",medium,9,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,99,92,28,2,2,88.872,897.701,979.719,17820
+decision,Mondes retirés à chaque tour,medium,9,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,True,,117,110,20,2,2,146.219,1249.731,1154.586,21060
+decision,Réglage retenu,medium,9,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,92,90,0,5,2,97.394,1058.636,959.265,16560
+decision,Sans seuil (PIMC pur),medium,9,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,exhaustion,140,93,0,0,1,114.206,815.76,837.333,25200
+decision,"Actualisation 0,99",medium,10,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,87,82,43,4,2,87.965,1011.098,982.244,15660
+decision,Mondes retirés à chaque tour,medium,10,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,True,,86,82,44,4,2,115.556,1343.672,1460.084,15480
+decision,Réglage retenu,medium,10,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,107,106,45,1,2,113.681,1062.44,983.797,19260
+decision,Sans seuil (PIMC pur),medium,10,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,trap,90,54,0,4,1,85.362,948.462,781.393,16200
+decision,"Actualisation 0,99",medium,11,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,False,enemy,140,125,0,2,1,146.554,1046.813,975.802,25200
+decision,Mondes retirés à chaque tour,medium,11,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,False,trap,123,120,0,3,1,188.384,1531.573,1543.987,22140
+decision,Réglage retenu,medium,11,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,123,118,0,3,1,138.922,1129.445,1028.204,22140
+decision,Sans seuil (PIMC pur),medium,11,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,enemy,105,50,0,2,1,101.009,961.988,946.884,18900
+decision,"Actualisation 0,99",medium,12,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,126,120,0,4,1,92.496,734.098,747.313,22680
+decision,Mondes retirés à chaque tour,medium,12,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,False,exhaustion,128,118,0,3,2,169.769,1326.318,1145.776,23040
+decision,Réglage retenu,medium,12,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,enemy,127,117,0,3,1,107.354,845.31,831.621,22860
+decision,Sans seuil (PIMC pur),medium,12,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,trap,110,67,0,5,0,98.481,895.282,928.445,19800
+decision,"Actualisation 0,99",medium,13,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,72,72,51,2,2,70.044,972.831,977.248,12960
+decision,Mondes retirés à chaque tour,medium,13,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,True,,94,88,48,2,2,121.872,1296.511,1321.517,16920
+decision,Réglage retenu,medium,13,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,76,74,59,1,2,62.633,824.12,733.763,13680
+decision,Sans seuil (PIMC pur),medium,13,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,exhaustion,160,91,0,0,2,133.654,835.339,846.504,28800
+decision,"Actualisation 0,99",medium,14,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,62,60,83,3,2,58.294,940.233,831.577,11160
+decision,Mondes retirés à chaque tour,medium,14,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,True,,63,62,83,3,2,71.352,1132.574,1066.621,11340
+decision,Réglage retenu,medium,14,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,62,60,83,3,2,43.192,696.646,607.432,11160
+decision,Sans seuil (PIMC pur),medium,14,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,exhaustion,167,90,0,2,2,171.079,1024.426,954.02,30060
+decision,"Actualisation 0,99",medium,15,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,89,82,12,3,2,126.062,1416.429,1390.763,16020
+decision,Mondes retirés à chaque tour,medium,15,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,True,,77,74,24,3,2,143.222,1860.021,1876.571,13860
+decision,Réglage retenu,medium,15,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,84,78,21,3,2,84.088,1001.043,933.753,15120
+decision,Sans seuil (PIMC pur),medium,15,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,enemy,101,59,0,2,1,128.942,1276.657,1312.087,18180
+decision,"Actualisation 0,99",medium,16,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,74,70,69,4,2,85.263,1152.206,1163.082,13320
+decision,Mondes retirés à chaque tour,medium,16,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,True,,114,108,41,3,2,143.958,1262.787,1223.833,20520
+decision,Réglage retenu,medium,16,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,115,108,28,4,2,94.424,821.074,815.195,20700
+decision,Sans seuil (PIMC pur),medium,16,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,exhaustion,144,92,0,0,1,144.509,1003.535,959.329,25920
+decision,"Actualisation 0,99",medium,17,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,122,114,0,5,2,171.441,1405.255,1236.709,21960
+decision,Mondes retirés à chaque tour,medium,17,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,True,,124,118,18,3,2,249.435,2011.572,1594.749,22320
+decision,Réglage retenu,medium,17,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,123,110,4,2,2,112.515,914.755,748.547,22140
+decision,Sans seuil (PIMC pur),medium,17,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,trap,143,76,0,1,1,185.553,1297.576,1156.829,25740
+decision,"Actualisation 0,99",medium,18,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,96,90,5,4,2,113.038,1177.479,1058.351,17280
+decision,Mondes retirés à chaque tour,medium,18,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,False,enemy,115,109,0,3,1,275.634,2396.82,2263.494,20700
+decision,Réglage retenu,medium,18,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,109,104,0,3,1,98.761,906.063,807.048,19620
+decision,Sans seuil (PIMC pur),medium,18,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,enemy,128,59,0,2,1,150.365,1174.724,1095.875,23040
+decision,"Actualisation 0,99",medium,19,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,44,42,106,0,2,65.166,1481.055,1477.728,7920
+decision,Mondes retirés à chaque tour,medium,19,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,True,,56,54,110,0,2,116.31,2076.971,1981.621,10080
+decision,Réglage retenu,medium,19,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,45,42,105,0,2,42.514,944.749,847.795,8100
+decision,Sans seuil (PIMC pur),medium,19,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,True,,116,70,19,1,2,161.017,1388.081,1407.506,20880
+decision,"Actualisation 0,99",medium,20,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,131,118,11,3,2,215.451,1644.666,1543.334,23580
+decision,Mondes retirés à chaque tour,medium,20,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,True,,102,90,23,1,2,217.017,2127.614,2339.931,18360
+decision,Réglage retenu,medium,20,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,134,128,0,4,2,118.832,886.806,918.444,24120
+decision,Sans seuil (PIMC pur),medium,20,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,exhaustion,154,94,0,2,1,249.373,1619.306,1688.481,27720
+decision,"Actualisation 0,99",medium,21,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,95,94,52,2,2,169.226,1781.327,1989.588,17100
+decision,Mondes retirés à chaque tour,medium,21,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,True,,101,96,1,3,2,205.47,2034.352,1853.785,18180
+decision,Réglage retenu,medium,21,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,96,94,51,2,2,88.329,920.094,924.889,17280
+decision,Sans seuil (PIMC pur),medium,21,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,exhaustion,144,69,0,0,1,218.517,1517.483,1686.533,25920
+decision,"Actualisation 0,99",medium,22,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,85,84,52,2,2,136.555,1606.529,1328.548,15300
+decision,Mondes retirés à chaque tour,medium,22,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,True,,90,86,47,2,2,166.916,1854.617,1780.705,16200
+decision,Réglage retenu,medium,22,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,85,84,52,2,2,82.505,970.642,803.482,15300
+decision,Sans seuil (PIMC pur),medium,22,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,exhaustion,150,78,0,0,0,203.651,1357.671,1201.342,27000
+decision,"Actualisation 0,99",medium,23,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,95,90,0,3,2,127.803,1345.292,1335.462,17100
+decision,Mondes retirés à chaque tour,medium,23,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,False,enemy,137,130,0,4,2,192.451,1404.75,1377.417,24660
+decision,Réglage retenu,medium,23,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,95,91,0,3,2,82.642,869.913,867.917,17100
+decision,Sans seuil (PIMC pur),medium,23,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,trap,119,79,0,3,1,136.57,1147.648,963.156,21420
+decision,"Actualisation 0,99",medium,24,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,185,181,0,1,2,233.501,1262.167,1212.216,33300
+decision,Mondes retirés à chaque tour,medium,24,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,False,exhaustion,108,105,0,3,0,214.308,1984.337,1928.225,19440
+decision,Réglage retenu,medium,24,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,160,159,0,2,1,122.044,762.773,688.482,28800
+decision,Sans seuil (PIMC pur),medium,24,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,trap,136,77,0,2,1,172.424,1267.823,1266.036,24480
+decision,"Actualisation 0,99",medium,25,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,119,112,39,1,2,160.975,1352.732,1121.897,21420
+decision,Mondes retirés à chaque tour,medium,25,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,True,,115,110,73,1,2,193.966,1686.663,1505.809,20700
+decision,Réglage retenu,medium,25,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,122,108,66,1,2,106.191,870.421,815.217,21960
+decision,Sans seuil (PIMC pur),medium,25,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,exhaustion,172,94,0,1,0,197.393,1147.636,1100.249,30960
+decision,"Actualisation 0,99",medium,26,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,128,118,2,2,2,195.541,1527.666,1502.968,23040
+decision,Mondes retirés à chaque tour,medium,26,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,False,exhaustion,132,126,0,5,1,214.169,1622.495,1374.178,23760
+decision,Réglage retenu,medium,26,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,127,114,8,1,2,135.154,1064.203,1107.83,22860
+decision,Sans seuil (PIMC pur),medium,26,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,hazard,145,90,0,1,0,178.583,1231.608,1121.273,26100
+decision,"Actualisation 0,99",medium,27,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,91,88,38,3,2,118.786,1305.335,1087.617,16380
+decision,Mondes retirés à chaque tour,medium,27,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,True,,92,90,37,3,2,176.478,1918.238,1782.615,16560
+decision,Réglage retenu,medium,27,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,96,90,33,3,2,88.037,917.057,738.397,17280
+decision,Sans seuil (PIMC pur),medium,27,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,hazard,78,55,0,4,1,129.705,1662.89,1511.24,14040
+decision,"Actualisation 0,99",medium,28,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,64,64,75,3,2,77.857,1216.51,926.853,11520
+decision,Mondes retirés à chaque tour,medium,28,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,True,,64,64,75,3,2,87.811,1372.054,1137.729,11520
+decision,Réglage retenu,medium,28,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,72,70,95,2,2,59.309,823.741,652.26,12960
+decision,Sans seuil (PIMC pur),medium,28,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,exhaustion,118,75,0,1,2,135.764,1150.542,1066.775,21240
+decision,"Actualisation 0,99",medium,29,30,6,rollout=heuristic depth=300 C=0.5 gamma=0.99 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,68,58,49,2,2,83.024,1220.938,1188.622,12240
+decision,Mondes retirés à chaque tour,medium,29,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=False,True,,62,58,55,2,2,85.941,1386.151,1453.228,11160
+decision,Réglage retenu,medium,29,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,109,107,0,3,2,86.873,797.002,704.881,19620
+decision,Sans seuil (PIMC pur),medium,29,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=None keep_worlds=True,False,enemy,150,65,0,0,2,134.262,895.081,679.726,27000

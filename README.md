@@ -3,15 +3,16 @@
 Jeu de réflexion et d'aventure en Python : un personnage doit s'échapper d'un labyrinthe qu'il ne
 découvre que peu à peu, en gérant son énergie, ses clés et des dangers invisibles.
 
-Projet universitaire encadré par M. Tristan Casnave. À terme, une intelligence artificielle jouera
-grâce à Monte Carlo Tree Search (MCTS) avec déterminisations. Ce dépôt contient la **partie 1** : le
-jeu et son environnement de simulation.
+Projet universitaire encadré par M. Tristan Casnave. Une intelligence artificielle joue grâce à Monte
+Carlo Tree Search (MCTS) avec déterminisations : elle imagine plusieurs labyrinthes compatibles avec ce
+qu'elle a vu, y simule des parties, puis choisit son action.
 
 ## Objectifs
 
 - Proposer un jeu complet et agréable, jouable au clavier.
 - Fournir un moteur sans interface, rapide et reproductible, pour des milliers de simulations.
 - Garantir qu'un agent ne reçoit jamais d'information cachée.
+- Prendre de bonnes décisions malgré l'incertitude, et montrer comment elles sont prises.
 
 ## Fonctionnalités
 
@@ -20,12 +21,14 @@ jeu et son environnement de simulation.
 - Clés, portes, trois types de pièges, obstacles cachés, zones dangereuses, bonus et ennemis.
 - Brouillard de guerre avec ligne de vue et mémoire des cases explorées.
 - Interface Pygame redimensionnable : menu, aide, pause, journal, écrans de fin.
-- Mode sans interface, statistiques et export CSV ou JSON.
+- Quatre modes : humain, IA automatique, IA assistée (conseils à la demande), humain contre IA.
+- Panneau expliquant chaque décision de l'IA et chemins imaginés sur la carte.
+- Mode sans interface, expériences reproductibles, export CSV et graphiques.
 
 ## Technologies
 
-Python 3.11 ou supérieur, Pygame pour l'interface, Pytest pour les tests. Le moteur n'utilise que la
-bibliothèque standard.
+Python 3.11 ou supérieur, Pygame pour l'interface, Pytest pour les tests, Matplotlib pour les graphiques. Le
+moteur et l'IA n'utilisent que la bibliothèque standard : MCTS est écrit à la main.
 
 ## Installation
 
@@ -55,9 +58,12 @@ Les commandes suivantes sont pour Windows. Sous Linux et macOS, remplacez `.venv
 | Options | Effet |
 |---|---|
 | `--difficulty hard --seed 42` | partie directe, reproductible |
-| `--agent random` | regarder jouer l'agent aléatoire de test |
+| `--agent mcts --profile standard` | regarder jouer l'IA (`rapide`, `standard` ou `avance`) |
+| `--agent heuristic`, `--agent random` | regarder jouer un agent de référence |
+| `--assisted` | jouer en demandant conseil à l'IA |
+| `--duel` | humain puis IA sur le même labyrinthe |
 | `--no-dynamics` | sans ennemis ni zones dangereuses |
-| `--headless --episodes 100 --export results/essai.csv` | parties automatiques sans interface |
+| `--headless --agent heuristic --episodes 100 --export results/essai.csv` | parties automatiques sans interface |
 
 ## Commandes
 
@@ -67,7 +73,8 @@ Les commandes suivantes sont pour Windows. Sous Linux et macOS, remplacez `.venv
 | E | inspecter les environs |
 | Espace | attendre un tour |
 | Échap | pause |
-| Tab | afficher ou masquer les données de l'IA, quand il y en a |
+| H | demander conseil à l'IA (mode assisté) |
+| Tab | afficher ou masquer le raisonnement de l'IA |
 
 Une pression correspond à un tour. Se cogner contre un mur consomme aussi un tour et 1 point d'énergie.
 
@@ -80,7 +87,9 @@ src/escape_mind/
   core/               règles, états, observations, environnement
   entities/           clés, portes, pièges, ennemis...
   generation/         labyrinthes procéduraux et validation
-  agents/             contrat des agents et agent aléatoire de test
+  agents/             agents aléatoire, heuristique et MCTS
+  ai/                 croyances, déterminisations, MCTS
+  experiments/        expériences, mesures, graphiques
   ui/                 interface Pygame
 tests/                tests Pytest
 benchmarks/           mesure de performance
@@ -89,7 +98,10 @@ docs/                 documentation détaillée
 
 - [Architecture](docs/ARCHITECTURE.md) : responsabilités et choix de conception.
 - [Règles du jeu](docs/GAME_RULES.md) : coûts, ordre de résolution, visibilité.
-- [Intégration de l'IA](docs/AI_INTEGRATION.md) : guide de la partie 2.
+- [Algorithme de l'IA](docs/AI_ALGORITHM.md) : MCTS, simulations, décision.
+- [Déterminisations](docs/DETERMINIZATION.md) : comment l'IA imagine l'inconnu.
+- [Résultats expérimentaux](docs/EXPERIMENTAL_RESULTS.md) : protocole, mesures, analyse.
+- [Intégration de l'IA](docs/AI_INTEGRATION.md) : contrat pour écrire un autre agent.
 
 ## Tests et performances
 
@@ -100,6 +112,30 @@ docs/                 documentation détaillée
 ```powershell
 .venv\Scripts\python benchmarks\benchmark_simulation.py
 ```
+
+### Expériences
+
+Lister les expériences, puis en lancer une et tracer ses graphiques :
+
+```powershell
+$env:PYTHONPATH = "src"
+```
+
+```powershell
+.venv\Scripts\python -m escape_mind.experiments.comparison --list
+```
+
+```powershell
+.venv\Scripts\python -m escape_mind.experiments.comparison agents --games 10 --workers 4
+```
+
+```powershell
+.venv\Scripts\python -m escape_mind.experiments.plots
+```
+
+Les fichiers arrivent dans `results/ia`. Ceux de la documentation sont dans `docs/resultats`.
+
+### Vitesse du moteur
 
 Mesure du 24 décembre 2026 (Python 3.12.8, Windows, 50 000 transitions aléatoires par valeur pour les
 deux premières colonnes, 1 000 tours pour la dernière) :
@@ -123,9 +159,6 @@ complète ; les simulations n'en ont pas besoin.
 
 ## État d'avancement
 
-**Terminé (partie 1)** : moteur, génération et validation, observabilité partielle, API de simulation,
-interface graphique, agent aléatoire de test, statistiques, tests et documentation.
-
-**Prévu (partie 2)** : génération des déterminisations, agent MCTS, activation du « Mode IA » et
-affichage de ses vraies statistiques. La couche graphique existe déjà, mais reste vide tant qu'aucun
-agent ne publie de données.
+Les deux parties sont terminées : moteur, interface, déterminisations, MCTS, agents de référence, expériences,
+tests et documentation. Limites et pistes d'amélioration :
+[résultats expérimentaux](docs/EXPERIMENTAL_RESULTS.md).

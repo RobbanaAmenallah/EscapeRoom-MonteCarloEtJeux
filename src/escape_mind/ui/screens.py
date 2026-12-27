@@ -2,18 +2,21 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from concurrent.futures import Future, ThreadPoolExecutor
 from typing import TYPE_CHECKING
 
 import pygame
 
 from escape_mind.agents.base_agent import BaseAgent
+from escape_mind.agents.decision_report import DecisionReport
 from escape_mind.config import GameConfig
 from escape_mind.core.actions import Action
 from escape_mind.core.enums import GameStatus
 from escape_mind.core.environment import Environment
+from escape_mind.core.observation import Observation
 from escape_mind.ui import theme
-from escape_mind.ui.ai_overlay import AiOverlay
+from escape_mind.ui.ai_overlay import PANEL_HEIGHT, AiOverlay
 from escape_mind.ui.controls import action_from_event
 from escape_mind.ui.hud import Hud
 from escape_mind.ui.menu import HelpScreen
@@ -30,6 +33,11 @@ AGENT_DELAY = 0.3
 END_DELAY = 0.8
 
 
+def _decide(agent: BaseAgent, observation: Observation) -> tuple[Action, DecisionReport | None]:
+    """Exécutée dans le fil de l'agent : n'utilise que l'observation, immuable."""
+    return agent.choose_action(observation), agent.last_report
+
+
 class GameScreen:
     """Relie l'environnement à l'affichage.
 
@@ -43,30 +51,43 @@ class GameScreen:
         config: GameConfig,
         seed: int | None = None,
         agent: BaseAgent | None = None,
-        agent_label: str = "",
+        label: str = "",
+        advisor: BaseAgent | None = None,
+        next_step: tuple[str, Callable[[Observation], None]] | None = None,
     ) -> None:
+        """``agent`` joue seul ; ``advisor`` conseille un humain à sa demande.
+
+        ``next_step`` : (texte, action) du premier bouton de fin, au lieu de « Rejouer ».
+        """
         self._app = app
-        self._agent = agent
+        self._agent, self._advisor = agent, advisor
         self._environment = Environment(config)
         self._observation = self._environment.reset(seed)
         self._renderer = MazeRenderer(self._observation)
-        self._hud = Hud(self._observation, agent_label or "Joueur")
-        self._overlay = AiOverlay()
+        self._hud = Hud(self._observation, label or "Joueur")
+        hint = "Appuyez sur H pour demander conseil." if advisor else "En attente d'une décision."
+        self._overlay = AiOverlay(hint, recommends=advisor is not None)
         self._paused = False
         self._end_time = 0.0
         self._agent_time = 0.0
-        self._decision: Future[Action] | None = None
-        self._executor = ThreadPoolExecutor(max_workers=1) if agent else None
-        if agent:
-            agent.start_episode()
+        #: Calcul en cours et observation sur laquelle il porte.
+        self._decision: tuple[Future, Observation] | None = None
+        self._thinker = agent or advisor
+        self._executor = ThreadPoolExecutor(max_workers=1) if self._thinker else None
+        if self._thinker:
+            self._thinker.start_episode()
+            self._executor.submit(self._thinker.observe, self._observation)
         self._pause_buttons = ButtonList([
             Button("Reprendre", self._toggle_pause),
             Button("Comment jouer", lambda: app.show(HelpScreen(app, lambda: app.show(self)))),
             Button("Nouveau labyrinthe", app.restart_game),
             Button("Retour au menu", app.show_menu),
         ])
+        first_button = Button("Rejouer", app.restart_game)
+        if next_step:
+            first_button = Button(next_step[0], lambda: next_step[1](self._observation))
         self._end_buttons = ButtonList(
-            [Button("Rejouer", app.restart_game), Button("Retour au menu", app.show_menu)],
+            [first_button, Button("Retour au menu", app.show_menu)],
             horizontal=True,
         )
 
@@ -75,8 +96,10 @@ class GameScreen:
         return self._observation.is_terminal and self._end_time >= END_DELAY
 
     def close(self) -> None:
-        """Libère le fil d'exécution de l'agent lorsqu'on quitte la partie."""
+        """Interrompt l'agent lorsqu'on quitte la partie ; son résultat ne sera jamais lu."""
         if self._executor:
+            self._decision = None
+            self._thinker.cancel()
             self._executor.shutdown(wait=False, cancel_futures=True)
 
     # --- Événements ----------------------------------------------------------
@@ -96,6 +119,8 @@ class GameScreen:
                 self._toggle_pause()
         elif event.type == pygame.KEYDOWN and event.key == pygame.K_TAB:
             self._overlay.visible = not self._overlay.visible
+        elif event.type == pygame.KEYDOWN and event.key == pygame.K_h and self._advisor:
+            self._ask()
         elif self._agent is None:
             action = action_from_event(event)
             if action is not None:
@@ -112,19 +137,38 @@ class GameScreen:
         self._observation = self._environment.step(action).observation
         self._renderer.set_observation(self._observation)
         self._hud.set_observation(self._observation)
+        if self._advisor:
+            self._forget_advice()
+
+    def _ask(self) -> None:
+        """Fait réfléchir l'IA dans un autre fil : la fenêtre reste fluide."""
+        if self._decision is None and not self._observation.is_terminal:
+            future = self._executor.submit(_decide, self._thinker, self._observation)
+            self._decision = future, self._observation
+
+    def _take_decision(self) -> tuple[Action, DecisionReport | None] | None:
+        """Résultat du calcul, s'il est prêt et porte encore sur la situation actuelle."""
+        if self._decision is None or not self._decision[0].done():
+            return None
+        future, observation = self._decision
+        self._decision = None
+        return future.result() if observation is self._observation else None
+
+    def _forget_advice(self) -> None:
+        """Le joueur a agi : le conseil est périmé, mais l'IA doit connaître ce tour."""
+        if self._decision:
+            self._decision[0].cancel()
+            self._thinker.cancel()
+            self._decision = None
+        self._overlay.report = None
+        self._executor.submit(self._thinker.observe, self._observation)
 
     def _update_agent(self, dt: float) -> None:
-        """Fait réfléchir l'agent dans un autre fil : la fenêtre reste fluide.
-
-        L'observation étant immuable, elle peut être partagée sans risque.
-        """
         self._agent_time += dt
-        if self._decision is None:
-            self._decision = self._executor.submit(self._agent.choose_action, self._observation)
-        elif self._decision.done() and self._agent_time >= AGENT_DELAY:
-            action = self._decision.result()
-            self._overlay.report = self._agent.last_report
-            self._decision, self._agent_time = None, 0.0
+        self._ask()
+        if self._agent_time >= AGENT_DELAY and (decision := self._take_decision()):
+            action, self._overlay.report = decision
+            self._agent_time = 0.0
             self._play(action)
 
     def update(self, dt: float) -> None:
@@ -132,10 +176,14 @@ class GameScreen:
             return
         self._renderer.update(dt)
         self._hud.update(dt)
+        self._overlay.update(dt)
         if self._observation.is_terminal:
             self._end_time += dt
         elif self._agent:
             self._update_agent(dt)
+        elif self._advisor and (decision := self._take_decision()):
+            self._overlay.report = decision[1]
+        self._overlay.thinking = self._decision is not None
 
     # --- Dessin --------------------------------------------------------------
 
@@ -149,7 +197,14 @@ class GameScreen:
         maze_area = pygame.Rect(margin, margin, panel.left - 2 * margin, height - 2 * margin)
         self._renderer.draw(surface, maze_area)
         self._overlay.draw(surface, self._renderer, scale)
-        self._hud.draw(surface, panel, scale)
+        explained = self._thinker is not None and self._overlay.visible
+        if explained:
+            details = panel.copy()
+            details.height = round(PANEL_HEIGHT * scale)
+            details.bottom = panel.bottom
+            panel.height -= details.height + margin // 2
+            self._overlay.draw_panel(surface, details, scale)
+        self._hud.draw(surface, panel, scale, compact=explained)
         if self._show_end:
             self._draw_end(surface, scale)
         elif self._paused:

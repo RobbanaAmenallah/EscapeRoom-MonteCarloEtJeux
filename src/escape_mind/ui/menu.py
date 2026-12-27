@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 
 import pygame
 
-from escape_mind.agents import AGENTS
+from escape_mind.ai.config import PROFILES
 from escape_mind.config import CONFIGS
 from escape_mind.core.enums import Difficulty
 from escape_mind.generation.maze_generator import carve_perfect_maze
@@ -19,6 +19,9 @@ from escape_mind.ui.widgets import Button, ButtonList
 
 if TYPE_CHECKING:
     from escape_mind.ui.app import App
+
+
+PROFILE_LABELS = {"rapide": "Rapide", "standard": "Standard", "avance": "Avancé"}
 
 
 class Backdrop:
@@ -65,29 +68,39 @@ class MenuScreen:
         self._app = app
         self._backdrop = Backdrop()
         self._difficulty_button = Button("", lambda: None, on_change=self._change_difficulty)
-        ai_ready = "mcts" in AGENTS
+        self._profile_button = Button("", lambda: None, on_change=self._change_profile)
         self._buttons = ButtonList([
             Button("Nouvelle partie", lambda: app.start_game()),
             self._difficulty_button,
+            Button("Mode IA", lambda: app.start_game("mcts"), note="regarder l'IA jouer"),
+            Button("IA assistée", lambda: app.start_assisted_game(), note="jouer et demander conseil"),
+            Button("Humain contre IA", lambda: app.start_duel(), note="même labyrinthe, chacun son tour"),
+            self._profile_button,
             Button("Comment jouer", lambda: app.show(HelpScreen(app, app.show_menu))),
-            Button(
-                "Mode IA", lambda: app.start_game("mcts"), enabled=ai_ready,
-                note="" if ai_ready else "en cours de développement",
-            ),
             Button("Quitter", app.quit),
         ])
-        self._refresh_label()
+        self._refresh_labels()
+
+    def _change_profile(self, step: int) -> None:
+        names = list(PROFILES)
+        self._app.ai_profile = names[(names.index(self._app.ai_profile) + step) % len(names)]
+        self._refresh_labels()
 
     def _change_difficulty(self, step: int) -> None:
         levels = list(Difficulty)
         index = levels.index(self._app.difficulty) + step
         self._app.difficulty = levels[index % len(levels)]
-        self._refresh_label()
+        self._refresh_labels()
 
-    def _refresh_label(self) -> None:
+    def _refresh_labels(self) -> None:
         config = CONFIGS[self._app.difficulty]
         self._difficulty_button.label = f"Difficulté : {config.name}"
         self._difficulty_button.note = f"{config.rows} × {config.cols}  ·  énergie {config.initial_energy}"
+        profile = PROFILES[self._app.ai_profile]
+        self._profile_button.label = f"Profil de l'IA : {PROFILE_LABELS[self._app.ai_profile]}"
+        self._profile_button.note = (
+            f"jusqu'à {profile.num_determinizations} mondes × {profile.iterations_per_world} simulations"
+        )
 
     def handle_event(self, event: pygame.event.Event) -> None:
         self._buttons.handle_event(event)
@@ -99,7 +112,7 @@ class MenuScreen:
         self._backdrop.draw(surface)
         scale = theme.ui_scale(surface)
         width, height = surface.get_size()
-        title_center = (width / 2, height * 0.17)
+        title_center = (width / 2, height * 0.12)
         theme.draw_glow(surface, title_center, 620 * scale, theme.VIOLET, 104)
         size = round(74 * scale)
         theme.draw_text(
@@ -111,9 +124,9 @@ class MenuScreen:
             surface, "Trouvez la sortie avant que vos forces ne vous quittent.", round(18 * scale),
             theme.MUTED, (width / 2, title_center[1] + 58 * scale), anchor="center",
         )
-        area = pygame.Rect(0, round(height * 0.36), round(380 * scale), 0)
+        area = pygame.Rect(0, round(height * 0.25), round(400 * scale), 0)
         area.centerx = width // 2
-        self._buttons.layout(area, 58 * scale, 12 * scale)
+        self._buttons.layout(area, 55 * scale, 10 * scale)
         self._buttons.draw(surface, scale)
 
 
