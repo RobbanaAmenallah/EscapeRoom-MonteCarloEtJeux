@@ -1,13 +1,35 @@
-"""Agents capables de jouer. Pour ajouter MCTS, il suffit de l'inscrire dans ``AGENTS``."""
+"""Agents capables de jouer. Pour en ajouter un, il suffit de l'inscrire dans ``AGENTS``."""
 
 from collections.abc import Callable
+from random import Random
 
 from escape_mind.agents.base_agent import BaseAgent
+from escape_mind.agents.heuristic_agent import HeuristicAgent
+from escape_mind.agents.mcts_agent import MCTSAgent
 from escape_mind.agents.random_agent import RandomAgent
+from escape_mind.ai.config import PROFILES
 
-#: Nom -> fabrique ``seed -> agent``. L'entrée « mcts » activera le Mode IA du menu.
+
+def make_mcts_agent(
+    seed: int | None = None, profile: str = "standard", time_budget_ms: int | None = None
+) -> MCTSAgent:
+    return MCTSAgent(PROFILES[profile].with_changes(seed=seed, time_budget_ms=time_budget_ms))
+
+
+#: Nom -> fabrique ``seed -> agent``.
 AGENTS: dict[str, Callable[[int | None], BaseAgent]] = {
     "random": RandomAgent,
+    "heuristic": HeuristicAgent,
+    "mcts": make_mcts_agent,
 }
 
-__all__ = ["AGENTS", "BaseAgent", "RandomAgent"]
+
+def agent_seed(maze_seed: int | None) -> int | None:
+    """Graine d'agent dérivée de celle du labyrinthe, sans permettre de la retrouver."""
+    return None if maze_seed is None else Random(f"escape-mind:agent-seed:{maze_seed}").getrandbits(64)
+
+
+__all__ = [
+    "AGENTS", "BaseAgent", "HeuristicAgent", "MCTSAgent", "RandomAgent", "agent_seed",
+    "make_mcts_agent",
+]

@@ -1,4 +1,4 @@
-"""Agent aléatoire : sert à tester l'interface, ce n'est pas une intelligence artificielle."""
+"""Agent aléatoire : la référence la plus basse des expériences."""
 
 from random import Random
 

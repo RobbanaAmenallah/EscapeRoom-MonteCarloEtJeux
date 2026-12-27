@@ -7,7 +7,7 @@ import pygame
 from escape_mind.core.observation import Observation
 from escape_mind.entities import Key
 from escape_mind.ui import sprites, theme
-from escape_mind.ui.controls import CONTROLS_HELP
+from escape_mind.ui.controls import AI_CONTROLS_HELP, CONTROLS_HELP
 from escape_mind.ui.messages import describe
 
 
@@ -29,7 +29,10 @@ class Hud:
         difference = self._observation.energy - self._shown_energy
         self._shown_energy += difference * min(1.0, 8 * dt)
 
-    def draw(self, surface: pygame.Surface, area: pygame.Rect, scale: float) -> None:
+    def draw(
+        self, surface: pygame.Surface, area: pygame.Rect, scale: float, compact: bool = False
+    ) -> None:
+        """``compact`` : moins de rappels de touches, pour laisser de la place au journal."""
         theme.draw_panel(surface, area)
         margin = round(18 * scale)
         inner = area.inflate(-2 * margin, -2 * margin)
@@ -37,7 +40,9 @@ class Hud:
         y = self._draw_energy(surface, inner, y, scale)
         y = self._draw_stats(surface, inner, y, scale)
         y = self._draw_keys(surface, inner, y, scale)
-        controls_top = self._draw_controls(surface, inner, scale)
+        controls_top = self._draw_controls(
+            surface, inner, scale, AI_CONTROLS_HELP if compact else CONTROLS_HELP
+        )
         self._draw_journal(surface, inner, y, controls_top, scale)
 
     def _draw_header(self, surface: pygame.Surface, inner: pygame.Rect, scale: float) -> float:
@@ -113,10 +118,10 @@ class Hud:
             surface.blit(sprites.entity(size, Key(key_id)), (x, y - 6 * scale))
         return y + 36 * scale
 
-    def _draw_controls(self, surface, inner: pygame.Rect, scale: float) -> float:
+    def _draw_controls(self, surface, inner: pygame.Rect, scale: float, controls) -> float:
         line = 20 * scale
-        top = inner.bottom - line * len(CONTROLS_HELP)
-        for index, (keys, effect) in enumerate(CONTROLS_HELP):
+        top = inner.bottom - line * len(controls)
+        for index, (keys, effect) in enumerate(controls):
             y = top + index * line
             theme.draw_text(surface, keys, round(12.5 * scale), theme.TEXT, (inner.x, y))
             theme.draw_text(

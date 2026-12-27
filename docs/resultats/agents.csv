@@ -1,0 +1,361 @@
+experiment,agent,difficulty,seed,determinizations,iterations_per_world,settings,victory,defeat_cause,turns,moves,remaining_energy,traps_triggered,keys_collected,total_time_s,mean_decision_ms,median_decision_ms,simulations
+agents,Aléatoire,easy,0,0,0,,False,trap,76,28,0,4,0,0.0,0.005,0.005,0
+agents,Heuristique,easy,0,0,0,,True,,45,44,91,0,1,0.021,0.466,0.426,0
+agents,"MCTS, 1 monde",easy,0,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,87,56,37,2,1,40.144,461.42,468.821,15660
+agents,"MCTS, plusieurs mondes",easy,0,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,48,46,89,0,1,23.03,479.785,492.828,8640
+agents,Aléatoire,easy,1,0,0,,False,trap,107,53,0,2,0,0.0,0.004,0.004,0
+agents,Heuristique,easy,1,0,0,,True,,40,38,60,2,1,0.016,0.401,0.412,0
+agents,"MCTS, 1 monde",easy,1,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,115,70,0,3,1,57.005,495.698,540.213,20700
+agents,"MCTS, plusieurs mondes",easy,1,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,41,38,59,2,1,22.726,554.291,466.329,7380
+agents,Aléatoire,easy,2,0,0,,False,exhaustion,94,41,0,0,0,0.0,0.004,0.003,0
+agents,Heuristique,easy,2,0,0,,True,,64,62,55,1,1,0.025,0.397,0.418,0
+agents,"MCTS, 1 monde",easy,2,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,120,69,0,0,0,46.537,387.807,389.002,21600
+agents,"MCTS, plusieurs mondes",easy,2,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,70,64,44,1,1,38.615,551.636,517.207,12600
+agents,Aléatoire,easy,3,0,0,,False,exhaustion,85,28,0,1,0,0.0,0.004,0.003,0
+agents,Heuristique,easy,3,0,0,,True,,45,44,64,3,1,0.02,0.437,0.387,0
+agents,"MCTS, 1 monde",easy,3,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,105,56,4,3,1,31.493,299.929,282.998,18900
+agents,"MCTS, plusieurs mondes",easy,3,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,45,44,64,3,1,22.291,495.35,420.926,8100
+agents,Aléatoire,easy,4,0,0,,False,exhaustion,85,38,0,1,0,0.0,0.005,0.004,0
+agents,Heuristique,easy,4,0,0,,True,,28,28,64,1,1,0.01,0.365,0.341,0
+agents,"MCTS, 1 monde",easy,4,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,97,54,0,1,1,38.263,394.463,315.685,17460
+agents,"MCTS, plusieurs mondes",easy,4,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,28,28,64,1,1,14.812,529.001,458.077,5040
+agents,Aléatoire,easy,5,0,0,,False,exhaustion,106,56,0,1,0,0.001,0.01,0.004,0
+agents,Heuristique,easy,5,0,0,,True,,43,40,54,1,1,0.019,0.442,0.425,0
+agents,"MCTS, 1 monde",easy,5,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,87,50,25,1,1,39.813,457.625,486.184,15660
+agents,"MCTS, plusieurs mondes",easy,5,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,78,40,19,1,1,35.834,459.409,325.982,14040
+agents,Aléatoire,easy,6,0,0,,False,exhaustion,68,36,0,4,0,0.0,0.006,0.005,0
+agents,Heuristique,easy,6,0,0,,True,,44,42,68,1,1,0.016,0.372,0.336,0
+agents,"MCTS, 1 monde",easy,6,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,130,100,2,1,1,59.594,458.412,496.635,23400
+agents,"MCTS, plusieurs mondes",easy,6,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,44,42,68,1,1,20.586,467.852,508.247,7920
+agents,Aléatoire,easy,7,0,0,,False,exhaustion,100,54,0,0,1,0.0,0.004,0.004,0
+agents,Heuristique,easy,7,0,0,,True,,34,34,51,1,1,0.011,0.335,0.301,0
+agents,"MCTS, 1 monde",easy,7,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,92,35,0,1,1,35.89,390.111,326.345,16560
+agents,"MCTS, plusieurs mondes",easy,7,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,40,34,45,1,1,19.07,476.74,520.523,7200
+agents,Aléatoire,easy,8,0,0,,False,exhaustion,100,51,0,0,0,0.0,0.004,0.003,0
+agents,Heuristique,easy,8,0,0,,True,,30,28,87,0,1,0.01,0.346,0.354,0
+agents,"MCTS, 1 monde",easy,8,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,114,66,0,1,1,38.782,340.19,350.048,20520
+agents,"MCTS, plusieurs mondes",easy,8,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,30,28,87,0,1,16.84,561.342,601.304,5400
+agents,Aléatoire,easy,9,0,0,,False,exhaustion,72,27,0,3,0,0.0,0.006,0.005,0
+agents,Heuristique,easy,9,0,0,,True,,52,52,48,1,1,0.023,0.441,0.386,0
+agents,"MCTS, 1 monde",easy,9,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,77,35,0,2,1,35.739,464.141,531.154,13860
+agents,"MCTS, plusieurs mondes",easy,9,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,54,52,46,1,1,27.676,512.524,474.36,9720
+agents,Aléatoire,easy,10,0,0,,False,exhaustion,100,48,0,0,0,0.0,0.004,0.004,0
+agents,Heuristique,easy,10,0,0,,True,,36,36,61,2,1,0.014,0.376,0.336,0
+agents,"MCTS, 1 monde",easy,10,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,85,49,0,3,1,23.529,276.814,314.017,15300
+agents,"MCTS, plusieurs mondes",easy,10,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,30,30,47,2,1,13.163,438.769,454.999,5400
+agents,Aléatoire,easy,11,0,0,,False,exhaustion,100,49,0,0,0,0.0,0.005,0.004,0
+agents,Heuristique,easy,11,0,0,,True,,52,52,44,1,1,0.021,0.399,0.393,0
+agents,"MCTS, 1 monde",easy,11,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,108,66,0,1,1,42.516,393.665,429.464,19440
+agents,"MCTS, plusieurs mondes",easy,11,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,54,50,55,0,1,29.795,551.757,539.014,9720
+agents,Aléatoire,easy,12,0,0,,False,exhaustion,100,47,0,0,0,0.0,0.004,0.004,0
+agents,Heuristique,easy,12,0,0,,True,,37,36,40,2,1,0.015,0.393,0.402,0
+agents,"MCTS, 1 monde",easy,12,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,100,61,0,0,1,37.244,372.445,404.95,18000
+agents,"MCTS, plusieurs mondes",easy,12,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,37,36,40,2,1,18.99,513.234,532.987,6660
+agents,Aléatoire,easy,13,0,0,,False,exhaustion,94,55,0,0,0,0.0,0.004,0.004,0
+agents,Heuristique,easy,13,0,0,,True,,32,32,72,1,1,0.011,0.34,0.326,0
+agents,"MCTS, 1 monde",easy,13,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,99,56,6,1,1,38.832,392.238,305.692,17820
+agents,"MCTS, plusieurs mondes",easy,13,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,32,32,72,1,1,17.389,543.422,554.222,5760
+agents,Aléatoire,easy,14,0,0,,False,exhaustion,90,49,0,1,0,0.0,0.004,0.004,0
+agents,Heuristique,easy,14,0,0,,True,,53,52,62,2,1,0.021,0.398,0.375,0
+agents,"MCTS, 1 monde",easy,14,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,87,47,0,1,1,36.371,418.059,445.484,15660
+agents,"MCTS, plusieurs mondes",easy,14,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,66,46,51,2,1,34.427,521.624,529.57,11880
+agents,Aléatoire,easy,15,0,0,,False,exhaustion,100,40,0,0,1,0.0,0.004,0.004,0
+agents,Heuristique,easy,15,0,0,,True,,73,68,32,1,1,0.031,0.424,0.436,0
+agents,"MCTS, 1 monde",easy,15,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,85,38,0,1,1,29.163,343.094,392.719,15300
+agents,"MCTS, plusieurs mondes",easy,15,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,77,72,48,1,1,29.797,386.97,342.892,13860
+agents,Aléatoire,easy,16,0,0,,False,exhaustion,100,52,0,0,1,0.0,0.004,0.004,0
+agents,Heuristique,easy,16,0,0,,True,,34,34,71,1,1,0.013,0.383,0.329,0
+agents,"MCTS, 1 monde",easy,16,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,99,64,10,3,1,28.249,285.343,277.801,17820
+agents,"MCTS, plusieurs mondes",easy,16,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,36,34,69,1,1,14.248,395.767,385.742,6480
+agents,Aléatoire,easy,17,0,0,,False,exhaustion,94,53,0,0,0,0.0,0.004,0.004,0
+agents,Heuristique,easy,17,0,0,,True,,52,52,33,1,1,0.022,0.423,0.434,0
+agents,"MCTS, 1 monde",easy,17,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,94,56,0,0,1,24.923,265.141,241.734,16920
+agents,"MCTS, plusieurs mondes",easy,17,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,37,36,48,1,1,11.448,309.414,265.058,6660
+agents,Aléatoire,easy,18,0,0,,False,exhaustion,85,42,0,1,0,0.0,0.002,0.002,0
+agents,Heuristique,easy,18,0,0,,True,,56,52,46,1,1,0.014,0.247,0.131,0
+agents,"MCTS, 1 monde",easy,18,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,105,65,0,1,1,18.667,177.781,196.577,18900
+agents,"MCTS, plusieurs mondes",easy,18,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,50,48,63,0,1,13.258,265.15,266.039,9000
+agents,Aléatoire,easy,19,0,0,,False,exhaustion,100,48,0,0,1,0.0,0.003,0.002,0
+agents,Heuristique,easy,19,0,0,,True,,51,50,69,1,1,0.012,0.239,0.228,0
+agents,"MCTS, 1 monde",easy,19,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,81,46,39,0,1,15.082,186.193,174.081,14580
+agents,"MCTS, plusieurs mondes",easy,19,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,51,50,69,1,1,12.019,235.659,199.172,9180
+agents,Aléatoire,easy,20,0,0,,False,exhaustion,52,24,0,5,0,0.0,0.003,0.002,0
+agents,Heuristique,easy,20,0,0,,True,,52,50,37,3,1,0.012,0.224,0.216,0
+agents,"MCTS, 1 monde",easy,20,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,89,48,0,1,1,20.836,234.117,231.009,16020
+agents,"MCTS, plusieurs mondes",easy,20,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,52,50,37,3,1,14.073,270.64,218.277,9360
+agents,Aléatoire,easy,21,0,0,,False,exhaustion,120,70,0,0,0,0.0,0.002,0.002,0
+agents,Heuristique,easy,21,0,0,,True,,26,26,70,1,1,0.005,0.197,0.181,0
+agents,"MCTS, 1 monde",easy,21,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,118,60,0,1,1,19.574,165.878,141.116,21240
+agents,"MCTS, plusieurs mondes",easy,21,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,26,26,70,1,1,6.328,243.394,180.569,4680
+agents,Aléatoire,easy,22,0,0,,False,exhaustion,100,49,0,0,0,0.0,0.003,0.002,0
+agents,Heuristique,easy,22,0,0,,True,,29,28,71,0,1,0.007,0.249,0.212,0
+agents,"MCTS, 1 monde",easy,22,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,100,54,0,0,1,17.011,170.112,145.805,18000
+agents,"MCTS, plusieurs mondes",easy,22,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,27,26,73,0,1,4.833,178.995,169.316,4860
+agents,Aléatoire,easy,23,0,0,,False,exhaustion,96,46,0,1,0,0.0,0.001,0.001,0
+agents,Heuristique,easy,23,0,0,,True,,32,32,52,2,1,0.004,0.138,0.122,0
+agents,"MCTS, 1 monde",easy,23,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,112,59,0,1,1,23.952,213.857,193.241,20160
+agents,"MCTS, plusieurs mondes",easy,23,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,26,26,74,0,1,8.013,308.18,302.982,4680
+agents,Aléatoire,easy,24,0,0,,False,exhaustion,100,55,0,0,0,0.0,0.001,0.001,0
+agents,Heuristique,easy,24,0,0,,True,,55,54,50,1,1,0.009,0.156,0.13,0
+agents,"MCTS, 1 monde",easy,24,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,94,53,0,1,1,22.026,234.322,201.435,16920
+agents,"MCTS, plusieurs mondes",easy,24,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,55,54,50,1,1,15.038,273.423,222.496,9900
+agents,Aléatoire,easy,25,0,0,,False,exhaustion,100,46,0,0,0,0.0,0.003,0.003,0
+agents,Heuristique,easy,25,0,0,,True,,46,46,54,0,1,0.01,0.215,0.198,0
+agents,"MCTS, 1 monde",easy,25,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,100,72,0,0,1,23.254,232.545,174.378,18000
+agents,"MCTS, plusieurs mondes",easy,25,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,52,50,48,0,1,12.396,238.382,240.182,9360
+agents,Aléatoire,easy,26,0,0,,False,exhaustion,84,42,0,2,0,0.0,0.001,0.001,0
+agents,Heuristique,easy,26,0,0,,True,,49,46,20,3,1,0.007,0.152,0.143,0
+agents,"MCTS, 1 monde",easy,26,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,77,48,0,2,1,21.224,275.641,237.168,13860
+agents,"MCTS, plusieurs mondes",easy,26,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,49,46,20,3,1,12.434,253.758,179.332,8820
+agents,Aléatoire,easy,27,0,0,,False,exhaustion,100,49,0,0,1,0.0,0.002,0.002,0
+agents,Heuristique,easy,27,0,0,,True,,49,46,48,2,1,0.012,0.242,0.24,0
+agents,"MCTS, 1 monde",easy,27,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,112,52,0,1,1,17.884,159.678,116.489,20160
+agents,"MCTS, plusieurs mondes",easy,27,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,55,50,42,2,1,14.266,259.377,224.741,9900
+agents,Aléatoire,easy,28,0,0,,False,exhaustion,100,44,0,0,0,0.0,0.002,0.001,0
+agents,Heuristique,easy,28,0,0,,True,,32,30,60,1,1,0.004,0.133,0.112,0
+agents,"MCTS, 1 monde",easy,28,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,100,33,0,0,1,24.488,244.881,217.721,18000
+agents,"MCTS, plusieurs mondes",easy,28,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,39,34,46,1,1,13.26,340.012,288.642,7020
+agents,Aléatoire,easy,29,0,0,,False,exhaustion,103,42,0,0,0,0.0,0.001,0.001,0
+agents,Heuristique,easy,29,0,0,,True,,30,30,58,1,1,0.004,0.124,0.128,0
+agents,"MCTS, 1 monde",easy,29,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,72,52,36,1,1,24.739,343.6,289.135,12960
+agents,"MCTS, plusieurs mondes",easy,29,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,30,30,58,1,1,12.063,402.113,324.055,5400
+agents,Aléatoire,hard,0,0,0,,False,exhaustion,240,110,0,0,0,0.001,0.005,0.002,0
+agents,Heuristique,hard,0,0,0,,False,exhaustion,221,216,0,4,3,0.167,0.754,0.687,0
+agents,"MCTS, 1 monde",hard,0,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,224,150,0,2,1,242.795,1083.905,1178.571,40320
+agents,"MCTS, plusieurs mondes",hard,0,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,215,209,0,4,3,414.189,1926.462,1786.186,38700
+agents,Aléatoire,hard,1,0,0,,False,exhaustion,189,103,0,3,0,0.001,0.003,0.002,0
+agents,Heuristique,hard,1,0,0,,False,enemy,195,192,0,6,3,0.155,0.794,0.704,0
+agents,"MCTS, 1 monde",hard,1,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,enemy,178,160,0,2,3,248.901,1398.318,1486.238,32040
+agents,"MCTS, plusieurs mondes",hard,1,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,192,190,0,7,2,342.207,1782.329,1727.913,34560
+agents,Aléatoire,hard,2,0,0,,False,exhaustion,220,126,0,0,0,0.0,0.002,0.002,0
+agents,Heuristique,hard,2,0,0,,False,exhaustion,170,166,0,12,1,0.106,0.622,0.585,0
+agents,"MCTS, 1 monde",hard,2,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,196,105,0,4,0,194.64,993.06,852.512,35280
+agents,"MCTS, plusieurs mondes",hard,2,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,210,181,0,8,1,382.41,1820.999,1426.073,37800
+agents,Aléatoire,hard,3,0,0,,False,exhaustion,160,75,0,0,0,0.0,0.002,0.002,0
+agents,Heuristique,hard,3,0,0,,False,trap,207,201,0,6,3,0.163,0.788,0.759,0
+agents,"MCTS, 1 monde",hard,3,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,201,103,0,2,2,203.599,1012.933,992.563,36180
+agents,"MCTS, plusieurs mondes",hard,3,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,227,215,0,4,3,397.695,1751.962,1667.175,40860
+agents,Aléatoire,hard,4,0,0,,False,exhaustion,220,97,0,0,0,0.0,0.002,0.002,0
+agents,Heuristique,hard,4,0,0,,False,exhaustion,212,205,0,3,3,0.179,0.843,0.8,0
+agents,"MCTS, 1 monde",hard,4,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,205,113,0,1,1,237.494,1158.507,1298.125,36900
+agents,"MCTS, plusieurs mondes",hard,4,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,192,187,0,3,3,358.904,1869.292,2024.916,34560
+agents,Aléatoire,hard,5,0,0,,False,exhaustion,196,96,0,3,1,0.001,0.003,0.002,0
+agents,Heuristique,hard,5,0,0,,False,trap,219,216,0,5,3,0.176,0.803,0.724,0
+agents,"MCTS, 1 monde",hard,5,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,209,158,0,4,1,242.092,1158.335,1212.574,37620
+agents,"MCTS, plusieurs mondes",hard,5,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,208,183,0,3,3,420.302,2020.68,2045.769,37440
+agents,Aléatoire,hard,6,0,0,,False,exhaustion,166,88,0,0,1,0.0,0.002,0.002,0
+agents,Heuristique,hard,6,0,0,,False,exhaustion,176,171,0,5,3,0.096,0.544,0.5,0
+agents,"MCTS, 1 monde",hard,6,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,194,149,0,4,1,220.019,1134.117,1014.155,34920
+agents,"MCTS, plusieurs mondes",hard,6,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,202,200,12,4,3,290.38,1437.524,1151.065,36360
+agents,Aléatoire,hard,7,0,0,,False,exhaustion,220,111,0,0,0,0.001,0.002,0.002,0
+agents,Heuristique,hard,7,0,0,,False,exhaustion,198,196,0,5,3,0.136,0.687,0.713,0
+agents,"MCTS, 1 monde",hard,7,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,217,177,0,2,2,226.943,1045.819,964.886,39060
+agents,"MCTS, plusieurs mondes",hard,7,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,172,166,0,5,3,358.022,2081.524,2036.777,30960
+agents,Aléatoire,hard,8,0,0,,False,trap,126,64,0,11,0,0.0,0.004,0.003,0
+agents,Heuristique,hard,8,0,0,,True,,178,176,24,3,3,0.122,0.685,0.538,0
+agents,"MCTS, 1 monde",hard,8,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,172,148,0,5,1,179.657,1044.515,993.845,30960
+agents,"MCTS, plusieurs mondes",hard,8,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,179,176,35,2,3,460.416,2572.158,2026.125,32220
+agents,Aléatoire,hard,9,0,0,,False,exhaustion,190,91,0,0,0,0.0,0.002,0.002,0
+agents,Heuristique,hard,9,0,0,,False,exhaustion,167,164,0,2,3,0.108,0.644,0.591,0
+agents,"MCTS, 1 monde",hard,9,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,181,160,0,3,1,264.979,1463.97,1506.311,32580
+agents,"MCTS, plusieurs mondes",hard,9,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,167,164,0,2,2,451.772,2705.22,2800.8,30060
+agents,Aléatoire,hard,10,0,0,,False,exhaustion,220,100,0,0,0,0.001,0.002,0.002,0
+agents,Heuristique,hard,10,0,0,,True,,125,118,40,5,3,0.078,0.62,0.542,0
+agents,"MCTS, 1 monde",hard,10,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,178,116,0,3,0,286.922,1611.92,1702.966,32040
+agents,"MCTS, plusieurs mondes",hard,10,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,155,148,22,4,3,411.579,2655.345,2173.879,27900
+agents,Aléatoire,hard,11,0,0,,False,exhaustion,212,115,0,1,0,0.0,0.002,0.002,0
+agents,Heuristique,hard,11,0,0,,True,,167,164,10,4,3,0.116,0.696,0.476,0
+agents,"MCTS, 1 monde",hard,11,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,enemy,175,138,0,3,1,299.206,1709.748,1882.01,31500
+agents,"MCTS, plusieurs mondes",hard,11,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,140,130,49,3,3,362.978,2592.7,2272.32,25200
+agents,Aléatoire,hard,12,0,0,,False,enemy,71,37,0,0,0,0.0,0.004,0.003,0
+agents,Heuristique,hard,12,0,0,,False,trap,182,174,0,7,2,0.273,1.502,0.851,0
+agents,"MCTS, 1 monde",hard,12,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,184,149,0,2,2,256.483,1393.928,1516.624,33120
+agents,"MCTS, plusieurs mondes",hard,12,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,184,173,0,4,3,489.534,2660.513,2500.166,33120
+agents,Aléatoire,hard,13,0,0,,False,exhaustion,220,110,0,0,0,0.001,0.004,0.003,0
+agents,Heuristique,hard,13,0,0,,False,exhaustion,154,149,0,6,1,0.115,0.748,0.693,0
+agents,"MCTS, 1 monde",hard,13,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,181,150,0,2,1,223.235,1233.341,1017.846,32580
+agents,"MCTS, plusieurs mondes",hard,13,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,164,157,0,6,1,433.824,2645.271,2541.466,29520
+agents,Aléatoire,hard,14,0,0,,False,exhaustion,130,65,0,0,0,0.0,0.003,0.003,0
+agents,Heuristique,hard,14,0,0,,False,exhaustion,219,215,0,9,2,0.179,0.818,0.709,0
+agents,"MCTS, 1 monde",hard,14,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,227,162,0,2,2,291.312,1283.314,1470.314,40860
+agents,"MCTS, plusieurs mondes",hard,14,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,190,184,0,8,2,525.511,2765.846,2469.266,34200
+agents,Aléatoire,hard,15,0,0,,False,enemy,147,63,0,0,0,0.0,0.003,0.003,0
+agents,Heuristique,hard,15,0,0,,False,exhaustion,193,186,0,6,2,0.15,0.776,0.753,0
+agents,"MCTS, 1 monde",hard,15,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,182,156,0,1,1,171.693,943.37,863.452,32760
+agents,"MCTS, plusieurs mondes",hard,15,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,193,186,0,6,2,311.673,1614.886,1404.636,34740
+agents,Aléatoire,hard,16,0,0,,False,enemy,154,85,0,0,0,0.001,0.004,0.003,0
+agents,Heuristique,hard,16,0,0,,False,exhaustion,148,141,0,6,1,0.114,0.772,0.731,0
+agents,"MCTS, 1 monde",hard,16,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,179,137,0,3,0,230.357,1286.911,1199.647,32220
+agents,"MCTS, plusieurs mondes",hard,16,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,enemy,137,127,0,4,1,398.763,2910.676,2626.786,24660
+agents,Aléatoire,hard,17,0,0,,False,exhaustion,232,110,0,1,0,0.001,0.002,0.002,0
+agents,Heuristique,hard,17,0,0,,False,trap,220,216,0,6,2,0.175,0.797,0.769,0
+agents,"MCTS, 1 monde",hard,17,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,216,170,0,2,1,270.221,1251.024,1191.865,38880
+agents,"MCTS, plusieurs mondes",hard,17,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,230,216,0,5,2,485.271,2109.873,1834.044,41400
+agents,Aléatoire,hard,18,0,0,,False,exhaustion,205,89,0,1,0,0.001,0.002,0.002,0
+agents,Heuristique,hard,18,0,0,,True,,180,178,62,3,3,0.135,0.751,0.737,0
+agents,"MCTS, 1 monde",hard,18,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,240,188,0,2,1,294.64,1227.666,1158.955,43200
+agents,"MCTS, plusieurs mondes",hard,18,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,182,178,72,2,3,336.688,1849.934,1703.781,32760
+agents,Aléatoire,hard,19,0,0,,False,enemy,79,36,0,0,0,0.0,0.006,0.003,0
+agents,Heuristique,hard,19,0,0,,False,exhaustion,175,174,0,7,1,0.164,0.937,0.806,0
+agents,"MCTS, 1 monde",hard,19,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,190,165,0,6,1,232.865,1225.604,1238.22,34200
+agents,"MCTS, plusieurs mondes",hard,19,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,140,135,0,8,1,279.956,1999.683,1856.945,25200
+agents,Aléatoire,hard,20,0,0,,False,exhaustion,212,95,0,1,1,0.001,0.003,0.002,0
+agents,Heuristique,hard,20,0,0,,False,trap,187,186,0,6,3,0.135,0.72,0.654,0
+agents,"MCTS, 1 monde",hard,20,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,194,150,0,2,2,209.094,1077.805,1019.761,34920
+agents,"MCTS, plusieurs mondes",hard,20,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,124,115,0,4,1,252.068,2032.81,1812.268,22320
+agents,Aléatoire,hard,21,0,0,,False,exhaustion,220,120,0,0,1,0.001,0.003,0.002,0
+agents,Heuristique,hard,21,0,0,,False,trap,172,167,0,6,3,0.104,0.606,0.62,0
+agents,"MCTS, 1 monde",hard,21,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,143,110,0,2,1,153.166,1071.088,1205.574,25740
+agents,"MCTS, plusieurs mondes",hard,21,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,203,196,0,5,3,545.987,2689.589,2366.654,36540
+agents,Aléatoire,hard,22,0,0,,False,exhaustion,220,103,0,0,1,0.001,0.003,0.002,0
+agents,Heuristique,hard,22,0,0,,True,,193,188,2,3,3,0.155,0.802,0.731,0
+agents,"MCTS, 1 monde",hard,22,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,207,174,0,2,1,270.081,1304.737,1418.812,37260
+agents,"MCTS, plusieurs mondes",hard,22,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,181,172,34,3,3,405.98,2242.986,2270.358,32580
+agents,Aléatoire,hard,23,0,0,,False,exhaustion,220,111,0,0,0,0.0,0.002,0.002,0
+agents,Heuristique,hard,23,0,0,,True,,206,202,36,3,3,0.19,0.92,0.733,0
+agents,"MCTS, 1 monde",hard,23,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,227,195,0,4,1,235.363,1036.842,1086.423,40860
+agents,"MCTS, plusieurs mondes",hard,23,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,222,219,0,3,2,491.629,2214.543,1987.743,39960
+agents,Aléatoire,hard,24,0,0,,False,exhaustion,213,100,0,1,0,0.001,0.003,0.002,0
+agents,Heuristique,hard,24,0,0,,False,exhaustion,184,177,0,4,3,0.125,0.681,0.615,0
+agents,"MCTS, 1 monde",hard,24,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,172,128,0,2,0,242.444,1409.559,1263.489,30960
+agents,"MCTS, plusieurs mondes",hard,24,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,184,162,0,6,0,348.733,1895.289,1525.681,33120
+agents,Aléatoire,hard,25,0,0,,False,exhaustion,200,99,0,2,0,0.001,0.003,0.002,0
+agents,Heuristique,hard,25,0,0,,True,,177,168,21,5,3,0.108,0.607,0.594,0
+agents,"MCTS, 1 monde",hard,25,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,196,169,0,6,0,173.991,887.71,779.492,35280
+agents,"MCTS, plusieurs mondes",hard,25,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,180,168,18,5,3,377.798,2098.877,1855.26,32400
+agents,Aléatoire,hard,26,0,0,,False,exhaustion,205,97,0,1,1,0.001,0.003,0.002,0
+agents,Heuristique,hard,26,0,0,,False,exhaustion,178,173,0,6,3,0.13,0.729,0.717,0
+agents,"MCTS, 1 monde",hard,26,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,260,206,0,0,1,255.821,983.928,869.587,46800
+agents,"MCTS, plusieurs mondes",hard,26,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,192,188,0,7,3,308.437,1606.445,1595.688,34560
+agents,Aléatoire,hard,27,0,0,,False,enemy,91,38,0,0,1,0.0,0.002,0.002,0
+agents,Heuristique,hard,27,0,0,,False,exhaustion,198,191,0,1,2,0.105,0.528,0.516,0
+agents,"MCTS, 1 monde",hard,27,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,150,115,0,0,2,127.273,848.485,884.153,27000
+agents,"MCTS, plusieurs mondes",hard,27,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,210,203,0,4,3,258.721,1232.003,1108.061,37800
+agents,Aléatoire,hard,28,0,0,,False,exhaustion,136,64,0,13,0,0.0,0.002,0.002,0
+agents,Heuristique,hard,28,0,0,,True,,170,168,22,6,3,0.093,0.549,0.583,0
+agents,"MCTS, 1 monde",hard,28,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,201,166,0,4,0,201.761,1003.786,909.938,36180
+agents,"MCTS, plusieurs mondes",hard,28,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,86,80,114,2,3,157.396,1830.186,1552.844,15480
+agents,Aléatoire,hard,29,0,0,,False,enemy,188,95,0,1,0,0.0,0.002,0.002,0
+agents,Heuristique,hard,29,0,0,,False,exhaustion,192,187,0,7,2,0.133,0.694,0.632,0
+agents,"MCTS, 1 monde",hard,29,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,165,137,0,3,0,154.202,934.555,886.013,29700
+agents,"MCTS, plusieurs mondes",hard,29,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,134,103,0,9,0,212.794,1588.018,1563.978,24120
+agents,Aléatoire,medium,0,0,0,,False,enemy,83,34,0,1,0,0.0,0.004,0.003,0
+agents,Heuristique,medium,0,0,0,,False,exhaustion,112,108,0,3,1,0.085,0.76,0.677,0
+agents,"MCTS, 1 monde",medium,0,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,hazard,129,85,0,2,1,111.37,863.337,851.193,23220
+agents,"MCTS, plusieurs mondes",medium,0,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,112,108,0,3,1,133.448,1191.501,909.058,20160
+agents,Aléatoire,medium,1,0,0,,False,exhaustion,120,57,0,0,0,0.0,0.002,0.002,0
+agents,Heuristique,medium,1,0,0,,False,exhaustion,99,99,0,4,1,0.061,0.611,0.445,0
+agents,"MCTS, 1 monde",medium,1,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,117,93,0,2,1,106.701,911.973,949.949,21060
+agents,"MCTS, plusieurs mondes",medium,1,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,111,110,0,3,1,126.45,1139.186,909.934,19980
+agents,Aléatoire,medium,2,0,0,,False,exhaustion,150,87,0,0,0,0.0,0.003,0.003,0
+agents,Heuristique,medium,2,0,0,,True,,75,72,52,2,2,0.037,0.499,0.405,0
+agents,"MCTS, 1 monde",medium,2,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,122,70,0,1,1,109.456,897.184,944.832,21960
+agents,"MCTS, plusieurs mondes",medium,2,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,74,70,68,1,2,102.298,1382.402,1416.291,13320
+agents,Aléatoire,medium,3,0,0,,False,exhaustion,114,49,0,0,0,0.001,0.011,0.004,0
+agents,Heuristique,medium,3,0,0,,True,,112,106,23,3,2,0.081,0.725,0.53,0
+agents,"MCTS, 1 monde",medium,3,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,150,94,0,0,1,123.727,824.846,714.832,27000
+agents,"MCTS, plusieurs mondes",medium,3,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,114,106,21,3,2,150.163,1317.217,952.866,20520
+agents,Aléatoire,medium,4,0,0,,False,exhaustion,150,70,0,0,0,0.0,0.002,0.002,0
+agents,Heuristique,medium,4,0,0,,True,,86,86,62,3,2,0.032,0.374,0.373,0
+agents,"MCTS, 1 monde",medium,4,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,140,111,0,2,1,122.769,876.919,773.984,25200
+agents,"MCTS, plusieurs mondes",medium,4,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,88,86,72,2,2,122.457,1391.558,1304.702,15840
+agents,Aléatoire,medium,5,0,0,,False,exhaustion,80,43,0,5,0,0.0,0.002,0.002,0
+agents,Heuristique,medium,5,0,0,,True,,133,128,4,4,2,0.077,0.581,0.503,0
+agents,"MCTS, 1 monde",medium,5,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,enemy,143,101,0,2,0,133.867,936.136,868.308,25740
+agents,"MCTS, plusieurs mondes",medium,5,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,137,128,0,4,2,182.636,1333.107,1148.172,24660
+agents,Aléatoire,medium,6,0,0,,False,exhaustion,150,76,0,0,1,0.0,0.002,0.002,0
+agents,Heuristique,medium,6,0,0,,False,exhaustion,140,138,0,0,2,0.06,0.431,0.429,0
+agents,"MCTS, 1 monde",medium,6,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,136,99,0,1,2,146.797,1079.388,1035.652,24480
+agents,"MCTS, plusieurs mondes",medium,6,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,140,135,0,0,2,190.511,1360.791,1133.456,25200
+agents,Aléatoire,medium,7,0,0,,False,trap,123,64,0,3,0,0.001,0.006,0.002,0
+agents,Heuristique,medium,7,0,0,,True,,86,84,25,3,2,0.03,0.348,0.317,0
+agents,"MCTS, 1 monde",medium,7,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,138,117,0,1,1,162.412,1176.898,961.502,24840
+agents,"MCTS, plusieurs mondes",medium,7,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,80,78,43,2,2,135.671,1695.881,1281.704,14400
+agents,Aléatoire,medium,8,0,0,,False,exhaustion,135,72,0,1,0,0.0,0.003,0.003,0
+agents,Heuristique,medium,8,0,0,,True,,122,122,43,1,2,0.062,0.506,0.493,0
+agents,"MCTS, 1 monde",medium,8,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,hazard,189,149,0,0,1,127.624,675.259,517.554,34020
+agents,"MCTS, plusieurs mondes",medium,8,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,130,128,13,2,2,174.565,1342.809,1157.663,23400
+agents,Aléatoire,medium,9,0,0,,False,exhaustion,80,34,0,0,0,0.0,0.003,0.003,0
+agents,Heuristique,medium,9,0,0,,False,trap,92,90,0,6,1,0.039,0.425,0.393,0
+agents,"MCTS, 1 monde",medium,9,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,109,90,0,2,1,83.575,766.739,543.142,19620
+agents,"MCTS, plusieurs mondes",medium,9,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,92,90,0,5,2,97.394,1058.636,959.265,16560
+agents,Aléatoire,medium,10,0,0,,False,exhaustion,150,71,0,0,0,0.0,0.003,0.002,0
+agents,Heuristique,medium,10,0,0,,True,,106,106,46,1,2,0.069,0.651,0.532,0
+agents,"MCTS, 1 monde",medium,10,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,75,66,0,6,1,66.517,886.888,825.324,13500
+agents,"MCTS, plusieurs mondes",medium,10,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,107,106,45,1,2,113.681,1062.44,983.797,19260
+agents,Aléatoire,medium,11,0,0,,False,exhaustion,142,71,0,1,1,0.0,0.003,0.003,0
+agents,Heuristique,medium,11,0,0,,False,trap,123,118,0,3,1,0.079,0.641,0.607,0
+agents,"MCTS, 1 monde",medium,11,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,93,73,0,3,2,64.81,696.883,667.118,16740
+agents,"MCTS, plusieurs mondes",medium,11,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,123,118,0,3,1,138.922,1129.445,1028.204,22140
+agents,Aléatoire,medium,12,0,0,,False,exhaustion,150,77,0,0,0,0.0,0.003,0.002,0
+agents,Heuristique,medium,12,0,0,,False,exhaustion,126,119,0,4,1,0.073,0.58,0.486,0
+agents,"MCTS, 1 monde",medium,12,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,139,77,0,3,1,98.289,707.118,609.848,25020
+agents,"MCTS, plusieurs mondes",medium,12,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,enemy,127,117,0,3,1,107.354,845.31,831.621,22860
+agents,Aléatoire,medium,13,0,0,,False,exhaustion,110,60,0,5,1,0.0,0.002,0.002,0
+agents,Heuristique,medium,13,0,0,,True,,76,74,47,2,2,0.029,0.387,0.404,0
+agents,"MCTS, 1 monde",medium,13,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,170,123,0,0,1,112.453,661.489,683.084,30600
+agents,"MCTS, plusieurs mondes",medium,13,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,76,74,59,1,2,62.633,824.12,733.763,13680
+agents,Aléatoire,medium,14,0,0,,False,exhaustion,138,70,0,4,1,0.0,0.002,0.002,0
+agents,Heuristique,medium,14,0,0,,False,exhaustion,128,126,0,4,2,0.061,0.476,0.468,0
+agents,"MCTS, 1 monde",medium,14,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,190,98,0,0,1,102.649,540.258,476.261,34200
+agents,"MCTS, plusieurs mondes",medium,14,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,62,60,83,3,2,43.192,696.646,607.432,11160
+agents,Aléatoire,medium,15,0,0,,False,exhaustion,150,57,0,0,0,0.0,0.002,0.002,0
+agents,Heuristique,medium,15,0,0,,False,enemy,100,98,0,6,1,0.043,0.43,0.416,0
+agents,"MCTS, 1 monde",medium,15,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,121,94,0,3,1,68.291,564.391,602.881,21780
+agents,"MCTS, plusieurs mondes",medium,15,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,84,78,21,3,2,84.088,1001.043,933.753,15120
+agents,Aléatoire,medium,16,0,0,,False,exhaustion,144,81,0,0,1,0.0,0.003,0.003,0
+agents,Heuristique,medium,16,0,0,,True,,112,106,43,3,2,0.056,0.497,0.428,0
+agents,"MCTS, 1 monde",medium,16,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,124,82,0,0,1,77.898,628.211,576.937,22320
+agents,"MCTS, plusieurs mondes",medium,16,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,115,108,28,4,2,94.424,821.074,815.195,20700
+agents,Aléatoire,medium,17,0,0,,False,exhaustion,150,80,0,0,0,0.001,0.003,0.003,0
+agents,Heuristique,medium,17,0,0,,True,,128,122,6,4,2,0.073,0.572,0.495,0
+agents,"MCTS, 1 monde",medium,17,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,137,80,0,1,1,90.371,659.643,658.189,24660
+agents,"MCTS, plusieurs mondes",medium,17,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,123,110,4,2,2,112.515,914.755,748.547,22140
+agents,Aléatoire,medium,18,0,0,,False,exhaustion,102,46,0,6,1,0.0,0.002,0.002,0
+agents,Heuristique,medium,18,0,0,,False,exhaustion,129,124,0,3,2,0.048,0.374,0.35,0
+agents,"MCTS, 1 monde",medium,18,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,164,114,0,2,1,86.513,527.517,426.53,29520
+agents,"MCTS, plusieurs mondes",medium,18,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,109,104,0,3,1,98.761,906.063,807.048,19620
+agents,Aléatoire,medium,19,0,0,,False,enemy,148,69,0,0,1,0.0,0.002,0.002,0
+agents,Heuristique,medium,19,0,0,,True,,161,158,10,4,2,0.096,0.595,0.553,0
+agents,"MCTS, 1 monde",medium,19,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,138,50,32,0,2,78.594,569.523,458.096,24840
+agents,"MCTS, plusieurs mondes",medium,19,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,45,42,105,0,2,42.514,944.749,847.795,8100
+agents,Aléatoire,medium,20,0,0,,False,exhaustion,170,75,0,0,0,0.001,0.004,0.002,0
+agents,Heuristique,medium,20,0,0,,True,,110,106,2,3,2,0.061,0.551,0.571,0
+agents,"MCTS, 1 monde",medium,20,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,169,99,0,0,2,117.633,696.053,693.73,30420
+agents,"MCTS, plusieurs mondes",medium,20,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,134,128,0,4,2,118.832,886.806,918.444,24120
+agents,Aléatoire,medium,21,0,0,,False,hazard,109,64,0,3,0,0.0,0.002,0.002,0
+agents,Heuristique,medium,21,0,0,,True,,84,82,10,4,2,0.033,0.388,0.389,0
+agents,"MCTS, 1 monde",medium,21,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,127,83,0,2,0,86.378,680.141,659.081,22860
+agents,"MCTS, plusieurs mondes",medium,21,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,96,94,51,2,2,88.329,920.094,924.889,17280
+agents,Aléatoire,medium,22,0,0,,False,exhaustion,150,70,0,0,0,0.0,0.003,0.002,0
+agents,Heuristique,medium,22,0,0,,True,,84,84,53,2,2,0.041,0.483,0.448,0
+agents,"MCTS, 1 monde",medium,22,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,enemy,125,102,0,1,0,84.891,679.132,631.025,22500
+agents,"MCTS, plusieurs mondes",medium,22,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,85,84,52,2,2,82.505,970.642,803.482,15300
+agents,Aléatoire,medium,23,0,0,,False,hazard,70,36,0,1,0,0.0,0.003,0.002,0
+agents,Heuristique,medium,23,0,0,,False,exhaustion,119,116,0,5,2,0.062,0.52,0.503,0
+agents,"MCTS, 1 monde",medium,23,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,107,90,0,2,1,76.94,719.066,812.193,19260
+agents,"MCTS, plusieurs mondes",medium,23,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,95,91,0,3,2,82.642,869.913,867.917,17100
+agents,Aléatoire,medium,24,0,0,,False,exhaustion,91,46,0,1,0,0.0,0.002,0.002,0
+agents,Heuristique,medium,24,0,0,,True,,96,92,31,4,2,0.043,0.444,0.388,0
+agents,"MCTS, 1 monde",medium,24,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,enemy,85,69,0,1,0,53.646,631.133,609.439,15300
+agents,"MCTS, plusieurs mondes",medium,24,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,160,159,0,2,1,122.044,762.773,688.482,28800
+agents,Aléatoire,medium,25,0,0,,False,exhaustion,66,31,0,2,0,0.0,0.002,0.002,0
+agents,Heuristique,medium,25,0,0,,True,,112,112,66,1,2,0.047,0.419,0.376,0
+agents,"MCTS, 1 monde",medium,25,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,133,109,0,5,0,71.226,535.534,438.321,23940
+agents,"MCTS, plusieurs mondes",medium,25,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,122,108,66,1,2,106.191,870.421,815.217,21960
+agents,Aléatoire,medium,26,0,0,,False,exhaustion,125,58,0,1,0,0.0,0.002,0.002,0
+agents,Heuristique,medium,26,0,0,,True,,110,104,20,2,2,0.038,0.346,0.323,0
+agents,"MCTS, 1 monde",medium,26,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,117,90,12,2,2,81.696,698.26,659.764,21060
+agents,"MCTS, plusieurs mondes",medium,26,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,127,114,8,1,2,135.154,1064.203,1107.83,22860
+agents,Aléatoire,medium,27,0,0,,False,enemy,62,23,0,1,0,0.0,0.003,0.002,0
+agents,Heuristique,medium,27,0,0,,True,,132,126,17,3,2,0.066,0.502,0.482,0
+agents,"MCTS, 1 monde",medium,27,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,131,93,0,2,2,69.17,528.015,458.705,23580
+agents,"MCTS, plusieurs mondes",medium,27,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,96,90,33,3,2,88.037,917.057,738.397,17280
+agents,Aléatoire,medium,28,0,0,,False,trap,133,68,0,2,0,0.0,0.003,0.002,0
+agents,Heuristique,medium,28,0,0,,True,,64,64,75,3,2,0.028,0.44,0.367,0
+agents,"MCTS, 1 monde",medium,28,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,115,90,0,1,2,64.177,558.065,568.547,20700
+agents,"MCTS, plusieurs mondes",medium,28,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,72,70,95,2,2,59.309,823.741,652.26,12960
+agents,Aléatoire,medium,29,0,0,,False,hazard,109,53,0,0,0,0.001,0.005,0.003,0
+agents,Heuristique,medium,29,0,0,,True,,62,58,55,2,2,0.026,0.417,0.387,0
+agents,"MCTS, 1 monde",medium,29,1,180,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,150,59,0,0,1,67.475,449.832,389.649,27000
+agents,"MCTS, plusieurs mondes",medium,29,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,109,107,0,3,2,86.873,797.002,704.881,19620

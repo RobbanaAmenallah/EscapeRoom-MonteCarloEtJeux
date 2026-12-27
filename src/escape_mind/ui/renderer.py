@@ -143,6 +143,10 @@ class MazeRenderer:
         border = theme.mix(theme.BORDER, theme.RED, self._flash)
         pygame.draw.rect(surface, border, frame, width=2, border_radius=6)
 
+    @property
+    def player_cell(self) -> Position:
+        return self._observation.position
+
     def cell_center(self, position: Position) -> tuple[int, int]:
         """Centre d'une case en pixels de la fenêtre (utilisé par la couche IA)."""
         x, y = self._to_board(position.row, position.col)
