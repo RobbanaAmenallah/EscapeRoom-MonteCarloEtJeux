@@ -47,9 +47,9 @@ def test_worlds_are_solvable_with_the_available_energy(worlds, difficulty):
         assert report.minimal_cost <= config.max_path_cost_ratio * config.initial_energy
 
 
-def test_entities_are_on_free_floor_with_exact_counts(worlds, difficulty):
-    config = CONFIGS[difficulty]
-    for state in worlds[difficulty]:
+def test_entities_are_on_free_floor_with_exact_counts(worlds, classic_difficulty):
+    config = CONFIGS[classic_difficulty]
+    for state in worlds[classic_difficulty]:
         for position in state.entities:
             assert state.maze.terrain_at(position) is Terrain.FLOOR
         counts = Counter(type(entity) for entity in state.entities.values())
@@ -70,8 +70,8 @@ def test_no_danger_next_to_the_start(worlds, difficulty):
             assert not isinstance(state.entities.get(cell), (Trap, HazardZone, HiddenObstacle))
 
 
-def test_each_key_is_reachable_before_its_door(worlds, difficulty):
-    for state in worlds[difficulty]:
+def test_each_key_is_reachable_before_its_door(worlds, classic_difficulty):
+    for state in worlds[classic_difficulty]:
         keys = {e.key_id: p for p, e in state.entities.items() if isinstance(e, Key)}
         obstacles = [p for p, e in state.entities.items() if isinstance(e, HiddenObstacle)]
         doors = {p: e.key_id for p, e in state.entities.items() if isinstance(e, Door)}

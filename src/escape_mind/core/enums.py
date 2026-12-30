@@ -7,6 +7,12 @@ class Difficulty(Enum):
     EASY = "easy"
     MEDIUM = "medium"
     HARD = "hard"
+    #: Mode à part : trois passages, un seul choix (``generation/three_doors.py``).
+    THREE_DOORS = "three_doors"
+
+
+#: Niveaux classiques, du plus simple au plus dur.
+LEVELS = (Difficulty.EASY, Difficulty.MEDIUM, Difficulty.HARD)
 
 
 class Terrain(Enum):

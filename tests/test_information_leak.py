@@ -74,8 +74,8 @@ def test_moving_hidden_dangers_does_not_change_the_decision(difficulty):
     assert decisions[0] is decisions[1]
 
 
-def test_worlds_do_not_copy_the_real_maze(difficulty):
-    environment, agent = Environment(difficulty), MCTSAgent(SMALL)
+def test_worlds_do_not_copy_the_real_maze(classic_difficulty):
+    environment, agent = Environment(classic_difficulty), MCTSAgent(SMALL)
     agent.choose_action(environment.reset(5))
     assert agent._worlds and all(w.maze != environment._state.maze for w in agent._worlds)
 

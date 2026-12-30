@@ -7,6 +7,7 @@ l'interface n'affiche rien.
 from dataclasses import dataclass
 
 from escape_mind.core.actions import Action
+from escape_mind.core.enums import GameStatus
 from escape_mind.core.position import Position
 
 
@@ -31,6 +32,15 @@ class ActionStats:
 
 
 @dataclass(frozen=True, slots=True)
+class SimulatedFuture:
+    """Une simulation réellement effectuée : première action, cases parcourues et issue."""
+
+    action: Action
+    path: tuple[Position, ...]
+    status: GameStatus
+
+
+@dataclass(frozen=True, slots=True)
 class DecisionReport:
     chosen_action: Action
     action_stats: tuple[ActionStats, ...]
@@ -40,6 +50,8 @@ class DecisionReport:
     computation_time_ms: float = 0.0
     #: Avertissements : mondes manquants, budget épuisé, décision de repli...
     messages: tuple[str, ...] = ()
+    #: TOUTES les simulations de cette décision, quelle que soit leur première action.
+    futures: tuple[SimulatedFuture, ...] = ()
 
     @property
     def total_simulations(self) -> int:

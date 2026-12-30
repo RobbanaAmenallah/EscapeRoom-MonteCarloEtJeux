@@ -12,12 +12,14 @@ import time
 from random import Random
 
 from escape_mind.agents.base_agent import BaseAgent
-from escape_mind.agents.decision_report import ActionStats, DecisionReport
+from escape_mind.agents.decision_report import ActionStats, DecisionReport, SimulatedFuture
 from escape_mind.agents.heuristic_agent import heuristic_action
 from escape_mind.ai.aggregation import aggregate, is_significantly_better, select_action
 from escape_mind.ai.belief_state import BeliefState
 from escape_mind.ai.config import PROFILES, MCTSConfig
 from escape_mind.ai.determinization import DeterminizationGenerator
+from escape_mind.ai.flat_monte_carlo import FlatMonteCarlo
+from escape_mind.ai.information_set import InformationSetMCTS
 from escape_mind.ai.mcts import MCTS, SearchResult
 from escape_mind.ai.world_view import seen_cells
 from escape_mind.core.actions import MOVE_DELTAS, Action
@@ -36,7 +38,7 @@ class MCTSAgent(BaseAgent):
         self.config = config
         self.belief = BeliefState()
         self._generator = DeterminizationGenerator(config.attempts_per_world)
-        self._mcts = MCTS(config)
+        self._mcts = FlatMonteCarlo(config) if config.search == "flat" else MCTS(config)
         self._cancelled = threading.Event()
         self.reset()
 
@@ -103,6 +105,12 @@ class MCTSAgent(BaseAgent):
             )[:MAX_SHOWN_PATHS],
             computation_time_ms=1000 * (time.perf_counter() - begin),
             messages=tuple(messages),
+            futures=tuple(
+                SimulatedFuture(tried, path, status)
+                for result in results
+                for tried, stats in result.actions.items()
+                for path, status in stats.futures
+            ),
         )
         return action
 
@@ -142,11 +150,22 @@ class MCTSAgent(BaseAgent):
     def _search(
         self, worlds: list[GameState], observation: Observation, begin: float, messages: list[str]
     ) -> list[SearchResult]:
-        """Un arbre indépendant par monde. Le temps restant est partagé équitablement."""
+        """Une recherche par monde, ou un arbre commun à tous avec ``information_set``.
+
+        Le temps restant est partagé équitablement entre les mondes.
+        """
         config, seen = self.config, seen_cells(observation)
         end = None if config.time_budget_ms is None else begin + config.time_budget_ms / 1000
         results = []
-        for index, world in enumerate(worlds):
+        separate = worlds
+        if config.search == "information_set":
+            separate = []
+            results = InformationSetMCTS(config).search(
+                worlds, observation.available_actions, Random(self._rng.getrandbits(64)), seen,
+                deadline=end, should_stop=self._cancelled.is_set,
+            )
+            results = [result for result in results if result.iterations]
+        for index, world in enumerate(separate):
             deadline = None
             if end is not None:
                 now = time.perf_counter()

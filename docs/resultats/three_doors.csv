@@ -1,0 +1,401 @@
+experiment,agent,difficulty,seed,determinizations,iterations_per_world,settings,victory,defeat_cause,turns,moves,remaining_energy,traps_triggered,keys_collected,total_time_s,mean_decision_ms,median_decision_ms,simulations
+three_doors,Heuristique,three_doors,0,0,0,,True,,14,14,13,4,0,0.012,0.887,0.257,0
+three_doors,ISMCTS 30 × 6,three_doors,0,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,14,14,13,4,0,2.11,150.721,130.541,2520
+three_doors,MCTS 30 × 6,three_doors,0,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,14,14,13,4,0,1.719,122.79,113.386,2520
+three_doors,Monte Carlo à plat 30 × 6,three_doors,0,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,13,4,0,1.68,120.021,110.039,2520
+three_doors,Heuristique,three_doors,1,0,0,,True,,14,14,13,4,0,0.004,0.281,0.282,0
+three_doors,ISMCTS 30 × 6,three_doors,1,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,14,14,13,4,0,1.972,140.884,125.445,2520
+three_doors,MCTS 30 × 6,three_doors,1,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,14,14,13,4,0,1.716,122.606,109.041,2520
+three_doors,Monte Carlo à plat 30 × 6,three_doors,1,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,13,4,0,1.668,119.119,91.733,2520
+three_doors,Heuristique,three_doors,2,0,0,,True,,14,14,25,3,0,0.004,0.28,0.275,0
+three_doors,ISMCTS 30 × 6,three_doors,2,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,60,60,10,0,1,10.602,176.707,179.023,10800
+three_doors,MCTS 30 × 6,three_doors,2,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,60,1,0,1,10.331,149.724,175.371,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,2,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,58,58,12,0,1,8.267,142.526,141.285,10440
+three_doors,Heuristique,three_doors,3,0,0,,True,,14,14,2,5,0,0.004,0.309,0.28,0
+three_doors,ISMCTS 30 × 6,three_doors,3,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,50,50,20,0,1,8.069,161.373,158.55,9000
+three_doors,MCTS 30 × 6,three_doors,3,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,52,1,0,1,9.798,142.003,160.099,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,3,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,50,50,20,0,1,6.631,132.611,135.989,9000
+three_doors,Heuristique,three_doors,4,0,0,,True,,14,14,32,3,0,0.012,0.862,0.282,0
+three_doors,ISMCTS 30 × 6,three_doors,4,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,58,58,12,0,1,10.049,173.255,184.22,10440
+three_doors,MCTS 30 × 6,three_doors,4,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,60,1,0,1,9.802,142.065,146.067,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,4,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,58,58,12,0,1,8.004,137.995,159.952,10440
+three_doors,Heuristique,three_doors,5,0,0,,True,,14,14,32,3,0,0.008,0.583,0.286,0
+three_doors,ISMCTS 30 × 6,three_doors,5,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,50,50,20,0,1,7.672,153.442,147.788,9000
+three_doors,MCTS 30 × 6,three_doors,5,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,52,1,0,1,9.569,138.687,159.534,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,5,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,50,50,20,0,1,6.112,122.25,121.047,9000
+three_doors,Heuristique,three_doors,6,0,0,,True,,14,14,21,3,0,0.012,0.88,0.297,0
+three_doors,ISMCTS 30 × 6,three_doors,6,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,14,14,21,3,0,1.784,127.404,104.361,2520
+three_doors,MCTS 30 × 6,three_doors,6,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,14,14,21,3,0,1.538,109.888,86.783,2520
+three_doors,Monte Carlo à plat 30 × 6,three_doors,6,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,21,3,0,1.459,104.204,86.219,2520
+three_doors,Heuristique,three_doors,7,0,0,,False,trap,11,11,0,6,0,0.007,0.648,0.282,0
+three_doors,ISMCTS 30 × 6,three_doors,7,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,False,trap,11,11,0,6,0,1.742,158.408,175.647,1980
+three_doors,MCTS 30 × 6,three_doors,7,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,11,11,0,6,0,1.473,133.888,156.85,1980
+three_doors,Monte Carlo à plat 30 × 6,three_doors,7,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,False,trap,11,11,0,6,0,1.473,133.926,154.957,1980
+three_doors,Heuristique,three_doors,8,0,0,,True,,14,14,5,5,0,0.008,0.587,0.3,0
+three_doors,ISMCTS 30 × 6,three_doors,8,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,14,14,5,5,0,1.56,111.464,91.563,2520
+three_doors,MCTS 30 × 6,three_doors,8,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,14,14,5,5,0,1.4,99.971,80.721,2520
+three_doors,Monte Carlo à plat 30 × 6,three_doors,8,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,5,5,0,1.301,92.925,75.092,2520
+three_doors,Heuristique,three_doors,9,0,0,,True,,14,14,17,4,0,0.004,0.278,0.274,0
+three_doors,ISMCTS 30 × 6,three_doors,9,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,46,46,24,0,1,6.616,143.817,137.904,8280
+three_doors,MCTS 30 × 6,three_doors,9,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,48,1,0,1,9.035,130.942,149.429,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,9,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,46,46,24,0,1,5.365,116.626,112.585,8280
+three_doors,Heuristique,three_doors,10,0,0,,True,,14,14,10,4,0,0.008,0.584,0.28,0
+three_doors,ISMCTS 30 × 6,three_doors,10,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,14,14,10,4,0,2.288,163.453,171.099,2520
+three_doors,MCTS 30 × 6,three_doors,10,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,16,14,8,4,0,2.19,136.878,136.967,2880
+three_doors,Monte Carlo à plat 30 × 6,three_doors,10,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,10,4,0,1.959,139.939,140.638,2520
+three_doors,Heuristique,three_doors,11,0,0,,False,trap,12,12,0,5,0,0.008,0.643,0.289,0
+three_doors,ISMCTS 30 × 6,three_doors,11,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,False,trap,12,12,0,5,0,1.693,141.091,150.106,2160
+three_doors,MCTS 30 × 6,three_doors,11,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,12,12,0,5,0,1.442,120.131,133.906,2160
+three_doors,Monte Carlo à plat 30 × 6,three_doors,11,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,False,trap,12,12,0,5,0,1.416,117.981,135.944,2160
+three_doors,Heuristique,three_doors,12,0,0,,True,,14,14,10,4,0,0.008,0.573,0.286,0
+three_doors,ISMCTS 30 × 6,three_doors,12,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,14,14,10,4,0,1.907,136.241,146.489,2520
+three_doors,MCTS 30 × 6,three_doors,12,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,14,14,10,4,0,1.666,118.999,120.265,2520
+three_doors,Monte Carlo à plat 30 × 6,three_doors,12,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,10,4,0,1.619,115.644,123.961,2520
+three_doors,Heuristique,three_doors,13,0,0,,True,,14,14,5,5,0,0.008,0.567,0.279,0
+three_doors,ISMCTS 30 × 6,three_doors,13,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,14,14,5,5,0,1.788,127.69,94.45,2520
+three_doors,MCTS 30 × 6,three_doors,13,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,15,14,4,5,0,1.577,105.162,78.349,2700
+three_doors,Monte Carlo à plat 30 × 6,three_doors,13,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,15,14,4,5,0,1.598,106.547,79.567,2700
+three_doors,Heuristique,three_doors,14,0,0,,False,trap,13,13,0,6,0,0.008,0.585,0.27,0
+three_doors,ISMCTS 30 × 6,three_doors,14,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,38,38,32,0,1,4.925,129.614,120.7,6840
+three_doors,MCTS 30 × 6,three_doors,14,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,42,38,28,0,1,4.72,112.383,127.364,7560
+three_doors,Monte Carlo à plat 30 × 6,three_doors,14,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,38,38,32,0,1,4.024,105.888,108.268,6840
+three_doors,Heuristique,three_doors,15,0,0,,True,,14,14,17,4,0,0.008,0.573,0.292,0
+three_doors,ISMCTS 30 × 6,three_doors,15,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,52,52,18,0,1,7.78,149.621,163.469,9360
+three_doors,MCTS 30 × 6,three_doors,15,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,52,1,0,1,8.778,127.215,137.012,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,15,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,50,50,20,0,1,5.808,116.164,119.481,9000
+three_doors,Heuristique,three_doors,16,0,0,,True,,14,14,24,3,0,0.012,0.844,0.27,0
+three_doors,ISMCTS 30 × 6,three_doors,16,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,14,14,24,3,0,1.818,129.865,116.037,2520
+three_doors,MCTS 30 × 6,three_doors,16,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,15,14,23,3,0,1.614,107.614,88.922,2700
+three_doors,Monte Carlo à plat 30 × 6,three_doors,16,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,24,3,0,1.536,109.713,91.927,2520
+three_doors,Heuristique,three_doors,17,0,0,,True,,14,14,17,4,0,0.008,0.553,0.264,0
+three_doors,ISMCTS 30 × 6,three_doors,17,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,54,54,16,0,1,8.209,152.011,151.361,9720
+three_doors,MCTS 30 × 6,three_doors,17,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,56,1,0,1,9.299,134.762,151.847,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,17,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,54,54,16,0,1,6.682,123.745,126.766,9720
+three_doors,Heuristique,three_doors,18,0,0,,True,,14,14,25,3,0,0.004,0.286,0.282,0
+three_doors,ISMCTS 30 × 6,three_doors,18,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,38,38,32,0,1,4.831,127.127,116.721,6840
+three_doors,MCTS 30 × 6,three_doors,18,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,67,38,3,0,1,7.743,115.57,122.263,12060
+three_doors,Monte Carlo à plat 30 × 6,three_doors,18,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,38,38,32,0,1,3.895,102.498,99.386,6840
+three_doors,Heuristique,three_doors,19,0,0,,False,trap,10,10,0,6,0,0.003,0.254,0.243,0
+three_doors,ISMCTS 30 × 6,three_doors,19,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,False,trap,12,12,0,6,0,1.497,124.788,96.519,2160
+three_doors,MCTS 30 × 6,three_doors,19,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,10,10,0,6,0,1.13,112.972,91.148,1800
+three_doors,Monte Carlo à plat 30 × 6,three_doors,19,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,False,trap,10,10,0,6,0,1.154,115.446,91.81,1800
+three_doors,Heuristique,three_doors,20,0,0,,True,,14,14,1,5,0,0.004,0.264,0.261,0
+three_doors,ISMCTS 30 × 6,three_doors,20,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,46,46,24,0,1,6.381,138.708,135.957,8280
+three_doors,MCTS 30 × 6,three_doors,20,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,47,42,23,0,1,5.327,113.34,111.903,8460
+three_doors,Monte Carlo à plat 30 × 6,three_doors,20,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,42,42,28,0,1,4.481,106.691,103.825,7560
+three_doors,Heuristique,three_doors,21,0,0,,False,trap,12,12,0,6,0,0.007,0.602,0.264,0
+three_doors,ISMCTS 30 × 6,three_doors,21,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,False,trap,12,12,0,6,0,1.408,117.366,99.675,2160
+three_doors,MCTS 30 × 6,three_doors,21,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,12,12,0,6,0,1.248,103.963,84.97,2160
+three_doors,Monte Carlo à plat 30 × 6,three_doors,21,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,False,trap,12,12,0,6,0,1.218,101.517,75.127,2160
+three_doors,Heuristique,three_doors,22,0,0,,False,trap,10,10,0,6,0,0.007,0.674,0.273,0
+three_doors,ISMCTS 30 × 6,three_doors,22,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,False,trap,10,10,0,6,0,1.511,151.146,154.421,1800
+three_doors,MCTS 30 × 6,three_doors,22,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,11,10,0,6,0,1.442,131.079,120.996,1980
+three_doors,Monte Carlo à plat 30 × 6,three_doors,22,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,False,trap,10,10,0,6,0,1.316,131.553,124.759,1800
+three_doors,Heuristique,three_doors,23,0,0,,True,,14,14,10,4,0,0.004,0.268,0.265,0
+three_doors,ISMCTS 30 × 6,three_doors,23,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,60,60,10,0,1,9.68,161.335,182.799,10800
+three_doors,MCTS 30 × 6,three_doors,23,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,60,1,0,1,9.066,131.389,142.884,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,23,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,58,58,12,0,1,7.286,125.627,131.766,10440
+three_doors,Heuristique,three_doors,24,0,0,,True,,14,14,6,4,0,0.004,0.285,0.281,0
+three_doors,ISMCTS 30 × 6,three_doors,24,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,62,62,8,0,1,9.649,155.631,161.461,11160
+three_doors,MCTS 30 × 6,three_doors,24,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,68,58,2,0,1,9.118,134.086,143.283,12240
+three_doors,Monte Carlo à plat 30 × 6,three_doors,24,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,58,58,12,0,1,7.251,125.026,143.708,10440
+three_doors,Heuristique,three_doors,25,0,0,,True,,14,14,25,3,0,0.004,0.252,0.25,0
+three_doors,ISMCTS 30 × 6,three_doors,25,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,46,46,24,0,1,6.571,142.843,156.901,8280
+three_doors,MCTS 30 × 6,three_doors,25,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,67,46,3,0,1,7.819,116.695,122.111,12060
+three_doors,Monte Carlo à plat 30 × 6,three_doors,25,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,46,46,24,0,1,5.027,109.289,122.766,8280
+three_doors,Heuristique,three_doors,26,0,0,,True,,14,14,21,3,0,0.008,0.586,0.299,0
+three_doors,ISMCTS 30 × 6,three_doors,26,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,14,14,21,3,0,1.901,135.765,148.629,2520
+three_doors,MCTS 30 × 6,three_doors,26,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,14,14,21,3,0,1.644,117.461,124.143,2520
+three_doors,Monte Carlo à plat 30 × 6,three_doors,26,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,21,3,0,1.613,115.203,124.135,2520
+three_doors,Heuristique,three_doors,27,0,0,,True,,14,14,1,5,0,0.012,0.828,0.249,0
+three_doors,ISMCTS 30 × 6,three_doors,27,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,14,14,1,5,0,1.992,142.272,160.205,2520
+three_doors,MCTS 30 × 6,three_doors,27,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,14,14,1,5,0,1.694,120.976,135.233,2520
+three_doors,Monte Carlo à plat 30 × 6,three_doors,27,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,1,5,0,1.714,122.406,130.127,2520
+three_doors,Heuristique,three_doors,28,0,0,,True,,14,14,33,2,0,0.012,0.847,0.274,0
+three_doors,ISMCTS 30 × 6,three_doors,28,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,66,66,4,0,1,11.042,167.3,184.567,11880
+three_doors,MCTS 30 × 6,three_doors,28,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,68,1,0,1,9.649,139.843,157.88,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,28,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,66,66,4,0,1,8.833,133.836,156.491,11880
+three_doors,Heuristique,three_doors,29,0,0,,True,,14,14,1,5,0,0.008,0.559,0.27,0
+three_doors,ISMCTS 30 × 6,three_doors,29,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,14,14,1,5,0,1.723,123.048,99.793,2520
+three_doors,MCTS 30 × 6,three_doors,29,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,14,14,1,5,0,1.455,103.944,79.719,2520
+three_doors,Monte Carlo à plat 30 × 6,three_doors,29,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,1,5,0,1.466,104.745,75.135,2520
+three_doors,Heuristique,three_doors,30,0,0,,True,,14,14,6,4,0,0.004,0.281,0.258,0
+three_doors,ISMCTS 30 × 6,three_doors,30,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,50,50,20,0,1,7.18,143.598,138.2,9000
+three_doors,MCTS 30 × 6,three_doors,30,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,50,50,20,0,1,5.971,119.414,118.005,9000
+three_doors,Monte Carlo à plat 30 × 6,three_doors,30,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,50,50,20,0,1,5.807,116.136,116.87,9000
+three_doors,Heuristique,three_doors,31,0,0,,True,,14,14,21,3,0,0.005,0.371,0.282,0
+three_doors,ISMCTS 30 × 6,three_doors,31,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,14,14,21,3,0,1.762,125.831,102.197,2520
+three_doors,MCTS 30 × 6,three_doors,31,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,14,14,21,3,0,1.535,109.635,86.732,2520
+three_doors,Monte Carlo à plat 30 × 6,three_doors,31,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,21,3,0,1.512,107.986,83.8,2520
+three_doors,Heuristique,three_doors,32,0,0,,True,,14,14,25,3,0,0.008,0.549,0.261,0
+three_doors,ISMCTS 30 × 6,three_doors,32,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,42,42,28,0,1,5.381,128.108,131.486,7560
+three_doors,MCTS 30 × 6,three_doors,32,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,40,1,0,1,7.645,110.804,119.57,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,32,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,38,38,32,0,1,3.764,99.048,98.237,6840
+three_doors,Heuristique,three_doors,33,0,0,,True,,14,14,9,4,0,0.012,0.827,0.25,0
+three_doors,ISMCTS 30 × 6,three_doors,33,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,46,46,24,0,1,6.521,141.763,135.982,8280
+three_doors,MCTS 30 × 6,three_doors,33,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,48,1,0,1,8.445,122.388,134.708,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,33,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,46,46,24,0,1,5.154,112.049,109.103,8280
+three_doors,Heuristique,three_doors,34,0,0,,True,,14,14,36,2,0,0.008,0.558,0.265,0
+three_doors,ISMCTS 30 × 6,three_doors,34,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,14,14,36,2,0,1.932,137.997,124.934,2520
+three_doors,MCTS 30 × 6,three_doors,34,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,14,14,36,2,0,1.634,116.747,100.422,2520
+three_doors,Monte Carlo à plat 30 × 6,three_doors,34,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,36,2,0,1.59,113.577,103.619,2520
+three_doors,Heuristique,three_doors,35,0,0,,True,,14,14,8,5,0,0.008,0.574,0.284,0
+three_doors,ISMCTS 30 × 6,three_doors,35,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,66,66,4,0,1,11.347,171.929,174.872,11880
+three_doors,MCTS 30 × 6,three_doors,35,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,68,1,0,1,10.23,148.254,146.153,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,35,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,8,5,0,1.519,108.499,106.314,2520
+three_doors,Heuristique,three_doors,36,0,0,,True,,14,14,21,3,0,0.008,0.543,0.251,0
+three_doors,ISMCTS 30 × 6,three_doors,36,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,64,64,6,0,1,11.113,173.636,179.609,11520
+three_doors,MCTS 30 × 6,three_doors,36,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,60,1,0,1,9.38,135.943,145.815,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,36,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,58,58,12,0,1,7.782,134.172,146.41,10440
+three_doors,Heuristique,three_doors,37,0,0,,False,trap,13,13,0,6,0,0.008,0.597,0.272,0
+three_doors,ISMCTS 30 × 6,three_doors,37,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,False,trap,13,13,0,6,0,2.195,168.822,173.488,2340
+three_doors,MCTS 30 × 6,three_doors,37,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,14,13,0,6,0,2.031,145.06,157.685,2520
+three_doors,Monte Carlo à plat 30 × 6,three_doors,37,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,False,trap,13,13,0,6,0,1.879,144.561,169.786,2340
+three_doors,Heuristique,three_doors,38,0,0,,False,trap,11,11,0,5,0,0.003,0.28,0.278,0
+three_doors,ISMCTS 30 × 6,three_doors,38,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,False,trap,11,11,0,5,0,1.805,164.098,181.993,1980
+three_doors,MCTS 30 × 6,three_doors,38,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,11,11,0,5,0,1.512,137.469,153.196,1980
+three_doors,Monte Carlo à plat 30 × 6,three_doors,38,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,False,trap,12,11,0,5,0,1.591,132.619,146.59,2160
+three_doors,Heuristique,three_doors,39,0,0,,True,,14,14,20,4,0,0.012,0.865,0.286,0
+three_doors,ISMCTS 30 × 6,three_doors,39,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,60,60,10,0,1,10.004,166.733,167.458,10800
+three_doors,MCTS 30 × 6,three_doors,39,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,60,1,0,1,9.89,143.326,163.022,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,39,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,20,4,0,1.307,93.346,80.426,2520
+three_doors,Heuristique,three_doors,40,0,0,,True,,14,14,40,2,0,0.008,0.539,0.251,0
+three_doors,ISMCTS 30 × 6,three_doors,40,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,14,14,40,2,0,2.265,161.769,174.708,2520
+three_doors,MCTS 30 × 6,three_doors,40,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,15,14,39,2,0,2.079,138.593,148.936,2700
+three_doors,Monte Carlo à plat 30 × 6,three_doors,40,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,40,2,0,1.939,138.529,143.339,2520
+three_doors,Heuristique,three_doors,41,0,0,,False,exhaustion,12,12,0,5,0,0.008,0.627,0.291,0
+three_doors,ISMCTS 30 × 6,three_doors,41,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,56,56,14,0,1,9.273,165.582,168.185,10080
+three_doors,MCTS 30 × 6,three_doors,41,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,56,1,0,1,9.494,137.588,152.994,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,41,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,54,54,16,0,1,6.849,126.834,124.863,9720
+three_doors,Heuristique,three_doors,42,0,0,,True,,14,14,5,5,0,0.012,0.868,0.29,0
+three_doors,ISMCTS 30 × 6,three_doors,42,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,39,38,31,0,1,5.419,138.944,124.3,7020
+three_doors,MCTS 30 × 6,three_doors,42,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,44,38,26,0,1,5.256,119.464,134.3,7920
+three_doors,Monte Carlo à plat 30 × 6,three_doors,42,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,38,38,32,0,1,4.222,111.101,104.682,6840
+three_doors,Heuristique,three_doors,43,0,0,,True,,14,14,40,2,0,0.01,0.719,0.29,0
+three_doors,ISMCTS 30 × 6,three_doors,43,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,14,14,40,2,0,2.03,144.978,159.406,2520
+three_doors,MCTS 30 × 6,three_doors,43,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,14,14,40,2,0,1.76,125.68,133.987,2520
+three_doors,Monte Carlo à plat 30 × 6,three_doors,43,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,40,2,0,1.712,122.266,142.052,2520
+three_doors,Heuristique,three_doors,44,0,0,,True,,14,14,18,3,0,0.008,0.582,0.284,0
+three_doors,ISMCTS 30 × 6,three_doors,44,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,46,46,24,0,1,7.284,158.346,173.415,8280
+three_doors,MCTS 30 × 6,three_doors,44,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,48,1,0,1,8.929,129.411,136.481,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,44,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,46,46,24,0,1,5.57,121.088,137.159,8280
+three_doors,Heuristique,three_doors,45,0,0,,True,,14,14,32,3,0,0.008,0.589,0.292,0
+three_doors,ISMCTS 30 × 6,three_doors,45,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,62,62,8,0,1,10.849,174.99,165.767,11160
+three_doors,MCTS 30 × 6,three_doors,45,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,64,1,0,1,10.686,154.868,160.858,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,45,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,62,62,8,0,1,8.726,140.736,139.619,11160
+three_doors,Heuristique,three_doors,46,0,0,,True,,14,14,10,4,0,0.012,0.869,0.296,0
+three_doors,ISMCTS 30 × 6,three_doors,46,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,55,54,15,0,1,9.066,164.834,160.634,9900
+three_doors,MCTS 30 × 6,three_doors,46,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,56,1,0,1,9.923,143.816,167.418,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,46,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,54,54,16,0,1,7.137,132.173,134.059,9720
+three_doors,Heuristique,three_doors,47,0,0,,True,,14,14,28,3,0,0.008,0.582,0.285,0
+three_doors,ISMCTS 30 × 6,three_doors,47,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,14,14,28,3,0,2.059,147.053,122.149,2520
+three_doors,MCTS 30 × 6,three_doors,47,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,14,14,28,3,0,1.82,129.983,104.947,2520
+three_doors,Monte Carlo à plat 30 × 6,three_doors,47,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,28,3,0,1.806,129.006,98.807,2520
+three_doors,Heuristique,three_doors,48,0,0,,True,,14,14,5,5,0,0.008,0.58,0.278,0
+three_doors,ISMCTS 30 × 6,three_doors,48,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,15,14,4,5,0,2.119,141.293,123.886,2700
+three_doors,MCTS 30 × 6,three_doors,48,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,15,14,4,5,0,1.875,125.009,96.283,2700
+three_doors,Monte Carlo à plat 30 × 6,three_doors,48,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,5,5,0,1.635,116.774,83.79,2520
+three_doors,Heuristique,three_doors,49,0,0,,False,trap,10,10,0,6,0,0.003,0.279,0.277,0
+three_doors,ISMCTS 30 × 6,three_doors,49,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,59,58,11,0,1,10.356,175.524,187.933,10620
+three_doors,MCTS 30 × 6,three_doors,49,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,61,58,9,0,1,8.903,145.949,153.379,10980
+three_doors,Monte Carlo à plat 30 × 6,three_doors,49,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,58,58,12,0,1,8.013,138.159,156.377,10440
+three_doors,Heuristique,three_doors,50,0,0,,True,,14,14,6,4,0,0.004,0.274,0.272,0
+three_doors,ISMCTS 30 × 6,three_doors,50,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,66,66,4,0,1,11.901,180.324,195.695,11880
+three_doors,MCTS 30 × 6,three_doors,50,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,68,1,0,1,10.526,152.548,166.8,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,50,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,66,66,4,0,1,9.661,146.377,167.352,11880
+three_doors,Heuristique,three_doors,51,0,0,,True,,14,14,21,3,0,0.008,0.576,0.286,0
+three_doors,ISMCTS 30 × 6,three_doors,51,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,14,14,21,3,0,2.036,145.437,147.418,2520
+three_doors,MCTS 30 × 6,three_doors,51,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,14,14,21,3,0,1.753,125.204,141.564,2520
+three_doors,Monte Carlo à plat 30 × 6,three_doors,51,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,21,3,0,1.716,122.553,134.654,2520
+three_doors,Heuristique,three_doors,52,0,0,,True,,14,14,2,5,0,0.012,0.867,0.279,0
+three_doors,ISMCTS 30 × 6,three_doors,52,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,66,66,4,0,1,11.353,172.016,166.321,11880
+three_doors,MCTS 30 × 6,three_doors,52,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,68,1,0,1,10.112,146.556,151.74,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,52,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,2,5,0,1.411,100.754,82.909,2520
+three_doors,Heuristique,three_doors,53,0,0,,True,,14,14,13,4,0,0.012,0.838,0.257,0
+three_doors,ISMCTS 30 × 6,three_doors,53,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,14,14,13,4,0,1.989,142.066,141.282,2520
+three_doors,MCTS 30 × 6,three_doors,53,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,14,14,13,4,0,1.756,125.434,128.146,2520
+three_doors,Monte Carlo à plat 30 × 6,three_doors,53,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,13,4,0,1.725,123.244,131.586,2520
+three_doors,Heuristique,three_doors,54,0,0,,True,,14,14,13,4,0,0.008,0.563,0.272,0
+three_doors,ISMCTS 30 × 6,three_doors,54,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,66,66,4,0,1,11.839,179.372,200.393,11880
+three_doors,MCTS 30 × 6,three_doors,54,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,68,1,0,1,9.952,144.238,158.716,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,54,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,66,66,4,0,1,9.252,140.174,159.145,11880
+three_doors,Heuristique,three_doors,55,0,0,,False,trap,12,12,0,6,0,0.007,0.619,0.278,0
+three_doors,ISMCTS 30 × 6,three_doors,55,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,30,30,40,0,0,5.622,187.401,193.738,5400
+three_doors,MCTS 30 × 6,three_doors,55,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,40,30,30,0,0,6.155,153.863,160.246,7200
+three_doors,Monte Carlo à plat 30 × 6,three_doors,55,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,30,30,40,0,0,4.765,158.826,163.317,5400
+three_doors,Heuristique,three_doors,56,0,0,,True,,14,14,17,4,0,0.012,0.865,0.293,0
+three_doors,ISMCTS 30 × 6,three_doors,56,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,14,14,17,4,0,1.704,121.728,105.991,2520
+three_doors,MCTS 30 × 6,three_doors,56,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,33,30,22,1,0,4.927,149.292,160.828,5940
+three_doors,Monte Carlo à plat 30 × 6,three_doors,56,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,17,4,0,1.404,100.31,81.661,2520
+three_doors,Heuristique,three_doors,57,0,0,,False,trap,11,11,0,6,0,0.003,0.256,0.252,0
+three_doors,ISMCTS 30 × 6,three_doors,57,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,62,62,8,0,1,10.544,170.059,180.981,11160
+three_doors,MCTS 30 × 6,three_doors,57,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,64,1,0,1,9.738,141.124,144.149,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,57,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,62,62,8,0,1,8.494,136.997,154.039,11160
+three_doors,Heuristique,three_doors,58,0,0,,False,trap,11,11,0,5,0,0.011,1.017,0.281,0
+three_doors,ISMCTS 30 × 6,three_doors,58,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,64,64,6,0,1,11.02,172.189,173.353,11520
+three_doors,MCTS 30 × 6,three_doors,58,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,62,1,0,1,9.937,144.009,148.662,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,58,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,False,trap,11,11,0,5,0,1.211,110.102,88.463,1980
+three_doors,Heuristique,three_doors,59,0,0,,True,,14,14,40,2,0,0.004,0.283,0.28,0
+three_doors,ISMCTS 30 × 6,three_doors,59,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,14,14,40,2,0,1.936,138.296,144.564,2520
+three_doors,MCTS 30 × 6,three_doors,59,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,15,14,39,2,0,1.755,117.024,127.263,2700
+three_doors,Monte Carlo à plat 30 × 6,three_doors,59,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,15,14,39,2,0,1.741,116.049,131.033,2700
+three_doors,Heuristique,three_doors,60,0,0,,False,exhaustion,8,8,0,5,0,0.007,0.818,0.287,0
+three_doors,ISMCTS 30 × 6,three_doors,60,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,64,64,6,0,1,10.506,164.162,166.202,11520
+three_doors,MCTS 30 × 6,three_doors,60,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,64,1,0,1,9.946,144.15,151.48,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,60,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,62,62,8,0,1,8.45,136.295,156.827,11160
+three_doors,Heuristique,three_doors,61,0,0,,True,,14,14,10,4,0,0.012,0.845,0.269,0
+three_doors,ISMCTS 30 × 6,three_doors,61,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,38,38,32,0,1,5.147,135.444,120.64,6840
+three_doors,MCTS 30 × 6,three_doors,61,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,40,1,0,1,7.908,114.605,123.172,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,61,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,38,38,32,0,1,4.06,106.829,107.091,6840
+three_doors,Heuristique,three_doors,62,0,0,,True,,14,14,1,5,0,0.008,0.563,0.272,0
+three_doors,ISMCTS 30 × 6,three_doors,62,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,62,62,8,0,1,10.599,170.951,165.481,11160
+three_doors,MCTS 30 × 6,three_doors,62,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,60,1,0,1,10.123,146.704,151.864,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,62,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,58,58,12,0,1,7.832,135.038,135.186,10440
+three_doors,Heuristique,three_doors,63,0,0,,True,,14,14,18,3,0,0.008,0.565,0.274,0
+three_doors,ISMCTS 30 × 6,three_doors,63,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,62,62,8,0,1,10.742,173.256,174.305,11160
+three_doors,MCTS 30 × 6,three_doors,63,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,64,1,0,1,10.252,148.575,168.578,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,63,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,62,62,8,0,1,8.708,140.444,143.209,11160
+three_doors,Heuristique,three_doors,64,0,0,,False,trap,10,10,0,6,0,0.003,0.289,0.281,0
+three_doors,ISMCTS 30 × 6,three_doors,64,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,False,trap,10,10,0,6,0,1.375,137.462,109.774,1800
+three_doors,MCTS 30 × 6,three_doors,64,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,11,10,0,6,0,1.27,115.449,95.288,1980
+three_doors,Monte Carlo à plat 30 × 6,three_doors,64,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,False,trap,12,12,0,6,0,1.313,109.397,85.842,2160
+three_doors,Heuristique,three_doors,65,0,0,,True,,14,14,13,4,0,0.008,0.557,0.268,0
+three_doors,ISMCTS 30 × 6,three_doors,65,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,64,64,6,0,1,11.344,177.252,189.537,11520
+three_doors,MCTS 30 × 6,three_doors,65,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,64,1,0,1,10.019,145.206,153.695,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,65,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,62,62,8,0,1,8.717,140.593,160.397,11160
+three_doors,Heuristique,three_doors,66,0,0,,False,trap,12,12,0,6,0,0.003,0.284,0.281,0
+three_doors,ISMCTS 30 × 6,three_doors,66,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,False,trap,13,12,0,6,0,1.947,149.776,122.194,2340
+three_doors,MCTS 30 × 6,three_doors,66,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,12,12,0,6,0,1.432,119.297,101.719,2160
+three_doors,Monte Carlo à plat 30 × 6,three_doors,66,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,False,trap,13,12,0,6,0,1.528,117.556,94.438,2340
+three_doors,Heuristique,three_doors,67,0,0,,True,,14,14,5,5,0,0.008,0.591,0.289,0
+three_doors,ISMCTS 30 × 6,three_doors,67,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,42,42,28,0,1,6.135,146.066,163.618,7560
+three_doors,MCTS 30 × 6,three_doors,67,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,44,42,26,0,1,5.338,121.329,136.204,7920
+three_doors,Monte Carlo à plat 30 × 6,three_doors,67,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,42,42,28,0,1,4.928,117.341,121.175,7560
+three_doors,Heuristique,three_doors,68,0,0,,True,,14,14,32,3,0,0.012,0.879,0.3,0
+three_doors,ISMCTS 30 × 6,three_doors,68,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,54,54,16,0,1,8.858,164.036,175.782,9720
+three_doors,MCTS 30 × 6,three_doors,68,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,56,1,0,1,9.58,138.833,149.129,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,68,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,54,54,16,0,1,7.067,130.871,150.978,9720
+three_doors,Heuristique,three_doors,69,0,0,,True,,14,14,17,3,0,0.004,0.283,0.281,0
+three_doors,ISMCTS 30 × 6,three_doors,69,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,15,14,16,3,0,2.733,182.219,178.249,2700
+three_doors,MCTS 30 × 6,three_doors,69,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,14,14,17,3,0,2.074,148.155,150.583,2520
+three_doors,Monte Carlo à plat 30 × 6,three_doors,69,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,17,3,0,2.045,146.08,151.025,2520
+three_doors,Heuristique,three_doors,70,0,0,,False,trap,12,12,0,6,0,0.011,0.951,0.28,0
+three_doors,ISMCTS 30 × 6,three_doors,70,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,False,exhaustion,12,11,0,5,0,1.436,119.653,110.811,2160
+three_doors,MCTS 30 × 6,three_doors,70,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,12,11,0,5,0,1.256,104.652,88.332,2160
+three_doors,Monte Carlo à plat 30 × 6,three_doors,70,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,False,exhaustion,12,11,0,5,0,1.223,101.91,87.423,2160
+three_doors,Heuristique,three_doors,71,0,0,,True,,14,14,13,4,0,0.008,0.581,0.276,0
+three_doors,ISMCTS 30 × 6,three_doors,71,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,14,14,13,4,0,1.686,120.434,102.124,2520
+three_doors,MCTS 30 × 6,three_doors,71,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,14,14,13,4,0,1.424,101.691,80.404,2520
+three_doors,Monte Carlo à plat 30 × 6,three_doors,71,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,13,4,0,1.334,95.275,76.523,2520
+three_doors,Heuristique,three_doors,72,0,0,,True,,14,14,5,5,0,0.008,0.563,0.273,0
+three_doors,ISMCTS 30 × 6,three_doors,72,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,14,14,5,5,0,1.802,128.736,107.708,2520
+three_doors,MCTS 30 × 6,three_doors,72,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,15,14,4,5,0,1.669,111.279,94.259,2700
+three_doors,Monte Carlo à plat 30 × 6,three_doors,72,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,5,5,0,1.514,108.128,87.682,2520
+three_doors,Heuristique,three_doors,73,0,0,,True,,14,14,16,4,0,0.004,0.284,0.283,0
+three_doors,ISMCTS 30 × 6,three_doors,73,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,50,50,20,0,1,7.885,157.694,152.396,9000
+three_doors,MCTS 30 × 6,three_doors,73,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,52,1,0,1,9.794,141.945,162.988,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,73,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,50,50,20,0,1,6.466,129.315,131.081,9000
+three_doors,Heuristique,three_doors,74,0,0,,False,trap,13,13,0,6,0,0.012,0.902,0.278,0
+three_doors,ISMCTS 30 × 6,three_doors,74,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,False,trap,13,13,0,6,0,1.968,151.417,133.747,2340
+three_doors,MCTS 30 × 6,three_doors,74,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,13,13,0,6,0,1.739,133.793,112.549,2340
+three_doors,Monte Carlo à plat 30 × 6,three_doors,74,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,False,trap,13,13,0,6,0,1.712,131.665,110.21,2340
+three_doors,Heuristique,three_doors,75,0,0,,False,trap,13,13,0,5,0,0.008,0.587,0.271,0
+three_doors,ISMCTS 30 × 6,three_doors,75,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,57,56,13,0,1,9.563,167.765,181.91,10260
+three_doors,MCTS 30 × 6,three_doors,75,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,56,1,0,1,9.364,135.707,141.514,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,75,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,54,54,16,0,1,6.911,127.973,148.452,9720
+three_doors,Heuristique,three_doors,76,0,0,,True,,14,14,36,2,0,0.004,0.296,0.29,0
+three_doors,ISMCTS 30 × 6,three_doors,76,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,14,14,36,2,0,2.682,191.59,187.908,2520
+three_doors,MCTS 30 × 6,three_doors,76,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,14,14,36,2,0,2.402,171.591,165.461,2520
+three_doors,Monte Carlo à plat 30 × 6,three_doors,76,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,36,2,0,2.355,168.212,166.501,2520
+three_doors,Heuristique,three_doors,77,0,0,,True,,14,14,40,2,0,0.012,0.858,0.285,0
+three_doors,ISMCTS 30 × 6,three_doors,77,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,58,58,12,0,1,9.912,170.904,183.305,10440
+three_doors,MCTS 30 × 6,three_doors,77,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,60,1,0,1,9.923,143.809,159.559,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,77,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,58,58,12,0,1,7.81,134.651,151.367,10440
+three_doors,Heuristique,three_doors,78,0,0,,True,,14,14,9,4,0,0.008,0.583,0.293,0
+three_doors,ISMCTS 30 × 6,three_doors,78,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,66,66,4,0,1,12.344,187.025,200.09,11880
+three_doors,MCTS 30 × 6,three_doors,78,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,68,66,2,0,1,10.591,155.75,171.502,12240
+three_doors,Monte Carlo à plat 30 × 6,three_doors,78,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,66,66,4,0,1,9.843,149.141,169.193,11880
+three_doors,Heuristique,three_doors,79,0,0,,False,trap,12,12,0,6,0,0.008,0.626,0.287,0
+three_doors,ISMCTS 30 × 6,three_doors,79,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,False,trap,12,12,0,6,0,1.79,149.196,131.567,2160
+three_doors,MCTS 30 × 6,three_doors,79,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,12,12,0,6,0,1.486,123.802,114.629,2160
+three_doors,Monte Carlo à plat 30 × 6,three_doors,79,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,False,trap,12,12,0,6,0,1.492,124.301,116.766,2160
+three_doors,Heuristique,three_doors,80,0,0,,True,,14,14,13,4,0,0.008,0.58,0.288,0
+three_doors,ISMCTS 30 × 6,three_doors,80,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,52,52,18,0,1,8.219,158.06,177.479,9360
+three_doors,MCTS 30 × 6,three_doors,80,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,52,1,0,1,8.981,130.154,142.681,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,80,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,50,50,20,0,1,6.087,121.744,131.683,9000
+three_doors,Heuristique,three_doors,81,0,0,,True,,14,14,1,5,0,0.008,0.586,0.299,0
+three_doors,ISMCTS 30 × 6,three_doors,81,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,38,38,32,0,1,5.155,135.656,128.234,6840
+three_doors,MCTS 30 × 6,three_doors,81,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,40,1,0,1,8.517,123.437,135.101,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,81,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,38,38,32,0,1,4.12,108.411,102.347,6840
+three_doors,Heuristique,three_doors,82,0,0,,True,,14,14,32,3,0,0.008,0.588,0.286,0
+three_doors,ISMCTS 30 × 6,three_doors,82,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,62,62,8,0,1,11.173,180.214,192.313,11160
+three_doors,MCTS 30 × 6,three_doors,82,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,64,1,0,1,10.277,148.942,160.26,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,82,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,62,62,8,0,1,8.956,144.445,160.117,11160
+three_doors,Heuristique,three_doors,83,0,0,,True,,14,14,25,3,0,0.008,0.6,0.293,0
+three_doors,ISMCTS 30 × 6,three_doors,83,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,50,50,20,0,1,7.721,154.425,150.663,9000
+three_doors,MCTS 30 × 6,three_doors,83,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,52,1,0,1,10.03,145.358,167.935,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,83,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,50,50,20,0,1,6.385,127.71,119.236,9000
+three_doors,Heuristique,three_doors,84,0,0,,False,trap,10,10,0,6,0,0.003,0.286,0.281,0
+three_doors,ISMCTS 30 × 6,three_doors,84,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,False,trap,10,10,0,6,0,1.589,158.895,166.5,1800
+three_doors,MCTS 30 × 6,three_doors,84,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,11,10,0,6,0,1.481,134.678,143.634,1980
+three_doors,Monte Carlo à plat 30 × 6,three_doors,84,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,False,trap,11,10,0,6,0,1.364,124.005,128.874,1980
+three_doors,Heuristique,three_doors,85,0,0,,True,,14,14,28,3,0,0.008,0.57,0.284,0
+three_doors,ISMCTS 30 × 6,three_doors,85,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,54,54,16,0,1,8.65,160.188,143.839,9720
+three_doors,MCTS 30 × 6,three_doors,85,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,55,54,15,0,1,7.442,135.301,134.069,9900
+three_doors,Monte Carlo à plat 30 × 6,three_doors,85,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,54,54,16,0,1,6.995,129.532,132.446,9720
+three_doors,Heuristique,three_doors,86,0,0,,True,,14,14,6,4,0,0.008,0.581,0.291,0
+three_doors,ISMCTS 30 × 6,three_doors,86,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,60,60,10,0,1,10.122,168.701,185.077,10800
+three_doors,MCTS 30 × 6,three_doors,86,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,60,1,0,1,9.67,140.138,145.871,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,86,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,58,58,12,0,1,8.003,137.983,157.212,10440
+three_doors,Heuristique,three_doors,87,0,0,,True,,14,14,13,4,0,0.013,0.907,0.322,0
+three_doors,ISMCTS 30 × 6,three_doors,87,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,66,66,4,0,1,12.15,184.085,199.193,11880
+three_doors,MCTS 30 × 6,three_doors,87,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,68,1,0,1,10.225,148.184,166.685,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,87,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,66,66,4,0,1,9.544,144.608,168.285,11880
+three_doors,Heuristique,three_doors,88,0,0,,True,,14,14,10,4,0,0.008,0.582,0.291,0
+three_doors,ISMCTS 30 × 6,three_doors,88,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,66,66,4,0,1,11.844,179.46,183.196,11880
+three_doors,MCTS 30 × 6,three_doors,88,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,68,1,0,1,10.739,155.632,165.791,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,88,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,66,66,4,0,1,9.881,149.717,152.692,11880
+three_doors,Heuristique,three_doors,89,0,0,,True,,14,14,8,5,0,0.008,0.581,0.293,0
+three_doors,ISMCTS 30 × 6,three_doors,89,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,40,40,30,0,1,5.471,136.775,137.694,7200
+three_doors,MCTS 30 × 6,three_doors,89,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,40,1,0,1,8.255,119.633,127.57,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,89,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,38,38,32,0,1,4.081,107.387,103.493,6840
+three_doors,Heuristique,three_doors,90,0,0,,False,trap,12,12,0,6,0,0.008,0.657,0.285,0
+three_doors,ISMCTS 30 × 6,three_doors,90,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,54,54,16,0,1,8.8,162.968,183.989,9720
+three_doors,MCTS 30 × 6,three_doors,90,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,56,1,0,1,9.412,136.409,150.07,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,90,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,54,54,16,0,1,6.932,128.371,148.31,9720
+three_doors,Heuristique,three_doors,91,0,0,,True,,14,14,28,3,0,0.008,0.547,0.257,0
+three_doors,ISMCTS 30 × 6,three_doors,91,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,14,14,28,3,0,1.712,122.252,100.374,2520
+three_doors,MCTS 30 × 6,three_doors,91,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,14,14,28,3,0,1.392,99.393,81.233,2520
+three_doors,Monte Carlo à plat 30 × 6,three_doors,91,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,28,3,0,1.418,101.29,80.945,2520
+three_doors,Heuristique,three_doors,92,0,0,,True,,14,14,44,1,0,0.004,0.277,0.269,0
+three_doors,ISMCTS 30 × 6,three_doors,92,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,14,14,44,1,0,2.289,163.495,167.566,2520
+three_doors,MCTS 30 × 6,three_doors,92,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,14,14,44,1,0,1.862,132.991,145.748,2520
+three_doors,Monte Carlo à plat 30 × 6,three_doors,92,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,44,1,0,1.854,132.456,149.258,2520
+three_doors,Heuristique,three_doors,93,0,0,,True,,14,14,13,4,0,0.008,0.585,0.294,0
+three_doors,ISMCTS 30 × 6,three_doors,93,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,14,14,13,4,0,1.748,124.822,105.234,2520
+three_doors,MCTS 30 × 6,three_doors,93,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,14,14,13,4,0,1.498,106.966,91.211,2520
+three_doors,Monte Carlo à plat 30 × 6,three_doors,93,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,14,14,13,4,0,1.45,103.561,86.783,2520
+three_doors,Heuristique,three_doors,94,0,0,,False,trap,11,11,0,6,0,0.012,1.093,0.285,0
+three_doors,ISMCTS 30 × 6,three_doors,94,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,50,50,20,0,1,8.153,163.061,176.135,9000
+three_doors,MCTS 30 × 6,three_doors,94,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,52,1,0,1,9.78,141.743,145.134,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,94,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,50,50,20,0,1,6.623,132.465,157.4,9000
+three_doors,Heuristique,three_doors,95,0,0,,True,,14,14,21,3,0,0.008,0.571,0.284,0
+three_doors,ISMCTS 30 × 6,three_doors,95,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,60,60,10,0,1,10.507,175.115,183.761,10800
+three_doors,MCTS 30 × 6,three_doors,95,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,60,1,0,1,10.184,147.595,154.369,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,95,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,58,58,12,0,1,8.323,143.501,167.669,10440
+three_doors,Heuristique,three_doors,96,0,0,,True,,14,14,5,5,0,0.005,0.342,0.291,0
+three_doors,ISMCTS 30 × 6,three_doors,96,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,62,62,8,0,1,11.275,181.85,205.162,11160
+three_doors,MCTS 30 × 6,three_doors,96,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,64,1,0,1,10.165,147.318,161.181,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,96,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,62,62,8,0,1,8.83,142.422,161.209,11160
+three_doors,Heuristique,three_doors,97,0,0,,True,,14,14,17,4,0,0.008,0.573,0.28,0
+three_doors,ISMCTS 30 × 6,three_doors,97,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,63,62,7,0,1,11.743,186.398,200.157,11340
+three_doors,MCTS 30 × 6,three_doors,97,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,64,1,0,1,10.296,149.221,157.526,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,97,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,62,62,8,0,1,9.0,145.163,168.973,11160
+three_doors,Heuristique,three_doors,98,0,0,,True,,14,14,1,5,0,0.004,0.285,0.281,0
+three_doors,ISMCTS 30 × 6,three_doors,98,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,14,14,1,5,0,1.738,124.167,98.554,2520
+three_doors,MCTS 30 × 6,three_doors,98,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,32,30,15,2,0,4.699,146.851,171.768,5760
+three_doors,Monte Carlo à plat 30 × 6,three_doors,98,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,30,30,17,2,0,4.246,141.526,166.621,5400
+three_doors,Heuristique,three_doors,99,0,0,,True,,14,14,1,5,0,0.008,0.568,0.281,0
+three_doors,ISMCTS 30 × 6,three_doors,99,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,50,50,20,0,1,5.498,109.954,81.408,9000
+three_doors,MCTS 30 × 6,three_doors,99,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,69,52,1,0,1,9.632,139.599,152.801,12420
+three_doors,Monte Carlo à plat 30 × 6,three_doors,99,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,50,50,20,0,1,6.544,130.886,142.29,9000

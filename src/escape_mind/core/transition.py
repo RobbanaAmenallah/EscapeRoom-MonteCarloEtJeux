@@ -201,7 +201,17 @@ def _try_move(state: GameState, action: Action, events: list[GameEvent]) -> bool
     player.position = target
     player.moves += 1
     events.append(GameEvent(EventType.MOVED, target))
+    if state.config.three_doors and isinstance(entity, Door):
+        _seal_other_doors(state, target, events)
     return True
+
+
+def _seal_other_doors(state: GameState, chosen: Position, events: list[GameEvent]) -> None:
+    """Mode « Trois portes » : franchir une porte condamne définitivement les autres."""
+    for position, entity in list(state.entities.items()):
+        if isinstance(entity, Door) and position != chosen and not entity.sealed:
+            state.entities[position] = entity.condemned()
+            events.append(GameEvent(EventType.DOOR_SEALED, position, key_id=entity.key_id))
 
 
 def _inspect(state: GameState, events: list[GameEvent]) -> None:

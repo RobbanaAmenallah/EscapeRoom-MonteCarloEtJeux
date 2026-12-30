@@ -1,13 +1,22 @@
-"""Explication des décisions de l'IA : chemins supposés sur la carte et tableau des actions.
+"""Explication des décisions de l'IA : futurs imaginés sur la carte et tableau des actions.
+
+Chaque couleur correspond à une première action. Les simulations qui partagent un passage
+s'y additionnent : plus il est large et lumineux, plus il apparaît dans les futurs de l'action.
 
 Affiche exclusivement le ``DecisionReport`` publié par l'agent. Sans rapport, aucune valeur
 n'est dessinée ni inventée.
 """
 
+from collections import Counter
+from dataclasses import dataclass, field
+from math import sqrt
+
 import pygame
 
 from escape_mind.agents.decision_report import ActionStats, DecisionReport
 from escape_mind.core.actions import MOVE_DELTAS, Action
+from escape_mind.core.enums import GameStatus
+from escape_mind.core.position import Position
 from escape_mind.ui import theme
 from escape_mind.ui.renderer import MazeRenderer
 
@@ -21,7 +30,41 @@ ACTION_NAMES = {
 }
 #: Taux de réussite simulé au-dessus duquel une option est favorable, au-dessous défavorable.
 FAVOURABLE, UNFAVOURABLE = 0.6, 0.3
-PANEL_HEIGHT = 292
+PANEL_HEIGHT = 306
+#: Décalage de chaque couleur, en part de case : les futurs restent côte à côte, sans se masquer.
+LANES: dict[Action, tuple[float, float]] = {
+    Action.MOVE_UP: (-0.21, -0.21), Action.MOVE_LEFT: (-0.13, 0.13), Action.WAIT: (-0.04, -0.04),
+    Action.INSPECT: (0.04, 0.04), Action.MOVE_RIGHT: (0.13, -0.13), Action.MOVE_DOWN: (0.21, 0.21),
+}
+
+
+@dataclass(slots=True)
+class FutureMap:
+    """Futurs d'une première action, additionnés passage par passage."""
+
+    count: int = 0
+    #: Nombre de simulations empruntant chaque passage entre deux cases voisines.
+    passages: Counter[tuple[Position, Position]] = field(default_factory=Counter)
+    victories: Counter[Position] = field(default_factory=Counter)
+    defeats: Counter[Position] = field(default_factory=Counter)
+
+
+def gather_futures(report: DecisionReport) -> dict[Action, FutureMap]:
+    """Sans le détail des simulations, seuls les chemins de l'action choisie sont disponibles."""
+    futures = [(f.action, f.path, f.status) for f in report.futures] or [
+        (report.chosen_action, path, GameStatus.RUNNING) for path in report.simulated_paths
+    ]
+    maps: dict[Action, FutureMap] = {}
+    for action, path, status in futures:
+        future = maps.setdefault(action, FutureMap())
+        future.count += 1
+        # Un passage emprunté plusieurs fois par la même simulation ne compte qu'une fois.
+        future.passages.update({(min(a, b), max(a, b)) for a, b in zip(path, path[1:])})
+        if status is GameStatus.VICTORY:
+            future.victories[path[-1]] += 1
+        elif status is GameStatus.DEFEAT:
+            future.defeats[path[-1]] += 1
+    return maps
 
 
 def outlook_color(stats: ActionStats) -> theme.Color:
@@ -39,6 +82,23 @@ class AiOverlay:
         self._hint = hint
         self._recommends = recommends
         self._time = 0.0
+        #: Action dont les futurs sont affichés seuls, ou ``None`` pour tous les déplacements.
+        self.focus: Action | None = None
+        self._futures: tuple[DecisionReport, dict[Action, FutureMap]] | None = None
+        self._layer: tuple[tuple, pygame.Surface] | None = None
+
+    def _is_shown(self, action: Action) -> bool:
+        """Par défaut, les déplacements : rester sur place mène aux mêmes chemins qu'eux."""
+        return action is self.focus or (self.focus is None and action in MOVE_DELTAS)
+
+    def next_focus(self) -> None:
+        """Tous les déplacements, puis chacune à son tour."""
+        choices = [None, *LANES]
+        if self.report is not None:
+            tried = {stats.action for stats in self.report.action_stats}
+            choices = [None, *(action for action in LANES if action in tried)]
+        index = choices.index(self.focus) if self.focus in choices else -1
+        self.focus = choices[(index + 1) % len(choices)]
 
     def update(self, dt: float) -> None:
         self._time += dt
@@ -46,19 +106,53 @@ class AiOverlay:
     # --- Sur le labyrinthe -----------------------------------------------------
 
     def draw(self, surface: pygame.Surface, renderer: MazeRenderer, scale: float) -> None:
-        """Chemins imaginés : translucides et cyan, jamais confondus avec la carte réelle."""
+        """Futurs imaginés : translucides, jamais confondus avec la carte réelle."""
         if not self.visible or self.report is None:
             return
-        layer = pygame.Surface(surface.get_size(), pygame.SRCALPHA)
-        width = max(2, renderer.tile_size // 9)
-        for path in self.report.simulated_paths:
-            points = [renderer.cell_center(position) for position in path]
-            if len(points) > 1:
-                pygame.draw.lines(layer, (*theme.CYAN, 110), False, points, width)
-                pygame.draw.circle(layer, (*theme.CYAN, 190), points[-1], width * 1.6)
+        if self._futures is None or self._futures[0] is not self.report:
+            self._futures, self._layer = (self.report, gather_futures(self.report)), None
+        key = (surface.get_size(), renderer.origin, renderer.tile_size, self.focus)
+        if self._layer is None or self._layer[0] != key:
+            layer = pygame.Surface(surface.get_size(), pygame.SRCALPHA)
+            maps = self._futures[1]
+            still = not any(action in MOVE_DELTAS for action in maps)  # aucun déplacement simulé
+            for action in LANES:
+                if action in maps and (self._is_shown(action) or (self.focus is None and still)):
+                    self._draw_futures(layer, renderer, action, maps[action])
+            self._layer = key, layer
+        surface.blit(self._layer[1], (0, 0))
         if self._recommends:
+            layer = pygame.Surface(surface.get_size(), pygame.SRCALPHA)
             self._draw_recommendation(layer, renderer)
-        surface.blit(layer, (0, 0))
+            surface.blit(layer, (0, 0))
+
+    def _draw_futures(
+        self, layer: pygame.Surface, renderer: MazeRenderer, action: Action, future: FutureMap
+    ) -> None:
+        color, size = theme.ACTION_COLORS[action], renderer.tile_size
+        shift = LANES[action] if self.focus is None else (0.0, 0.0)
+
+        def place(cell: Position) -> tuple[int, int]:
+            x, y = renderer.cell_center(cell)
+            return round(x + shift[0] * size), round(y + shift[1] * size)
+
+        # Les passages rares d'abord : les plus empruntés restent visibles par-dessus.
+        for (a, b), count in sorted(future.passages.items(), key=lambda item: item[1]):
+            share = sqrt(count / future.count)
+            width = max(1, round(size * (0.04 + 0.10 * share)))
+            pygame.draw.line(layer, (*color, round(30 + 215 * share)), place(a), place(b), width)
+        for ends, victory in ((future.defeats, False), (future.victories, True)):
+            for cell, count in ends.items():
+                x, y = place(cell)
+                radius = max(2, round(size * (0.08 + 0.14 * sqrt(count / future.count))))
+                if victory:
+                    pygame.draw.circle(layer, (*color, 255), (x, y), radius)
+                else:
+                    for side in (-1, 1):
+                        pygame.draw.line(
+                            layer, (*theme.RED, 210), (x - radius, y - side * radius),
+                            (x + radius, y + side * radius), max(1, size // 16),
+                        )
 
     def _draw_recommendation(self, layer: pygame.Surface, renderer: MazeRenderer) -> None:
         """Entoure la case conseillée, ou le personnage si l'IA propose de rester."""
@@ -94,7 +188,7 @@ class AiOverlay:
         if report is None:
             return
         y += 24 * scale
-        bar_left, value_right = x + 82 * scale, right - 38 * scale
+        bar_left, value_right = x + 92 * scale, right - 46 * scale
         for title, column, anchor in (
             ("Action", x, "topleft"), ("Réussite", bar_left, "topleft"),
             ("Valeur", value_right, "topright"), ("Essais", right, "topright"),
@@ -121,8 +215,15 @@ class AiOverlay:
             )
             pygame.draw.rect(surface, theme.PANEL_LIGHT, band, border_radius=6)
             pygame.draw.rect(surface, theme.CYAN, band, width=1, border_radius=6)
-        theme.draw_text(surface, ACTION_NAMES[stats.action], size, theme.TEXT, (x, y), bold=chosen)
-        bar = pygame.Rect(round(bar_left), round(y + 5 * scale), round(38 * scale), round(8 * scale))
+        dot = round(x + 4 * scale), round(y + 8 * scale)
+        shown = self._is_shown(stats.action)
+        pygame.draw.circle(
+            surface, theme.ACTION_COLORS[stats.action], dot, max(3, round(4.5 * scale)), 0 if shown else 1
+        )
+        theme.draw_text(
+            surface, ACTION_NAMES[stats.action], size, theme.TEXT, (x + 13 * scale, y), bold=chosen
+        )
+        bar = pygame.Rect(round(bar_left), round(y + 5 * scale), round(32 * scale), round(8 * scale))
         pygame.draw.rect(surface, theme.BACKGROUND, bar, border_radius=3)
         filled = bar.copy()
         filled.width = round(bar.width * stats.success_rate)
@@ -144,5 +245,7 @@ class AiOverlay:
             f"Échec simulé : {stats.defeat_rate:.0%}. Écart entre mondes : {stats.deviation:.2f}."
             for stats in report.action_stats if stats.action is report.chosen_action
         ]
-        captions.append("Estimations sur des mondes supposés, sans garantie. En cyan : chemins imaginés.")
+        shown = "une couleur par direction" if self.focus is None else ACTION_NAMES[self.focus].lower()
+        captions.append(f"Futurs affichés : {shown} (F pour changer). Rond : sortie. Croix : échec.")
+        captions.append("Estimations sur des mondes supposés, sans garantie.")
         return [*captions, *report.messages]

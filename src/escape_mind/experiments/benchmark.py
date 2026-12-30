@@ -43,6 +43,8 @@ def describe_job(job: Job, **measures) -> GameRecord:
         f"C={config.exploration_constant} gamma={config.discount_factor} "
         f"aggregation={config.aggregation} threshold={config.switch_threshold} "
         f"keep_worlds={config.keep_worlds}"
+        # Absent pour un arbre par monde : les CSV antérieurs restent réutilisables.
+        + ("" if config.search == "tree" else f" search={config.search}")
     )
     empty = dict.fromkeys(MEASURES, 0)
     return GameRecord(

@@ -16,13 +16,18 @@ class Door:
 
     key_id: str
     is_open: bool = False
+    #: Condamnée pour toute la partie : plus aucune clé ne l'ouvre.
+    sealed: bool = False
 
     @property
     def entity_type(self) -> EntityType:
         return EntityType.OPEN_DOOR if self.is_open else EntityType.LOCKED_DOOR
 
     def can_open(self, keys: Collection[str]) -> bool:
-        return self.key_id in keys
+        return self.key_id in keys and not self.sealed
 
     def opened(self) -> "Door":
         return replace(self, is_open=True)
+
+    def condemned(self) -> "Door":
+        return replace(self, is_open=False, sealed=True)

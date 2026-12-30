@@ -11,6 +11,8 @@ sont dans [`resultats/`](resultats/).
   sur 30 au niveau moyen.
 - Le **test d'écart** est ce qui rend l'IA compétitive : sans lui (PIMC pur), 1 victoire sur 30.
 - Des simulations **heuristiques** valent mieux que des simulations aléatoires : 18 victoires contre 8 (`p` = 0,006).
+- **L'arbre n'apporte pas de gain démontré** : un Monte Carlo à plat fait aussi bien à 180 simulations par décision (section 13).
+- En mode **« Trois portes »**, la recherche bat l'heuristique : 87 victoires sur 100 contre 77 (`p` = 0,002, section 14).
 - Au-delà, nombre de mondes, budget, C et γ ne montrent **aucun effet démontrable** avec 30 parties.
 
 ## 1. Protocole
@@ -199,7 +201,8 @@ Trois explications plausibles, non départagées par ces expériences :
 
 ## 11. Améliorations possibles
 
-- *Information Set MCTS*, pour réduire la strategy fusion.
+- Évaluer une action par sa meilleure suite plutôt que par sa moyenne, pour éviter le gaspillage décrit en section 14.
+- Un agent « oracle » connaissant la carte, pour savoir quelles parties sont gagnables.
 - Pondérer les mondes selon leur vraisemblance au lieu de leur donner le même poids.
 - Une politique de simulation plus variée, qui sache poursuivre d'autres plans que l'heuristique.
 - Accélérer les simulations, puis refaire les comparaisons sur 100 à 300 parties.
@@ -219,3 +222,58 @@ $env:PYTHONPATH = "src"
 ```
 
 Compter environ 2 h 20. Les victoires et les tours seront identiques, pas les temps.
+
+## 13. Avec ou sans arbre
+
+Trois recherches avec les mêmes mondes, le même budget et la même décision finale. Niveau moyen. Mesures faites sur un serveur
+Linux à 2 processus : les temps ne se comparent pas à ceux des sections précédentes. Les victoires, si : les parties communes aux deux
+machines sont identiques.
+
+### 180 simulations par décision (30 labyrinthes)
+
+| Agent | Victoires | IC 95 % | Énergie (victoires) | Tours | Décision moy. (ms) | Gagne / perd seul | p |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Heuristique | 20/30 | 49 % – 81 % | 34 | 107 ± 24 | < 1 | 4 / 2 | 0,688 |
+| MCTS 30 × 6 | 18/30 | 42 % – 75 % | 48 | 105 ± 26 | 440 | référence | – |
+| Monte Carlo à plat 30 × 6 | 19/30 | 46 % – 78 % | 43 | 103 ± 24 | 447 | 3 / 2 | 1,000 |
+| ISMCTS 30 × 6 | 19/30 | 46 % – 78 % | 45 | 100 ± 24 | 484 | 2 / 1 | 1,000 |
+
+![Avec ou sans arbre](resultats/search_victoires.png)
+
+Retirer l'arbre ne coûte rien de mesurable : avec 6 simulations par monde, il n'a pas le temps de se développer.
+
+### 1 000 simulations par décision (20 labyrinthes)
+
+| Agent | Victoires | IC 95 % | Énergie (victoires) | Tours | Décision moy. (ms) | Gagne / perd seul | p |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Heuristique | 11/20 | 34 % – 74 % | 33 | 112 ± 22 | < 1 | 1 / 3 | 0,625 |
+| MCTS 5 × 36 | 10/20 | 30 % – 70 % | 38 | 107 ± 24 | 215 | 1 / 4 | 0,375 |
+| MCTS 5 × 200 | 13/20 | 43 % – 82 % | 31 | 108 ± 17 | 1114 | référence | – |
+| Monte Carlo à plat 5 × 200 | 11/20 | 34 % – 74 % | 38 | 105 ± 25 | 1145 | 1 / 3 | 0,625 |
+| ISMCTS 5 × 200 | 13/20 | 43 % – 82 % | 36 | 113 ± 21 | 1177 | 4 / 4 | 1,000 |
+
+![Plus de simulations](resultats/deep_search_victoires.png)
+
+Les recherches à arbre passent devant, mais aucun écart n'est significatif. Pour compléter jusqu'à 30 labyrinthes sans rejouer les
+parties déjà faites, copier les CSV dans `results/ia` puis ajouter `--games 30 --reuse` à l'expérience `deep_search`.
+
+## 14. Mode « Trois portes »
+
+100 labyrinthes, 180 simulations par décision.
+
+| Agent | Victoires | IC 95 % | Énergie (victoires) | Tours | Décision moy. (ms) | Gagne / perd seul | p |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Heuristique | 77/100 | 68 % – 84 % | 17 | 13 ± 1 | < 1 | 0 / 10 | 0,002 |
+| MCTS 30 × 6 | 87/100 | 79 % – 92 % | 9 | 44 ± 26 | 136 | référence | – |
+| Monte Carlo à plat 30 × 6 | 86/100 | 78 % – 91 % | 17 | 35 ± 21 | 128 | 0 / 1 | 1,000 |
+| ISMCTS 30 × 6 | 87/100 | 79 % – 92 % | 16 | 37 ± 22 | 160 | 0 / 0 | 1,000 |
+
+![Trois portes](resultats/three_doors_victoires.png)
+
+- **La recherche sait peser un risque.** L'heuristique prend toujours le raccourci ; MCTS va chercher la clé 57 fois et gagne ces 57 parties.
+- **Ce n'est pas une preuve générale.** Ce mode a été conçu pour offrir un choix risqué, et l'heuristique y est naïve. Son équilibre a été
+  réglé sur des graines dont certaines servent ici ; les paramètres de l'IA n'ont pas été modifiés.
+- **Le gain vient des simulations, pas de l'arbre** : le Monte Carlo à plat fait aussi bien.
+- **MCTS gaspille de l'énergie** : il attend ou inspecte 6,4 fois par partie, contre moins de 0,1 pour les deux autres. L'arbre explore des
+  suites inutiles, ce qui abaisse la moyenne de la bonne action. Sans risque, les mondes s'accordent et le test d'écart accepte cette fausse
+  différence. C'est une explication plausible, non vérifiée séparément.

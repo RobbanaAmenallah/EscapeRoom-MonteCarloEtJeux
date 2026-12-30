@@ -9,9 +9,17 @@ from random import Random
 
 from escape_mind.ai.belief_state import BeliefState
 from escape_mind.ai.sampler import InconsistentBelief, SamplingFailure, WorldSampler
+from escape_mind.ai.three_doors_sampler import ThreeDoorsSampler
 from escape_mind.core.game_state import GameState
 from escape_mind.core.hypothetical import find_inconsistencies
 from escape_mind.generation.maze_validator import find_cheapest_path, validate_state
+
+
+def make_sampler(belief_state: BeliefState) -> WorldSampler:
+    observation = belief_state.observation
+    if observation is not None and observation.rules.three_doors:
+        return ThreeDoorsSampler(belief_state)
+    return WorldSampler(belief_state)
 
 
 @dataclass(slots=True)
@@ -52,7 +60,7 @@ class DeterminizationGenerator:
     ) -> list[GameState]:
         """Parmi des mondes imaginés plus tôt, ceux qui restent compatibles, mis à jour."""
         try:
-            sampler = WorldSampler(belief_state)
+            sampler = make_sampler(belief_state)
         except InconsistentBelief:
             return []
         updated = [sampler.carry_over(world, rng) for world in worlds]
@@ -64,7 +72,7 @@ class DeterminizationGenerator:
     def generate(self, belief_state: BeliefState, count: int, rng: Random) -> list[GameState]:
         self.diagnostics = report = DeterminizationDiagnostics(requested=count)
         try:
-            sampler = WorldSampler(belief_state)
+            sampler = make_sampler(belief_state)
         except InconsistentBelief as error:
             report.rejections[str(error)] += 1
             return []

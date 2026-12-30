@@ -5,6 +5,7 @@ from dataclasses import replace
 import pytest
 
 from escape_mind import CONFIGS, Action, Difficulty, Environment
+from escape_mind.core.enums import LEVELS
 from escape_mind.generation.scenario import parse_scenario
 
 UP, DOWN = Action.MOVE_UP, Action.MOVE_DOWN
@@ -37,4 +38,10 @@ def event_types(result):
 
 @pytest.fixture(params=list(Difficulty), ids=lambda d: d.value)
 def difficulty(request):
+    return request.param
+
+
+@pytest.fixture(params=LEVELS, ids=lambda d: d.value)
+def classic_difficulty(request):
+    """Niveaux au plan inconnu, où chaque porte a sa clé (sans le mode « Trois portes »)."""
     return request.param

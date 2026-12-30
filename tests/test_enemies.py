@@ -1,6 +1,6 @@
 from random import Random
 
-from escape_mind import CONFIGS, Difficulty, EventType, Position, simulate_transition
+from escape_mind import CONFIGS, Difficulty, EventType, simulate_transition
 from escape_mind.entities import HazardZone
 from escape_mind.generation.maze_generator import generate_state
 

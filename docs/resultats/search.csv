@@ -1,0 +1,121 @@
+experiment,agent,difficulty,seed,determinizations,iterations_per_world,settings,victory,defeat_cause,turns,moves,remaining_energy,traps_triggered,keys_collected,total_time_s,mean_decision_ms,median_decision_ms,simulations
+search,Heuristique,medium,0,0,0,,False,exhaustion,112,108,0,3,1,0.019,0.168,0.16,0
+search,ISMCTS 30 × 6,medium,0,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,False,exhaustion,126,121,0,3,1,35.048,278.159,273.779,22680
+search,MCTS 30 × 6,medium,0,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,112,108,0,3,1,32.349,288.832,266.708,20160
+search,Monte Carlo à plat 30 × 6,medium,0,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,False,enemy,100,94,0,2,1,29.577,295.766,291.372,18000
+search,Heuristique,medium,1,0,0,,False,exhaustion,99,99,0,4,1,0.014,0.145,0.147,0
+search,ISMCTS 30 × 6,medium,1,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,74,70,64,1,2,27.696,374.265,346.485,13320
+search,MCTS 30 × 6,medium,1,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,111,110,0,3,1,29.122,262.362,224.036,19980
+search,Monte Carlo à plat 30 × 6,medium,1,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,False,trap,101,99,0,4,1,28.151,278.727,242.561,18180
+search,Heuristique,medium,2,0,0,,True,,75,72,52,2,2,0.009,0.125,0.119,0
+search,ISMCTS 30 × 6,medium,2,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,75,72,52,2,2,25.19,335.868,310.473,13500
+search,MCTS 30 × 6,medium,2,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,74,70,68,1,2,23.163,313.016,294.705,13320
+search,Monte Carlo à plat 30 × 6,medium,2,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,75,72,52,2,2,23.335,311.134,288.113,13500
+search,Heuristique,medium,3,0,0,,True,,112,106,23,3,2,0.015,0.133,0.123,0
+search,ISMCTS 30 × 6,medium,3,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,False,exhaustion,115,106,0,3,2,57.188,497.283,495.615,20700
+search,MCTS 30 × 6,medium,3,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,114,106,21,3,2,38.261,335.627,343.559,20520
+search,Monte Carlo à plat 30 × 6,medium,3,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,113,106,22,3,2,44.787,396.345,347.948,20340
+search,Heuristique,medium,4,0,0,,True,,86,86,62,3,2,0.011,0.129,0.128,0
+search,ISMCTS 30 × 6,medium,4,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,95,94,31,4,2,31.391,330.434,301.109,17100
+search,MCTS 30 × 6,medium,4,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,88,86,72,2,2,41.255,468.804,280.392,15840
+search,Monte Carlo à plat 30 × 6,medium,4,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,100,100,48,3,2,31.865,318.654,314.67,18000
+search,Heuristique,medium,5,0,0,,True,,133,128,4,4,2,0.019,0.146,0.151,0
+search,ISMCTS 30 × 6,medium,5,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,False,exhaustion,137,132,0,4,2,82.243,600.317,649.225,24660
+search,MCTS 30 × 6,medium,5,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,137,128,0,4,2,66.42,484.816,466.434,24660
+search,Monte Carlo à plat 30 × 6,medium,5,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,False,exhaustion,137,128,0,4,2,73.769,538.46,511.146,24660
+search,Heuristique,medium,6,0,0,,False,exhaustion,140,138,0,0,2,0.047,0.336,0.146,0
+search,ISMCTS 30 × 6,medium,6,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,False,exhaustion,140,137,0,0,2,69.429,495.925,426.956,25200
+search,MCTS 30 × 6,medium,6,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,140,135,0,0,2,81.28,580.571,474.144,25200
+search,Monte Carlo à plat 30 × 6,medium,6,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,False,exhaustion,140,138,0,0,2,68.65,490.354,320.573,25200
+search,Heuristique,medium,7,0,0,,True,,86,84,25,3,2,0.019,0.222,0.123,0
+search,ISMCTS 30 × 6,medium,7,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,86,84,25,3,2,57.098,663.927,611.568,15480
+search,MCTS 30 × 6,medium,7,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,80,78,43,2,2,41.561,519.506,542.179,14400
+search,Monte Carlo à plat 30 × 6,medium,7,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,87,84,36,2,2,48.916,562.254,540.564,15660
+search,Heuristique,medium,8,0,0,,True,,122,122,43,1,2,0.03,0.244,0.149,0
+search,ISMCTS 30 × 6,medium,8,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,124,122,29,2,2,96.54,778.549,753.478,22320
+search,MCTS 30 × 6,medium,8,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,130,128,13,2,2,95.022,730.941,693.904,23400
+search,Monte Carlo à plat 30 × 6,medium,8,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,130,128,13,2,2,94.793,729.176,695.873,23400
+search,Heuristique,medium,9,0,0,,False,trap,92,90,0,6,1,0.024,0.258,0.128,0
+search,ISMCTS 30 × 6,medium,9,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,False,trap,71,68,0,8,1,32.096,452.055,354.485,12780
+search,MCTS 30 × 6,medium,9,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,92,90,0,5,2,50.69,550.975,624.193,16560
+search,Monte Carlo à plat 30 × 6,medium,9,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,False,trap,104,98,0,5,1,50.312,483.769,303.824,18720
+search,Heuristique,medium,10,0,0,,True,,106,106,46,1,2,0.015,0.139,0.139,0
+search,ISMCTS 30 × 6,medium,10,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,110,108,18,3,2,35.211,320.096,321.449,19800
+search,MCTS 30 × 6,medium,10,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,107,106,45,1,2,31.343,292.926,287.971,19260
+search,Monte Carlo à plat 30 × 6,medium,10,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,107,106,45,1,2,30.856,288.371,288.755,19260
+search,Heuristique,medium,11,0,0,,False,trap,123,118,0,3,1,0.02,0.164,0.174,0
+search,ISMCTS 30 × 6,medium,11,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,False,trap,123,118,0,3,1,70.482,573.025,528.981,22140
+search,MCTS 30 × 6,medium,11,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,123,118,0,3,1,48.382,393.35,397.048,22140
+search,Monte Carlo à plat 30 × 6,medium,11,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,False,trap,133,124,0,3,1,69.238,520.585,439.868,23940
+search,Heuristique,medium,12,0,0,,False,exhaustion,126,119,0,4,1,0.038,0.305,0.146,0
+search,ISMCTS 30 × 6,medium,12,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,False,exhaustion,126,119,0,4,1,65.665,521.154,496.079,22680
+search,MCTS 30 × 6,medium,12,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,enemy,127,117,0,3,1,59.548,468.883,425.766,22860
+search,Monte Carlo à plat 30 × 6,medium,12,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,137,128,13,4,2,66.564,485.868,465.474,24660
+search,Heuristique,medium,13,0,0,,True,,76,74,47,2,2,0.026,0.346,0.146,0
+search,ISMCTS 30 × 6,medium,13,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,88,86,47,1,2,45.031,511.717,433.316,15840
+search,MCTS 30 × 6,medium,13,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,76,74,59,1,2,40.0,526.315,501.938,13680
+search,Monte Carlo à plat 30 × 6,medium,13,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,76,74,47,2,2,37.839,497.884,439.31,13680
+search,Heuristique,medium,14,0,0,,False,exhaustion,128,126,0,4,2,0.04,0.309,0.149,0
+search,ISMCTS 30 × 6,medium,14,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,65,64,71,3,2,31.113,478.667,470.763,11700
+search,MCTS 30 × 6,medium,14,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,62,60,83,3,2,27.645,445.88,419.488,11160
+search,Monte Carlo à plat 30 × 6,medium,14,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,62,60,83,3,2,27.431,442.443,410.542,11160
+search,Heuristique,medium,15,0,0,,False,enemy,100,98,0,6,1,0.02,0.203,0.131,0
+search,ISMCTS 30 × 6,medium,15,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,78,74,35,2,2,58.517,750.218,804.468,14040
+search,MCTS 30 × 6,medium,15,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,84,78,21,3,2,52.438,624.265,589.796,15120
+search,Monte Carlo à plat 30 × 6,medium,15,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,False,trap,105,100,0,6,1,56.095,534.236,437.781,18900
+search,Heuristique,medium,16,0,0,,True,,112,106,43,3,2,0.044,0.397,0.15,0
+search,ISMCTS 30 × 6,medium,16,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,113,108,46,3,2,70.291,622.041,650.601,20340
+search,MCTS 30 × 6,medium,16,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,115,108,28,4,2,62.649,544.774,562.371,20700
+search,Monte Carlo à plat 30 × 6,medium,16,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,112,106,43,3,2,64.166,572.915,615.426,20160
+search,Heuristique,medium,17,0,0,,True,,128,122,6,4,2,0.048,0.376,0.157,0
+search,ISMCTS 30 × 6,medium,17,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,122,116,35,2,2,80.243,657.726,542.519,21960
+search,MCTS 30 × 6,medium,17,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,123,110,4,2,2,80.238,652.345,526.29,22140
+search,Monte Carlo à plat 30 × 6,medium,17,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,122,118,20,3,2,77.245,633.16,469.244,21960
+search,Heuristique,medium,18,0,0,,False,exhaustion,129,124,0,3,2,0.029,0.228,0.129,0
+search,ISMCTS 30 × 6,medium,18,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,False,exhaustion,121,118,0,3,1,89.636,740.791,735.717,21780
+search,MCTS 30 × 6,medium,18,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,109,104,0,3,1,66.297,608.229,588.87,19620
+search,Monte Carlo à plat 30 × 6,medium,18,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,False,enemy,98,93,0,3,1,61.751,630.112,621.601,17640
+search,Heuristique,medium,19,0,0,,True,,161,158,10,4,2,0.047,0.294,0.184,0
+search,ISMCTS 30 × 6,medium,19,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,42,42,108,0,2,30.891,735.491,745.164,7560
+search,MCTS 30 × 6,medium,19,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,45,42,105,0,2,28.106,624.567,600.324,8100
+search,Monte Carlo à plat 30 × 6,medium,19,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,42,42,108,0,2,28.089,668.794,631.983,7560
+search,Heuristique,medium,20,0,0,,True,,110,106,2,3,2,0.034,0.31,0.163,0
+search,ISMCTS 30 × 6,medium,20,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,False,exhaustion,112,108,0,3,2,72.828,650.252,681.937,20160
+search,MCTS 30 × 6,medium,20,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,134,128,0,4,2,80.068,597.525,625.729,24120
+search,Monte Carlo à plat 30 × 6,medium,20,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,110,108,12,3,2,70.015,636.499,697.076,19800
+search,Heuristique,medium,21,0,0,,True,,84,82,10,4,2,0.024,0.283,0.143,0
+search,ISMCTS 30 × 6,medium,21,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,84,82,10,4,2,55.254,657.785,630.513,15120
+search,MCTS 30 × 6,medium,21,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,96,94,51,2,2,59.686,621.729,653.968,17280
+search,Monte Carlo à plat 30 × 6,medium,21,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,False,enemy,85,82,0,5,2,55.772,656.136,605.815,15300
+search,Heuristique,medium,22,0,0,,True,,84,84,53,2,2,0.011,0.137,0.143,0
+search,ISMCTS 30 × 6,medium,22,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,85,84,52,2,2,29.22,343.766,317.132,15300
+search,MCTS 30 × 6,medium,22,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,85,84,52,2,2,27.797,327.029,297.627,15300
+search,Monte Carlo à plat 30 × 6,medium,22,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,83,80,69,1,2,27.636,332.965,318.267,14940
+search,Heuristique,medium,23,0,0,,False,exhaustion,119,116,0,5,2,0.02,0.168,0.167,0
+search,ISMCTS 30 × 6,medium,23,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,False,exhaustion,95,90,0,3,2,27.945,294.156,292.322,17100
+search,MCTS 30 × 6,medium,23,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,95,91,0,3,2,27.295,287.313,282.36,17100
+search,Monte Carlo à plat 30 × 6,medium,23,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,99,96,8,2,2,26.847,271.186,270.82,17820
+search,Heuristique,medium,24,0,0,,True,,96,92,31,4,2,0.013,0.137,0.124,0
+search,ISMCTS 30 × 6,medium,24,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,93,90,34,4,2,29.747,319.855,326.459,16740
+search,MCTS 30 × 6,medium,24,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,exhaustion,160,159,0,2,1,38.698,241.865,218.76,28800
+search,Monte Carlo à plat 30 × 6,medium,24,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,False,enemy,120,114,0,1,0,34.603,288.356,296.815,21600
+search,Heuristique,medium,25,0,0,,True,,112,112,66,1,2,0.016,0.145,0.13,0
+search,ISMCTS 30 × 6,medium,25,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,133,124,55,1,2,36.637,275.467,254.891,23940
+search,MCTS 30 × 6,medium,25,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,122,108,66,1,2,33.408,273.837,241.86,21960
+search,Monte Carlo à plat 30 × 6,medium,25,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,112,112,66,1,2,30.537,272.65,236.331,20160
+search,Heuristique,medium,26,0,0,,True,,110,104,20,2,2,0.012,0.112,0.109,0
+search,ISMCTS 30 × 6,medium,26,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,93,84,17,2,2,31.602,339.805,363.405,16740
+search,MCTS 30 × 6,medium,26,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,127,114,8,1,2,47.747,375.96,381.232,22860
+search,Monte Carlo à plat 30 × 6,medium,26,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,114,104,16,2,2,42.935,376.621,352.836,20520
+search,Heuristique,medium,27,0,0,,True,,132,126,17,3,2,0.02,0.153,0.151,0
+search,ISMCTS 30 × 6,medium,27,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,109,104,20,3,2,34.547,316.946,269.32,19620
+search,MCTS 30 × 6,medium,27,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,96,90,33,3,2,27.064,281.915,237.353,17280
+search,Monte Carlo à plat 30 × 6,medium,27,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,96,90,33,3,2,28.123,292.95,253.421,17280
+search,Heuristique,medium,28,0,0,,True,,64,64,75,3,2,0.007,0.116,0.108,0
+search,ISMCTS 30 × 6,medium,28,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,True,,70,70,97,2,2,19.747,282.094,234.123,12600
+search,MCTS 30 × 6,medium,28,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,True,,72,70,95,2,2,18.559,257.768,210.822,12960
+search,Monte Carlo à plat 30 × 6,medium,28,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,True,,64,64,75,3,2,17.567,274.492,236.809,11520
+search,Heuristique,medium,29,0,0,,True,,62,58,55,2,2,0.008,0.129,0.135,0
+search,ISMCTS 30 × 6,medium,29,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=information_set,False,exhaustion,110,106,0,2,2,31.909,290.082,270.261,19800
+search,MCTS 30 × 6,medium,29,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True,False,trap,109,107,0,3,2,28.228,258.968,228.044,19620
+search,Monte Carlo à plat 30 × 6,medium,29,30,6,rollout=heuristic depth=300 C=0.5 gamma=1.0 aggregation=mean_value threshold=2.0 keep_worlds=True search=flat,False,trap,112,109,0,3,2,28.555,254.955,222.448,20160

@@ -14,6 +14,7 @@ class EventType(Enum):
     BLOCKED_BY_DOOR = "blocked_by_door"
     BLOCKED_BY_OBSTACLE = "blocked_by_obstacle"
     DOOR_OPENED = "door_opened"
+    DOOR_SEALED = "door_sealed"
     KEY_COLLECTED = "key_collected"
     BONUS_COLLECTED = "bonus_collected"
     TRAP_TRIGGERED = "trap_triggered"

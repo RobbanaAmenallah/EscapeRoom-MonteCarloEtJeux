@@ -24,6 +24,8 @@ observation ─▶ BeliefState ─▶ K mondes compatibles ─▶ un arbre MCTS 
 | `mcts_node.py`, `mcts.py` | arbre et quatre étapes |
 | `rollout.py`, `explorer.py`, `evaluation.py` | simulation et évaluation |
 | `world_view.py` | champ de vision et distances, mis en cache par monde |
+| `flat_monte_carlo.py` | variante sans arbre |
+| `information_set.py` | variante à arbre commun |
 | `aggregation.py` | moyenne, vote, prudence, test d'écart |
 
 `agents/mcts_agent.py` les assemble et publie un `DecisionReport`.
@@ -133,5 +135,28 @@ baissent ensuite, car les simulations raccourcissent. Les valeurs initiales du p
 - **Test d'écart prudent** : il évite des erreurs, mais fait aussi manquer de petits gains réels.
 - **Pas de garantie** : une valeur moyenne élevée n'assure pas la victoire.
 
-*Information Set MCTS*, avec un arbre unique indexé par les observations, réduirait la strategy fusion. C'est la
-suite naturelle, non réalisée ici.
+- **Gaspillage sans risque** : dans un couloir sûr, l'arbre explore aussi des suites inutiles, qui font baisser la
+  moyenne de la bonne action. L'agent attend ou inspecte alors sans raison (mesuré en mode « Trois portes »).
+
+## 9. Deux variantes de la recherche
+
+`MCTSConfig.search` choisit la recherche. Mondes, simulations, agrégation et test d'écart restent identiques :
+seul l'arbre change, ce qui rend la comparaison équitable.
+
+| `search` | Agent | Principe |
+|---|---|---|
+| `tree` | `mcts` | un arbre par monde (PIMC), décrit ci-dessus |
+| `flat` | `flat` | aucun arbre : le budget est réparti également entre les actions possibles maintenant |
+| `information_set` | `ismcts` | un seul arbre, partagé par tous les mondes |
+
+**Information Set MCTS.** Un nœud ne représente plus un état, mais tout ce que le personnage a *perçu* depuis la
+décision : événements, énergie, cases, éléments et ennemis en vue. Deux mondes qui donnent les mêmes observations
+partagent le même nœud et y jouent la même action : l'arbre ne peut plus éviter un piège que le joueur ne connaît
+pas. Cela supprime la strategy fusion dans l'arbre.
+
+C'est la variante *single observer* de Cowling, Powley et Whitehouse (2012), avec deux différences : les mondes sont
+parcourus à tour de rôle, et chaque action de la racine est d'abord essayée dans chaque monde, pour que le test
+d'écart compare les actions sur les mêmes mondes.
+
+**Futurs affichés.** `DecisionReport.futures` contient chaque simulation : première action, cases parcourues, issue.
+L'interface les additionne passage par passage, sans rien inventer.

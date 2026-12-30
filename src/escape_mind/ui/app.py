@@ -6,11 +6,12 @@ from typing import Protocol
 
 import pygame
 
-from escape_mind.agents import AGENTS, BaseAgent, agent_seed, make_mcts_agent
+from escape_mind.agents import AGENTS, SEARCH_AGENTS, BaseAgent, agent_seed, make_mcts_agent
 from escape_mind.ai.config import PROFILES
 from escape_mind.config import CONFIGS, GameConfig
-from escape_mind.core.enums import Difficulty
+from escape_mind.core.enums import LEVELS, Difficulty
 from escape_mind.core.observation import Observation
+from escape_mind.progression import AdaptiveDifficulty
 from escape_mind.ui.duel import ComparisonScreen, DuelResult
 from escape_mind.ui.menu import MenuScreen
 from escape_mind.ui.screens import GameScreen
@@ -19,6 +20,7 @@ WINDOW_SIZE = (1180, 760)
 FRAMES_PER_SECOND = 60
 AGENT_LABELS = {
     "random": "Agent aléatoire", "heuristic": "Agent heuristique", "mcts": "IA MCTS",
+    "flat": "Monte Carlo à plat", "ismcts": "IA ISMCTS",
 }
 #: Temps de réflexion maximal par tour dans l'interface, quel que soit le profil.
 THINKING_TIME_MS = {"rapide": 700, "standard": 2000, "avance": 6000}
@@ -38,6 +40,8 @@ class App:
         pygame.display.set_caption("ESCAPE MIND")
         self._window = pygame.display.set_mode(WINDOW_SIZE, pygame.RESIZABLE)
         self.difficulty = difficulty
+        #: Progression en cours, ou ``None`` si le niveau est choisi à la main.
+        self.progression: AdaptiveDifficulty | None = None
         self._dynamics = dynamics
         self.ai_profile = next(iter(PROFILES))
         self._restart: Callable[[], None] = self.start_game
@@ -73,8 +77,26 @@ class App:
         """Partie jouée par un humain, ou par un agent si ``agent_name`` est donné."""
         agent = self._make_agent(agent_name, seed) if agent_name else None
         label = AGENT_LABELS.get(agent_name, agent_name) if agent_name else ""
-        self._open_game(GameScreen(self, self._config(), seed, agent, label))
+        on_end = None
+        if self.progression and agent is None:  # seules les parties jouées sans aide comptent
+            label, on_end = "Niveau adaptatif", self._record_result
+        self._open_game(GameScreen(self, self._config(), seed, agent, label, on_end=on_end))
         self._restart = lambda: self.start_game(agent_name)
+
+    def set_adaptive(self, enabled: bool) -> None:
+        """La progression commence au niveau classique actuel, ou au plus facile."""
+        level = self.difficulty if self.difficulty in LEVELS else LEVELS[0]
+        self.progression = AdaptiveDifficulty(level) if enabled else None
+        if enabled:
+            self.difficulty = level
+
+    def _record_result(self, victory: bool) -> str:
+        change = self.progression.record(victory)
+        self.difficulty = self.progression.level
+        name = CONFIGS[self.difficulty].name.lower()
+        if change:
+            return f"Deux {'victoires' if victory else 'défaites'} de suite : niveau {name} !"
+        return f"Prochaine partie : niveau {name}."
 
     def start_assisted_game(self, seed: int | None = None) -> None:
         """L'humain joue et peut demander conseil à l'IA."""
@@ -118,9 +140,9 @@ class App:
 
     def _make_agent(self, name: str, seed: int | None) -> BaseAgent:
         """L'agent reçoit une graine dérivée : celle du labyrinthe lui reste inconnue."""
-        if name == "mcts":
+        if name in SEARCH_AGENTS:
             budget = THINKING_TIME_MS[self.ai_profile]
-            return make_mcts_agent(agent_seed(seed), self.ai_profile, budget)
+            return make_mcts_agent(agent_seed(seed), self.ai_profile, budget, name)
         return AGENTS[name](agent_seed(seed))
 
     def _config(self) -> GameConfig:

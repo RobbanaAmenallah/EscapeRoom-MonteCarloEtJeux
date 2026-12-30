@@ -4,6 +4,8 @@ from functools import lru_cache
 
 import pygame
 
+from escape_mind.core.actions import Action
+
 Color = tuple[int, int, int]
 
 BACKGROUND: Color = (9, 7, 18)
@@ -18,6 +20,16 @@ RED: Color = (255, 92, 108)
 ORANGE: Color = (255, 160, 76)
 GREEN: Color = (96, 232, 156)
 MAGENTA: Color = (238, 72, 190)
+
+#: Couleur des futurs imaginés selon leur première action (jamais celle d'un danger).
+ACTION_COLORS: dict[Action, Color] = {
+    Action.MOVE_UP: (104, 156, 255),
+    Action.MOVE_RIGHT: (255, 170, 70),
+    Action.MOVE_DOWN: (240, 96, 206),
+    Action.MOVE_LEFT: (206, 226, 84),
+    Action.INSPECT: (240, 238, 250),
+    Action.WAIT: (150, 142, 178),
+}
 
 KEY_COLORS: dict[str, Color] = {
     "violet": (184, 122, 255),
