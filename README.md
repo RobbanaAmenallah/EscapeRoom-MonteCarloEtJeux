@@ -3,7 +3,7 @@
 Jeu de réflexion et d'aventure en Python : un personnage doit s'échapper d'un labyrinthe qu'il ne
 découvre que peu à peu, en gérant son énergie, ses clés et des dangers invisibles.
 
-Projet universitaire encadré par M. Tristan Casnave. Une intelligence artificielle joue grâce à Monte
+Projet universitaire encadré par M. Tristan Cazenave. Une intelligence artificielle joue grâce à Monte
 Carlo Tree Search (MCTS) avec déterminisations : elle imagine plusieurs labyrinthes compatibles avec ce
 qu'elle a vu, y simule des parties, puis choisit son action.
 
