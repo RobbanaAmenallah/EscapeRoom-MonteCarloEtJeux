@@ -110,6 +110,13 @@ class PlayerMemory:
 
     def update(self, state: GameState, events: tuple[GameEvent, ...] = ()) -> None:
         """Intègre ce qui est visible depuis la position actuelle du personnage."""
+        if state.config.three_doors and not self._visible:
+            self._read_plan(state)
+        for event in events:
+            if event.type is EventType.DOOR_SEALED:  # on entend les autres portes se fermer
+                row, col = event.position
+                sealed = known_entity(state.entities.get(event.position))
+                self._tiles[row][col] = replace(self._tiles[row][col], entity=sealed)
         for row, col in self._visible:
             tile = self._tiles[row][col]
             self._tiles[row][col] = replace(tile, visibility=Visibility.REMEMBERED)
@@ -133,6 +140,15 @@ class PlayerMemory:
                 self._tiles[row][col] = replace(self._tiles[row][col], inspected=True)
 
         self._update_enemies(state)
+
+    def _read_plan(self, state: GameState) -> None:
+        """Mode « Trois portes » : le plan montre tout, sauf les pièges et obstacles cachés."""
+        for r, row in enumerate(state.maze.terrain):
+            for c, terrain in enumerate(row):
+                entity = known_entity(state.entities.get(Position(r, c)))
+                self._tiles[r][c] = TileObservation(
+                    terrain, Visibility.REMEMBERED, entity, last_seen_turn=state.turn
+                )
 
     def _update_enemies(self, state: GameState) -> None:
         visible = set(self._visible)

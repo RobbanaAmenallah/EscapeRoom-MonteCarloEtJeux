@@ -11,7 +11,7 @@ import pygame
 
 from escape_mind.ai.config import PROFILES
 from escape_mind.config import CONFIGS
-from escape_mind.core.enums import Difficulty
+from escape_mind.core.enums import LEVELS, Difficulty
 from escape_mind.generation.maze_generator import carve_perfect_maze
 from escape_mind.ui import sprites, theme
 from escape_mind.ui.controls import CONTROLS_HELP
@@ -87,15 +87,26 @@ class MenuScreen:
         self._refresh_labels()
 
     def _change_difficulty(self, step: int) -> None:
-        levels = list(Difficulty)
-        index = levels.index(self._app.difficulty) + step
-        self._app.difficulty = levels[index % len(levels)]
+        choices = [*Difficulty, None]  # None : niveau adaptatif
+        current = None if self._app.progression else self._app.difficulty
+        chosen = choices[(choices.index(current) + step) % len(choices)]
+        if chosen is None:
+            self._app.difficulty = LEVELS[0]
+        else:
+            self._app.difficulty = chosen
+        self._app.set_adaptive(chosen is None)
         self._refresh_labels()
 
     def _refresh_labels(self) -> None:
         config = CONFIGS[self._app.difficulty]
         self._difficulty_button.label = f"Difficulté : {config.name}"
         self._difficulty_button.note = f"{config.rows} × {config.cols}  ·  énergie {config.initial_energy}"
+        if self._app.progression:
+            self._difficulty_button.label = "Difficulté : Adaptative"
+            self._difficulty_button.note = f"suit vos réussites  ·  actuellement {config.name.lower()}"
+        elif config.three_doors:
+            self._difficulty_button.label = "Mode : Trois portes"
+            self._difficulty_button.note = "raccourci piégé, détour ou clé  ·  un seul choix"
         profile = PROFILES[self._app.ai_profile]
         self._profile_button.label = f"Profil de l'IA : {PROFILE_LABELS[self._app.ai_profile]}"
         self._profile_button.note = (
@@ -139,6 +150,7 @@ class HelpScreen:
         "Vous ne voyez qu'à deux cases, jamais à travers les murs.",
         "Inspecter (E) révèle les pièges et obstacles des cases voisines.",
         "Le jeu avance uniquement lorsque vous agissez.",
+        "Trois portes : le plan est connu, pas les pièges. En choisir une condamne les autres.",
     )
 
     def __init__(self, app: App, on_close: Callable[[], None]) -> None:
@@ -166,17 +178,17 @@ class HelpScreen:
         theme.draw_text(surface, "Comment jouer", round(32 * scale), theme.TEXT, (left, top), bold=True)
 
         column = round(430 * scale)
-        y = top + 64 * scale
+        y = top + 54 * scale
         for rule in self.RULES:
             pygame.draw.circle(surface, theme.CYAN, (round(left + 4 * scale), round(y + 12 * scale)), round(3 * scale))
             for line in theme.wrap_text(rule, round(17 * scale), column - round(20 * scale)):
                 theme.draw_text(surface, line, round(17 * scale), theme.TEXT, (left + 18 * scale, y))
-                y += 25 * scale
-            y += 9 * scale
-        y += 14 * scale
+                y += 23 * scale
+            y += 6 * scale
+        y += 8 * scale
         theme.draw_text(surface, "Commandes", round(20 * scale), theme.VIOLET, (left, y), bold=True)
         for keys, effect in CONTROLS_HELP:
-            y += 30 * scale
+            y += 25 * scale
             theme.draw_text(surface, keys, round(16 * scale), theme.TEXT, (left, y), bold=True)
             theme.draw_text(surface, effect, round(16 * scale), theme.MUTED, (left + 205 * scale, y))
 

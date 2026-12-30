@@ -2,6 +2,7 @@
 
 from escape_mind.core.enums import DefeatCause
 from escape_mind.core.events import EventType, GameEvent
+from escape_mind.generation.three_doors import DOOR_LETTERS
 from escape_mind.ui import theme
 from escape_mind.ui.theme import Color
 
@@ -41,6 +42,8 @@ def _describe_event(event: GameEvent) -> tuple[str, Color] | None:
             return "Obstacle caché découvert !", theme.ORANGE
         case EventType.DOOR_OPENED:
             return f"La porte {key_name} s'ouvre.", theme.KEY_COLORS[event.key_id]
+        case EventType.DOOR_SEALED:
+            return f"La porte {DOOR_LETTERS.get(event.key_id, '')} se condamne.", theme.MUTED
         case EventType.KEY_COLLECTED:
             return f"Clé {key_name} ramassée.", theme.KEY_COLORS[event.key_id]
         case EventType.BONUS_COLLECTED:

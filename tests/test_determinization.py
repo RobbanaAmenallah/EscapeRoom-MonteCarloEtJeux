@@ -61,8 +61,8 @@ def test_worlds_agree_with_every_observation(difficulty, seed, turns):
 
 
 @pytest.mark.parametrize("seed, turns", SITUATIONS)
-def test_worlds_respect_the_exact_public_quantities(difficulty, seed, turns):
-    belief = explore(difficulty, seed, turns)
+def test_worlds_respect_the_exact_public_quantities(classic_difficulty, seed, turns):
+    belief = explore(classic_difficulty, seed, turns)
     rules = belief.observation.rules
     if belief.observation.is_terminal:
         pytest.skip("partie déjà terminée")
@@ -80,8 +80,8 @@ def test_worlds_respect_the_exact_public_quantities(difficulty, seed, turns):
         assert len(world.enemies) == rules.num_enemies
 
 
-def test_initial_worlds_follow_the_generator_rules(difficulty):
-    belief = explore(difficulty, 5, 0)
+def test_initial_worlds_follow_the_generator_rules(classic_difficulty):
+    belief = explore(classic_difficulty, 5, 0)
     rules = belief.observation.rules
     for world in imagine(belief, 10):
         cost, _ = find_cheapest_path(world)

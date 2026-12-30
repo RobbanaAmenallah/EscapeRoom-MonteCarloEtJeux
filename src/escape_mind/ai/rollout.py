@@ -14,7 +14,7 @@ from random import Random
 
 from escape_mind.ai.config import MCTSConfig
 from escape_mind.ai.evaluation import evaluate_cutoff
-from escape_mind.ai.explorer import action_towards, is_frontier, plan_path, step_along
+from escape_mind.ai.explorer import action_towards, chosen_exit, is_frontier, plan_path, step_along
 from escape_mind.ai.world_view import WorldView
 from escape_mind.core.actions import Action
 from escape_mind.core.enums import GameStatus
@@ -62,9 +62,10 @@ class _HeuristicPolicy:
             or (discovered and self._must_replan(discovered, state))
         ):
             view = self._view
+            exit_ = chosen_exit(state.config, state.entities, player.keys, view.maze.exit)
             path = self._path = plan_path(
                 player.position, player.keys, player.max_energy - player.energy, self._seen,
-                self._open, state.entities, view.maze.exit, view.maze.start, view.size,
+                self._open, state.entities, exit_, view.maze.start, view.size,
                 self._rng, self._noise, self._avoid,
             )
             self._avoid = None
@@ -110,6 +111,8 @@ def run_rollout(
     current = state.copy()
     player, reward_of, gamma = current.player, config.reward, config.discount_factor
     kind, epsilon = config.rollout_policy, config.rollout_epsilon
+    if kind == "informed" and state.config.three_doors:
+        kind = "heuristic"  # le trajet minimal supposé n'a pas de sens quand un choix ferme les autres
     policy = None
     if kind == "heuristic":
         policy = _HeuristicPolicy(view, set(seen), rng, config.rollout_noise, came_from)

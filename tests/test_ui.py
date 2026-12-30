@@ -14,9 +14,9 @@ from escape_mind import (
     Action, Difficulty, Environment, EventType, GameEvent, GameStatus, Position,
 )
 from escape_mind.agents import MCTSAgent
-from escape_mind.agents.decision_report import ActionStats, DecisionReport
+from escape_mind.agents.decision_report import ActionStats, DecisionReport, SimulatedFuture
 from escape_mind.ui import theme
-from escape_mind.ui.ai_overlay import outlook_color
+from escape_mind.ui.ai_overlay import gather_futures, outlook_color
 from escape_mind.ui.app import App
 from escape_mind.ui.controls import KEY_BINDINGS, action_from_event
 from escape_mind.ui.duel import ComparisonScreen, DuelResult
@@ -283,3 +283,74 @@ def test_colors_follow_the_simulated_success_rate():
 def test_every_event_type_can_be_described():
     for event_type in EventType:
         describe((GameEvent(event_type, Position(1, 1), 5, "cyan"),))
+
+
+def test_futures_of_every_action_are_displayed_and_can_be_filtered(app):
+    app.start_game("mcts", seed=1)
+    game = app.screen
+    wait_until(app, lambda: game._overlay.report is not None)
+    report, overlay = game._overlay.report, game._overlay
+    maps = gather_futures(report)
+    assert set(maps) == {stats.action for stats in report.action_stats}
+    assert {a: m.count for a, m in maps.items()} == {
+        s.action: s.simulations for s in report.action_stats
+    }
+    images, focuses = set(), []
+    for _ in range(len(maps) + 1):
+        surface = pygame.Surface((900, 700))
+        overlay.draw(surface, game._renderer, 1.0)
+        images.add(pygame.image.tobytes(surface, "RGB"))
+        focuses.append(overlay.focus)
+        press(app, pygame.K_f)
+    assert focuses[0] is None and set(focuses[1:]) == set(maps) and overlay.focus is None
+    assert len(images) == len(maps) + 1
+
+
+def test_a_repeated_passage_counts_once_per_simulation():
+    a, b = Position(1, 1), Position(1, 2)
+    futures = (
+        SimulatedFuture(Action.MOVE_RIGHT, (a, b, a, b), GameStatus.VICTORY),
+        SimulatedFuture(Action.MOVE_RIGHT, (a, b), GameStatus.DEFEAT),
+    )
+    future = gather_futures(DecisionReport(Action.MOVE_RIGHT, (), 1, futures=futures))[Action.MOVE_RIGHT]
+    assert future.count == 2 and future.passages == {(a, b): 2}
+    assert future.victories == {b: 1} and future.defeats == {b: 1}
+
+
+def select_mode(app, label):
+    button = app.screen._difficulty_button
+    for _ in range(6):
+        if label in button.label:
+            return
+        button.on_change(1)
+    raise AssertionError(label)
+
+
+def test_adaptive_level_follows_the_player_results(app):
+    select_mode(app, "Adaptative")
+    app.progression.level = app.difficulty = Difficulty.MEDIUM
+    app.start_game()
+    lose(app)
+    assert "moyen" in app.screen._end_note
+    press(app, pygame.K_RETURN)
+    assert app.screen._observation.rules.name == "Moyen"
+    lose(app)
+    assert "Deux défaites" in app.screen._end_note
+    press(app, pygame.K_RETURN)
+    assert app.screen._observation.rules.name == "Facile"
+
+
+def test_games_played_by_the_ai_do_not_change_the_adaptive_level(app):
+    select_mode(app, "Adaptative")
+    app.start_game("random")
+    assert app.screen._on_end is None
+
+
+def test_three_doors_mode_is_playable_from_the_menu(app):
+    select_mode(app, "Trois portes")
+    assert app.progression is None
+    click(app, "Nouvelle partie")
+    assert app.screen._observation.rules.three_doors
+    run_frames(app, 3)
+    lose(app)
+    run_frames(app)

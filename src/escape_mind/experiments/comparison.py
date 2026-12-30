@@ -17,7 +17,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from escape_mind.ai.config import PROFILES
-from escape_mind.core.enums import Difficulty
+from escape_mind.core.enums import LEVELS, Difficulty
 from escape_mind.experiments.benchmark import AgentSpec, Job, describe_job, run_jobs
 from escape_mind.experiments.metrics import (
     GameRecord,
@@ -47,6 +47,17 @@ def _split(worlds: int) -> AgentSpec:
     )
 
 
+def _searches(worlds: int, iterations: int) -> tuple[AgentSpec, ...]:
+    """Les trois recherches avec exactement les mêmes mondes et le même budget."""
+    return tuple(
+        _mcts(f"{label} {worlds} × {iterations}", num_determinizations=worlds,
+              iterations_per_world=iterations, search=search)
+        for label, search in (
+            ("MCTS", "tree"), ("Monte Carlo à plat", "flat"), ("ISMCTS", "information_set")
+        )
+    )
+
+
 HEURISTIC = AgentSpec("Heuristique", "heuristic")
 MEDIUM = (Difficulty.MEDIUM,)
 
@@ -59,7 +70,7 @@ EXPERIMENTS: dict[str, tuple[str, tuple[AgentSpec, ...], tuple[Difficulty, ...]]
             _mcts("MCTS, 1 monde", num_determinizations=1, iterations_per_world=BUDGET),
             _mcts("MCTS, plusieurs mondes"),
         ),
-        tuple(Difficulty),
+        LEVELS,
     ),
     "determinizations": (
         "Nombre de mondes, à budget total de simulations égal",
@@ -103,6 +114,22 @@ EXPERIMENTS: dict[str, tuple[str, tuple[AgentSpec, ...], tuple[Difficulty, ...]]
         ),
         MEDIUM,
     ),
+    "search": (
+        "Avec ou sans arbre, à 180 simulations par décision",
+        (HEURISTIC, *_searches(30, 6)),
+        MEDIUM,
+    ),
+    "deep_search": (
+        "Avec ou sans arbre, à 1 000 simulations par décision",
+        (HEURISTIC, _mcts("MCTS 5 × 36", num_determinizations=5, iterations_per_world=36),
+         *_searches(5, 200)),
+        MEDIUM,
+    ),
+    "three_doors": (
+        "Mode « Trois portes », à 180 simulations par décision",
+        (HEURISTIC, *_searches(30, 6)),
+        (Difficulty.THREE_DOORS,),
+    ),
 }
 
 
@@ -114,6 +141,9 @@ PAIRED_WITH = {
     "exploration": f"C = {BASE.exploration_constant:g}".replace(".", ","),
     "rollouts": "Heuristique",
     "decision": "Réglage retenu",
+    "search": "MCTS 30 × 6",
+    "deep_search": "MCTS 5 × 200",
+    "three_doors": "MCTS 30 × 6",
 }
 
 

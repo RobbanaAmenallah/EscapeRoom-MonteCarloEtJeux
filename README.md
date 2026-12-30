@@ -17,12 +17,15 @@ qu'elle a vu, y simule des parties, puis choisit son action.
 ## Fonctionnalités
 
 - Labyrinthes procéduraux, toujours terminables et reproductibles avec une graine.
-- Trois niveaux : Facile (11 × 11), Moyen (17 × 17), Difficile (23 × 23).
+- Trois niveaux : Facile (11 × 11), Moyen (17 × 17), Difficile (23 × 23), et une difficulté adaptative qui suit
+  les réussites du joueur.
+- Mode « Trois portes » : raccourci piégé, détour plus sûr ou passage à clé, un seul choix possible.
 - Clés, portes, trois types de pièges, obstacles cachés, zones dangereuses, bonus et ennemis.
 - Brouillard de guerre avec ligne de vue et mémoire des cases explorées.
 - Interface Pygame redimensionnable : menu, aide, pause, journal, écrans de fin.
 - Quatre modes : humain, IA automatique, IA assistée (conseils à la demande), humain contre IA.
-- Panneau expliquant chaque décision de l'IA et chemins imaginés sur la carte.
+- Panneau expliquant chaque décision de l'IA et tous les futurs imaginés sur la carte, une couleur par action.
+- Trois recherches comparables : MCTS par monde, Monte Carlo à plat et *Information Set MCTS*.
 - Mode sans interface, expériences reproductibles, export CSV et graphiques.
 
 ## Technologies
@@ -59,7 +62,10 @@ Les commandes suivantes sont pour Windows. Sous Linux et macOS, remplacez `.venv
 |---|---|
 | `--difficulty hard --seed 42` | partie directe, reproductible |
 | `--agent mcts --profile standard` | regarder jouer l'IA (`rapide`, `standard` ou `avance`) |
+| `--agent flat`, `--agent ismcts` | Monte Carlo à plat, *Information Set MCTS* |
 | `--agent heuristic`, `--agent random` | regarder jouer un agent de référence |
+| `--difficulty three_doors` | mode « Trois portes » (se combine avec les autres options) |
+| `--adaptive` | niveau qui suit vos réussites |
 | `--assisted` | jouer en demandant conseil à l'IA |
 | `--duel` | humain puis IA sur le même labyrinthe |
 | `--no-dynamics` | sans ennemis ni zones dangereuses |
@@ -75,6 +81,7 @@ Les commandes suivantes sont pour Windows. Sous Linux et macOS, remplacez `.venv
 | Échap | pause |
 | H | demander conseil à l'IA (mode assisté) |
 | Tab | afficher ou masquer le raisonnement de l'IA |
+| F | futurs affichés : toutes les directions, puis chaque action seule |
 
 Une pression correspond à un tour. Se cogner contre un mur consomme aussi un tour et 1 point d'énergie.
 
@@ -84,11 +91,12 @@ Une pression correspond à un tour. Se cogner contre un mur consomme aussi un to
 main.py               lancement du jeu et des expériences
 src/escape_mind/
   config.py           toutes les valeurs réglables
+  progression.py      difficulté adaptative
   core/               règles, états, observations, environnement
   entities/           clés, portes, pièges, ennemis...
   generation/         labyrinthes procéduraux et validation
-  agents/             agents aléatoire, heuristique et MCTS
-  ai/                 croyances, déterminisations, MCTS
+  agents/             agents aléatoire, heuristique et à simulations
+  ai/                 croyances, déterminisations, MCTS, Monte Carlo à plat, ISMCTS
   experiments/        expériences, mesures, graphiques
   ui/                 interface Pygame
 tests/                tests Pytest
@@ -111,6 +119,12 @@ docs/                 documentation détaillée
 
 ```powershell
 .venv\Scripts\python benchmarks\benchmark_simulation.py
+```
+
+Portes choisies par chaque agent dans le mode « Trois portes » :
+
+```powershell
+.venv\Scripts\python benchmarks\three_doors_choices.py --games 100
 ```
 
 ### Expériences

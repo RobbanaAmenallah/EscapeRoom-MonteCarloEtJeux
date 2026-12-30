@@ -10,7 +10,8 @@ from escape_mind.core.enums import Terrain, Visibility
 from escape_mind.core.events import EventType, GameEvent
 from escape_mind.core.observation import Observation, TileObservation
 from escape_mind.core.position import Position
-from escape_mind.entities import EnergyBonus, HazardZone, Key
+from escape_mind.entities import Door, EnergyBonus, HazardZone, Key
+from escape_mind.generation.three_doors import DOOR_LETTERS
 from escape_mind.ui import sprites, theme
 
 MOVE_DURATION = 0.13
@@ -198,6 +199,18 @@ class MazeRenderer:
         if tile.entity is not None and not isinstance(tile.entity, (Key, EnergyBonus)):
             active = isinstance(tile.entity, HazardZone) and tile.entity.is_active(tile.last_seen_turn)
             ground.blit(sprites.entity(size, tile.entity, active), corner)
+            if isinstance(tile.entity, Door) and self._observation.rules.three_doors:
+                self._draw_door_letter(ground, position, tile.entity)
+
+    def _draw_door_letter(self, ground: pygame.Surface, position: Position, door: Door) -> None:
+        center, size = self._to_board(position.row, position.col), self.tile_size
+        pygame.draw.circle(ground, theme.BACKGROUND, center, round(size * 0.36))
+        color = theme.MUTED if door.sealed else theme.KEY_COLORS[door.key_id]
+        pygame.draw.circle(ground, color, center, round(size * 0.36), max(1, size // 14))
+        theme.draw_text(
+            ground, "×" if door.sealed else DOOR_LETTERS[door.key_id], round(size * 0.5), color, center,
+            bold=True, anchor="center",
+        )
 
     def _hide_unknown_tiles(self, board: pygame.Surface) -> None:
         """La lumière ne doit pas déborder sur les cases inconnues."""

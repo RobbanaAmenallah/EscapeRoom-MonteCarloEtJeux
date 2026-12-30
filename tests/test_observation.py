@@ -16,7 +16,7 @@ from escape_mind import (
     Visibility,
 )
 from escape_mind.core.transition import available_actions
-from escape_mind.entities import Enemy, HiddenObstacle, Key, Trap
+from escape_mind.entities import Enemy, HiddenObstacle, Trap
 
 from conftest import INSPECT, LEFT, RIGHT, make_env, make_state, play
 
