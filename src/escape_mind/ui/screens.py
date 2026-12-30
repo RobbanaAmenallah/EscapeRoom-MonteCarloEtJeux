@@ -54,10 +54,12 @@ class GameScreen:
         label: str = "",
         advisor: BaseAgent | None = None,
         next_step: tuple[str, Callable[[Observation], None]] | None = None,
+        on_end: Callable[[bool], str] | None = None,
     ) -> None:
         """``agent`` joue seul ; ``advisor`` conseille un humain à sa demande.
 
         ``next_step`` : (texte, action) du premier bouton de fin, au lieu de « Rejouer ».
+        ``on_end`` : prévenu une fois du résultat, renvoie une phrase pour l'écran de fin.
         """
         self._app = app
         self._agent, self._advisor = agent, advisor
@@ -67,6 +69,7 @@ class GameScreen:
         self._hud = Hud(self._observation, label or "Joueur")
         hint = "Appuyez sur H pour demander conseil." if advisor else "En attente d'une décision."
         self._overlay = AiOverlay(hint, recommends=advisor is not None)
+        self._on_end, self._end_note = on_end, ""
         self._paused = False
         self._end_time = 0.0
         self._agent_time = 0.0
@@ -119,6 +122,8 @@ class GameScreen:
                 self._toggle_pause()
         elif event.type == pygame.KEYDOWN and event.key == pygame.K_TAB:
             self._overlay.visible = not self._overlay.visible
+        elif event.type == pygame.KEYDOWN and event.key == pygame.K_f:
+            self._overlay.next_focus()
         elif event.type == pygame.KEYDOWN and event.key == pygame.K_h and self._advisor:
             self._ask()
         elif self._agent is None:
@@ -139,6 +144,8 @@ class GameScreen:
         self._hud.set_observation(self._observation)
         if self._advisor:
             self._forget_advice()
+        if self._observation.is_terminal and self._on_end:
+            self._end_note = self._on_end(self._observation.status is GameStatus.VICTORY)
 
     def _ask(self) -> None:
         """Fait réfléchir l'IA dans un autre fil : la fenêtre reste fluide."""
@@ -265,6 +272,11 @@ class GameScreen:
                 surface, value, round(17 * scale), theme.TEXT, (right, y), bold=True, anchor="topright"
             )
             y += 34 * scale
+        if self._end_note:
+            theme.draw_text(
+                surface, self._end_note, round(15 * scale), theme.VIOLET, (panel.centerx, y + 10 * scale),
+                bold=True, anchor="center",
+            )
         area = panel.inflate(-70 * scale, 0)
         area.y = panel.bottom - round(84 * scale)
         self._end_buttons.layout(area, 52 * scale, 14 * scale)

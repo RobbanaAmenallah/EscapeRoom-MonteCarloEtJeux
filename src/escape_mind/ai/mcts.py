@@ -35,6 +35,8 @@ class RootActionResult:
     defeats: int = 0
     best_value: float = float("-inf")
     best_path: tuple[Position, ...] = ()
+    #: Chaque simulation : (cases parcourues, issue). Sert à l'affichage des futurs imaginés.
+    futures: list[tuple[tuple[Position, ...], GameStatus]] = field(default_factory=list)
 
     @property
     def mean_reward(self) -> float:
@@ -77,7 +79,7 @@ class MCTS:
             maze = initial_state.maze
             seen = frozenset(Position(r, c) for r in range(maze.rows) for c in range(maze.cols))
         view = WorldView(initial_state, seen)
-        root = MCTSNode(initial_state, untried_actions=_shuffled(root_actions, rng))
+        root = MCTSNode(initial_state, untried_actions=shuffled(root_actions, rng))
         result = SearchResult(root=root)
         if root.is_terminal:
             return result
@@ -117,11 +119,17 @@ class MCTS:
         else:
             came_from = positions[-2] if len(positions) > 1 else None
             rollout = run_rollout(node.state, view, seen, config, rng, came_from)
-        value = self._backpropagate(node, trail, rollout.value)
+        self._finish(node, trail, rollout, positions, result)
+
+    def _finish(
+        self, leaf: MCTSNode, trail: list[tuple[MCTSNode, ActionEdge, float]],
+        rollout: RolloutResult, positions: list[Position], result: SearchResult,
+    ) -> None:
+        """Remonte la valeur obtenue, puis l'enregistre dans le bilan de l'action jouée."""
+        value = self._backpropagate(leaf, trail, rollout.value)
         result.iterations += 1
         if trail:
-            path = (*positions, *rollout.path[1:])
-            _record(result, trail[0][1], value, rollout.status, path)
+            record_simulation(result, trail[0][1].action, value, rollout, positions)
 
     def _follow(
         self, node: MCTSNode, edge: ActionEdge, rng: Random, result: SearchResult
@@ -137,7 +145,7 @@ class MCTS:
         if group and (full or result.nodes >= config.max_nodes_per_world):
             return rng.choice(list(group.values())), step.reward, False
         child = MCTSNode(
-            step.state, node, edge.action, _shuffled(available_actions(step.state), rng)
+            step.state, node, edge.action, shuffled(available_actions(step.state), rng)
         )
         if result.nodes >= config.max_nodes_per_world:
             return child, step.reward, True  # simulé, mais pas conservé en mémoire
@@ -164,14 +172,20 @@ class MCTS:
         return value
 
 
-def _shuffled(actions: Sequence[Action], rng: Random) -> list[Action]:
-    shuffled = list(actions)
-    rng.shuffle(shuffled)
-    return shuffled
+def shuffled(actions: Sequence[Action], rng: Random) -> list[Action]:
+    order = list(actions)
+    rng.shuffle(order)
+    return order
 
 
-def _record(result, edge: ActionEdge, value: float, status: GameStatus, path) -> None:
-    stats = result.actions.setdefault(edge.action, RootActionResult())
+def record_simulation(
+    result: SearchResult, action: Action, value: float, rollout: RolloutResult,
+    positions: Sequence[Position],
+) -> None:
+    """``positions`` : cases parcourues dans l'arbre, avant la simulation rapide."""
+    path, status = (*positions, *rollout.path[1:]), rollout.status
+    stats = result.actions.setdefault(action, RootActionResult())
+    stats.futures.append((path, status))
     stats.visits += 1
     stats.total_reward += value
     stats.victories += status is GameStatus.VICTORY

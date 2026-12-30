@@ -12,6 +12,8 @@ from escape_mind.core.reward import (
 
 AGGREGATIONS = ("mean_value", "majority_vote", "cautious")
 ROLLOUT_POLICIES = ("random", "heuristic", "informed")
+#: ``tree`` : un arbre par monde (PIMC). ``flat`` : aucun arbre. ``information_set`` : arbre commun.
+SEARCHES = ("tree", "flat", "information_set")
 
 
 @dataclass(frozen=True, slots=True)
@@ -57,6 +59,7 @@ class MCTSConfig:
     time_budget_ms: int | None = None
     aggregation: str = "mean_value"
     rollout_policy: str = "heuristic"
+    search: str = "tree"
     seed: int | None = None
 
     #: Probabilité de jouer au hasard pendant un rollout guidé, pour varier les trajectoires.
@@ -95,6 +98,8 @@ class MCTSConfig:
             raise ValueError(f"aggregation doit être l'une de {AGGREGATIONS}.")
         if self.rollout_policy not in ROLLOUT_POLICIES:
             raise ValueError(f"rollout_policy doit être l'une de {ROLLOUT_POLICIES}.")
+        if self.search not in SEARCHES:
+            raise ValueError(f"search doit être l'une de {SEARCHES}.")
 
     def with_changes(self, **changes) -> "MCTSConfig":
         return replace(self, **changes)

@@ -24,7 +24,8 @@ Trois principes guident le projet :
 
 | Module | Responsabilité |
 |---|---|
-| `config.py` | toutes les valeurs réglables et les trois niveaux |
+| `config.py` | toutes les valeurs réglables, les trois niveaux et le mode « Trois portes » |
+| `progression.py` | difficulté adaptative, sans dépendance à l'interface |
 | **`experiments/`** | |
 | `episodes.py` | parties automatiques simples, export CSV et JSON (`python main.py --headless`) |
 | `metrics.py`, `benchmark.py` | mesures détaillées, résumés, exécution en parallèle |
@@ -43,9 +44,10 @@ Trois principes guident le projet :
 | **`entities/`** | clés, bonus, portes, pièges, obstacles, zones, ennemis (tous immuables) |
 | **`generation/`** | |
 | `maze_generator.py` | labyrinthes procéduraux |
+| `three_doors.py` | disposition et règles publiques du mode « Trois portes » |
 | `maze_validator.py` | contrôle et recherche du trajet le moins coûteux |
 | `scenario.py` | petits mondes dessinés en texte, pour les tests |
-| **`agents/`** | contrat `BaseAgent`, agents aléatoire, heuristique et MCTS, `DecisionReport`, registre `AGENTS` |
+| **`agents/`** | contrat `BaseAgent`, agents aléatoire, heuristique et à simulations (`mcts`, `flat`, `ismcts`), `DecisionReport`, registre `AGENTS` |
 | **`ai/`** | croyances, déterminisations et MCTS : voir [AI_ALGORITHM.md](AI_ALGORITHM.md) |
 | **`ui/`** | |
 | `app.py` | fenêtre, boucle principale, navigation |

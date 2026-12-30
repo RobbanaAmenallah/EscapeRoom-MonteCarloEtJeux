@@ -34,6 +34,7 @@ from escape_mind.entities import (
     Trap,
 )
 from escape_mind.generation.maze_validator import validate_state
+from escape_mind.generation.three_doors import build_three_doors
 
 #: La sortie est tirée parmi cette part des salles les plus éloignées du départ.
 FAR_EXIT_RATIO = 0.2
@@ -65,6 +66,8 @@ def generate_state(config: GameConfig, seed: int) -> GameState:
 
 
 def _build_candidate(config: GameConfig, rng: Random) -> GameState:
+    if config.three_doors:
+        return build_three_doors(config, rng)
     floor = carve_perfect_maze(config.rows, config.cols, rng)
     start, exit_ = _choose_start_and_exit(config, floor, rng)
     entities: dict[Position, Entity] = {}

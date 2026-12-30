@@ -27,11 +27,12 @@ CONTROLS_HELP: tuple[tuple[str, str], ...] = (
     ("Espace", "attendre un tour"),
     ("H", "conseil de l'IA (mode assisté)"),
     ("Tab", "détails de l'IA"),
+    ("F", "futurs imaginés, par action"),
     ("Échap", "pause"),
 )
 
 #: Version courte, quand le panneau de l'IA occupe le bas de l'écran.
-AI_CONTROLS_HELP = CONTROLS_HELP[-3:]
+AI_CONTROLS_HELP = CONTROLS_HELP[-4:]
 
 
 def action_from_event(event: pygame.event.Event) -> Action | None:

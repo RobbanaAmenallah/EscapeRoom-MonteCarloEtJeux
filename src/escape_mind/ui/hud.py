@@ -17,7 +17,16 @@ class Hud:
         self._shown_energy = float(observation.energy)
         self._player_label = player_label
         self._messages: deque[tuple[str, theme.Color, int]] = deque(maxlen=12)
-        self._messages.append(("Trouvez la sortie du labyrinthe.", theme.TEXT, 0))
+        if observation.rules.three_doors:
+            for text in (
+                "Choisir une porte condamne les deux autres.",
+                "C : sans piège, mais il faut la clé.",
+                "B : détour, moins de pièges.",
+                "A : raccourci, le plus de pièges.",
+            ):
+                self._messages.append((text, theme.TEXT, 0))
+        else:
+            self._messages.append(("Trouvez la sortie du labyrinthe.", theme.TEXT, 0))
         self.pause_button = pygame.Rect(0, 0, 0, 0)
 
     def set_observation(self, observation: Observation) -> None:

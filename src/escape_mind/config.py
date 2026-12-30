@@ -65,6 +65,11 @@ class GameConfig:
     #: Le trajet minimal garanti consomme au plus cette part de l'énergie initiale.
     max_path_cost_ratio: float = 0.7
 
+    # --- Mode « Trois portes » : plan connu et choix définitif ---
+    three_doors: bool = False
+    #: Probabilité qu'un piège soit posé dans le raccourci plutôt que dans le détour.
+    shortcut_risk: float = 0.7
+
     def __post_init__(self) -> None:
         if min(self.rows, self.cols) < 5 or self.rows % 2 == 0 or self.cols % 2 == 0:
             raise ValueError("Les dimensions doivent être impaires et au moins égales à 5.")
@@ -107,5 +112,13 @@ CONFIGS: dict[Difficulty, GameConfig] = {
         num_energy_traps=4, num_probabilistic_traps=4, num_single_use_traps=3,
         num_hidden_obstacles=5, num_hazard_zones=4, num_energy_bonuses=5, num_enemies=2,
         initial_energy=220, max_energy=220, max_turns=450,
+    ),
+    Difficulty.THREE_DOORS: GameConfig(
+        name="Trois portes",
+        rows=15, cols=21, extra_passages=0, num_doors=3,
+        num_energy_traps=3, num_probabilistic_traps=3, num_single_use_traps=2,
+        num_hidden_obstacles=0, num_hazard_zones=0, num_energy_bonuses=0, num_enemies=0,
+        initial_energy=70, max_energy=70, max_turns=100,
+        max_path_cost_ratio=0.95, three_doors=True,
     ),
 }

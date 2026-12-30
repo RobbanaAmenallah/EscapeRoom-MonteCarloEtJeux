@@ -82,6 +82,8 @@ class WorldView:
     def objectives(self, state: GameState) -> list[Position]:
         """Étapes restantes : pour chaque porte fermée, sa clé puis la porte ; enfin la sortie."""
         stops = []
+        if state.config.three_doors:  # aucune porte n'est obligatoire
+            return [self.maze.exit]
         for door in self._doors:
             entity = state.entities[door]
             if not entity.is_open:

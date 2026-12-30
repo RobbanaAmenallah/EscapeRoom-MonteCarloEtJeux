@@ -11,6 +11,7 @@ from collections.abc import Collection, Mapping, Set
 from functools import lru_cache
 from random import Random
 
+from escape_mind.config import GameConfig
 from escape_mind.core.actions import MOVE_DELTAS, Action
 from escape_mind.core.position import Position, neighbours
 from escape_mind.entities import Door, EnergyBonus, Entity, HazardZone, HiddenObstacle, Key, Trap
@@ -39,6 +40,22 @@ def corridor_map(rows: int, cols: int) -> dict[Position, tuple[Position, ...]]:
 
 def action_towards(origin: Position, target: Position) -> Action:
     return _ACTION_OF_DELTA[target.row - origin.row, target.col - origin.col]
+
+
+def chosen_exit(
+    config: GameConfig, entities: Mapping[Position, Entity], keys: Collection[str],
+    exit_: Position | None,
+) -> Position | None:
+    """Mode « Trois portes » : qui est allé chercher la clé se dirige vers sa porte.
+
+    Renvoie ``None`` pour que ``plan_path`` vise cette porte au lieu du plus court chemin vers la
+    sortie. Dans les autres niveaux, la sortie est renvoyée telle quelle.
+    """
+    if config.three_doors and any(
+        type(e) is Door and not e.is_open and e.can_open(keys) for e in entities.values()
+    ):
+        return None
+    return exit_
 
 
 def plan_path(
@@ -126,7 +143,7 @@ def _biases(position, keys, missing_energy, seen, entities) -> dict[Position, fl
             continue
         if kind is Key:
             biases[cell] = KEY_BIAS
-        elif kind is Door and not entity.is_open and entity.key_id in keys:
+        elif kind is Door and not entity.is_open and entity.can_open(keys):
             biases[cell] = DOOR_BIAS
         elif kind is EnergyBonus and 4 * missing_energy >= 3 * entity.amount:
             biases[cell] = BONUS_BIAS
@@ -139,7 +156,7 @@ def _blocks(entity: Entity, keys: Collection[str], avoid_traps: bool) -> bool:
     if kind is HiddenObstacle:
         return entity.revealed
     if kind is Door:
-        return not entity.is_open and entity.key_id not in keys
+        return not entity.is_open and not entity.can_open(keys)
     return kind is Trap and avoid_traps and entity.revealed and entity.active
 
 

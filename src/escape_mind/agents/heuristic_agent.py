@@ -7,7 +7,7 @@ même que celle des rollouts : comparer les deux agents mesure donc l'apport de 
 from random import Random
 
 from escape_mind.agents.base_agent import BaseAgent
-from escape_mind.ai.explorer import plan_path, step_along
+from escape_mind.ai.explorer import chosen_exit, plan_path, step_along
 from escape_mind.ai.world_view import seen_cells
 from escape_mind.core.actions import MOVE_DELTAS, Action
 from escape_mind.core.enums import Terrain
@@ -34,10 +34,13 @@ def heuristic_action(
     walkable = {p for p in seen if observation.tile_at(p).terrain is not Terrain.WALL}
     entities = {p: e for p in seen if (e := observation.tile_at(p).entity) is not None}
     exits = observation.find_terrain(Terrain.EXIT)
+    exit_ = chosen_exit(
+        observation.rules, entities, observation.keys, exits[0] if exits else None
+    )
     start: Position = observation.find_terrain(Terrain.START)[0]
     path = plan_path(
         observation.position, observation.keys, observation.max_energy - observation.energy,
-        seen, walkable, entities, exits[0] if exits else None, start,
+        seen, walkable, entities, exit_, start,
         (observation.rows, observation.cols), avoid=avoid,
     )
     if path:

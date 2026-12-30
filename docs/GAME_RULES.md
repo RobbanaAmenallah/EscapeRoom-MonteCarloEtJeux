@@ -24,6 +24,32 @@ zéro ou si la limite de tours est atteinte.
 Avec ces valeurs, l'énergie s'épuise toujours avant la limite de tours, même en ramassant tous les
 bonus. La limite protège les configurations personnalisées, par exemple si attendre devient gratuit.
 
+## Difficulté adaptative
+
+Deux victoires de suite font monter d'un niveau, deux défaites de suite en font descendre. Seules comptent les
+parties terminées par un humain seul : ni l'IA, ni le mode assisté, ni le duel. La progression repart du niveau
+affiché dans le menu et n'est pas conservée après la fermeture du jeu.
+
+## Mode « Trois portes »
+
+Une grille de 15 × 21 cases, 70 points d'énergie, ni ennemi, ni zone, ni bonus, ni obstacle caché.
+
+- **Le plan est connu** dès le départ : couloirs, portes, clé et sortie. Les huit pièges, eux, sont cachés.
+- **Un seul choix** : franchir une porte condamne définitivement les deux autres.
+
+| Porte | Passage | Pièges |
+|---|---|---|
+| A | raccourci | chacun s'y trouve avec 70 % de chances |
+| B | long détour | sinon, il est ici |
+| C | longueur moyenne, mais il faut d'abord aller chercher la clé | aucun |
+
+Les longueurs et la distance de la clé changent à chaque partie. Aller chercher la clé peut donc coûter plus
+d'énergie que le personnage n'en a. Le générateur garantit qu'au moins une porte mène à la sortie en consommant
+au plus 95 % de l'énergie, même si tous les pièges rencontrés se déclenchent.
+
+Sur 100 parties, prendre toujours la même porte réussit 77 fois avec A, 73 avec B et 57 avec C : aucune n'est
+toujours la bonne.
+
 ## Actions
 
 | Action | Coût | Effet |

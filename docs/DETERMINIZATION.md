@@ -111,6 +111,12 @@ souvent dans les mondes imaginés que dans la vraie partie.
 L'accord est bon en moyenne. Cela ne prouve pas que chaque détail de la loi soit correct. Le niveau Difficile
 n'a pas été contrôlé ainsi.
 
+### Mode « Trois portes »
+
+Le plan étant connu, `ai/three_doors_sampler.py` n'imagine que la position des pièges, selon la règle publique :
+70 % de chances d'être dans le raccourci, sinon dans le détour. Les déductions de la section 4 s'appliquent aussi :
+une case inspectée est sûre, une case traversée sans dommage ne cache qu'un éventuel piège probabiliste.
+
 ## 8. Combinaison avec MCTS et limites
 
 Une recherche indépendante est lancée dans chaque monde, puis les valeurs sont moyennées (*Perfect Information
